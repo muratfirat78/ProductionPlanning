@@ -1049,7 +1049,16 @@ class ShopFloorManager(OperationsManager):
 
         return True
 #############################################################################################################
-    def writeDataOutPut(self,algorithm):
+    def writeDataOutPut(self,algorithm,reportdict):
+
+
+        report_df= pd.DataFrame(columns=["Topic","Object","Text"])
+
+        for topic,text in reportdict.items():
+            report_line = {"Topic":topic,"Object":text[0],"Text":text[1]}
+            report_df.loc[len(report_df)] = report_line
+
+
 
 
         TBRM_df= pd.DataFrame(columns=["ID","Product","Product/ID","Quantity To Produce","Deadline","Reference","Work Orders/Work Center","Work Orders/Work Center/ID","Processing Machine","Work Orders/Operation","Operation Order","Work Orders/Expected Duration","Work Orders/Start(ORG)","Work Orders/Start","Work Orders/End(ORG)","Work Orders/End","Work Orders/Status","Tardy","Lateness (days)"])
@@ -1104,8 +1113,12 @@ class ShopFloorManager(OperationsManager):
             
             if not self.getSimulator().getController().isOnline(): 
                 TBRM_df.to_csv(os.path.join("..", "data", "schedules","TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
+                report_df.to_csv(os.path.join("..", "data", "schedules","Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
             else:
                 TBRM_df.to_csv(source_directory+'/'+"TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv")
+                report_df.to_csv(source_directory+'/'+"Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv")
+
+
         except Exception as e:
             self.getSimulator().saveLog("ERROR: in writing TBRM data "+str(e))
         
