@@ -129,6 +129,7 @@ class Schedule(object):
 
         self.KPIDict["Tardiness"] = dict()  # key: demandid, val: TRUE/FALSE
         self.KPIDict["Completion"] = dict()  # key: demandid, val: TRUE/FALSE
+        self.KPIDict["Lateness"] = dict()  # key: demandid, val: full days overdue
         self.MinDate = None
         self.MaxDate = None
         self.MyWeeks = []
@@ -189,9 +190,12 @@ class Schedule(object):
                             order_comp = None; curr_scheduled = False
 
                     if curr_scheduled:
-                        self.KPIDict["Tardiness"][r['ID']] = self.Demands[r['ID']].getDeadline() < order_comp
+                        deadline = self.Demands[r['ID']].getDeadline()
+                        self.KPIDict["Tardiness"][r['ID']] = deadline < order_comp
+                        self.KPIDict["Lateness"][r['ID']] = max(0, (order_comp - deadline).days)
                         self.KPIDict["Completion"][r['ID']] =  True
                     else:
+                        self.KPIDict["Lateness"][r['ID']] = 0
                         self.KPIDict["Completion"][r['ID']] =  False
  
                 else:
@@ -272,6 +276,10 @@ class Schedule(object):
     def getTardyDemands(self):
 
         return sum([int(tardy) for d,tardy in self.KPIDict["Tardiness"].items()])
+
+    def getTotalLatenessDays(self):
+
+        return sum([int(days) for d,days in self.KPIDict["Lateness"].items()])
 
     def getCompletedDemands(self):
 
