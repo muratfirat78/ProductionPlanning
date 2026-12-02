@@ -367,7 +367,7 @@ class Simulator(object):
                     self.saveLog("ERROR in progress update: "+str(e))
                 start = timer()
                 self.getController().getVisualManager().updateSimProgress("Writing data")
-                OperationsMgr.writeDataOutPut("Simulation")
+                OperationsMgr.writeDataOutPut("Simulation", {})
                 OperationsMgr.writeData()
             
                 end = timer()
