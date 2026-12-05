@@ -203,6 +203,9 @@ class Simulator(object):
             self.timetostop = self.getTime()+self.getTimeLimit()*int(not self.isSuspendMode())+self.getTimeIncrement()*int(self.isSuspendMode())
 
             self.saveLog("REPORT: Suspend mode: "+str(self.isSuspendMode())+", Time-to-stop: "+str(self.timetostop))
+
+            pending_dirty = True # pending events are only re-tried when something changed since the last attempt
+            poll_on_change_only = getattr(self,"pollPendingOnChangeOnly",True)
             
     
             # Main simulator time progress 
@@ -213,6 +216,8 @@ class Simulator(object):
             
                 
                 while self.getCurrentDay().weekday() >= self.weekdays:
+
+                    pending_dirty = True
 
                   
 
@@ -262,6 +267,7 @@ class Simulator(object):
                         self.saveLog(" >>>>>>>>>>>>>>>>>>  Shift start: "+str(self.getRealTime())+"<<<<<<<<<<<<<<<<<<<"+"hour: "+str(self.getRealTime().hour)+"shift: "+str(self.getShift(self.getRealTime().hour))+" sim time: "+str(self.getTime()))
                         self.saveLog(" >>>>>>>>>>>>>>>>>> Current day: "+str(self.getCurrentDay())+" shift: "+str(self.getCurrentShift()))
                         OperationsMgr.applyShiftChange()
+                        pending_dirty = True
               
                 except Exception as e:
                     self.saveLog("ERROR in shift change: "+str(e))
@@ -270,11 +276,14 @@ class Simulator(object):
                 try: 
 
 
-                    pendingevents = [e for e in self.getEventQueue()["Pending"]]
+                    run_pending = pending_dirty or not poll_on_change_only
+                    pendingevents = [e for e in self.getEventQueue()["Pending"]] if run_pending else []
                     #pendingevents.sort(key=lambda x: x.getDecisionWaitingTime(), reverse=True)
                     
                     for event in pendingevents:
-                        OperationsMgr.ProgressEvent(event)  
+                        OperationsMgr.ProgressEvent(event)
+                    if run_pending and poll_on_change_only:
+                        pending_dirty = (self.getEventQueue()["Pending"] != pendingevents)
 
                     if self.getTime() in self.getEventQueue():
                         time_events =[e for e in self.getEventQueue()[self.getTime()]] # scheduled/started event
@@ -282,6 +291,7 @@ class Simulator(object):
                         execround = 1
                         
                         while len(time_events) > 0:
+                            pending_dirty = True
                             #time_events.sort(key=lambda x: x.getDecisionWaitingTime(), reverse=True)
                             for event in time_events:
                                 OperationsMgr.ProgressEvent(event)
