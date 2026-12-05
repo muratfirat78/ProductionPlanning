@@ -330,7 +330,7 @@ class ProductionDataManager(DataManager):
                             continue
 
                         oprduration = max(r['Work Orders/Expected Duration'][oprid],1)
-                        myopr = Operation(prodorder,(opr if not pd.isna(opr) else "Unknown"),self.getOperationsManager().giveProcessID(),oprduration,None,oprid) 
+                        myopr = Operation(prodorder,(opr if not pd.isna(opr) else "Unknown"),self.getOperationsManager().giveProcessID(),oprduration,'LogNormal',oprid)
 
                         oprmachs = [m for m in machines if m.getID() ==  r['Work Orders/Work Center/ID'][oprid] ]
                         myopr.setReferenceName(r['Work Orders/Operation'][oprid])
