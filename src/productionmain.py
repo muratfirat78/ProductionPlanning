@@ -925,21 +925,20 @@ class ShopFloorManager(OperationsManager):
 #########################################################################################################################
     def writeData(self):
 
-
         event_df = pd.DataFrame(columns=["ID","Product","Product/ID","Quantity To Produce","Deadline","Reference","Work Orders/Work Center","Work Orders/Work Center/ID","Processing Machine","Work Orders/Operation","Operation Order","Work Orders/Expected Duration","Work Orders/Start","Work Orders/End","Work Orders/Status","Tardy","Lateness (days)","EventName","EventID","ProgressSteps","Items","Resource","Equipment","Location","SimTime","Date"])
 
-        
-      
+        event_rows = []
         for eventdata in self.getSimulator().getExecutionData():
             step_resources = eventdata["_ProgressStepResources"]
             if not step_resources:
-                event_df.loc[len(event_df)] = eventdata
+                event_rows.append(eventdata)
             else:
                 for step,resource in step_resources:
                     step_data = eventdata.copy()
                     step_data["ProgressSteps"] = step
                     step_data["Resource"] = resource
-                    event_df.loc[len(event_df)] = step_data
+                    event_rows.append(step_data)
+        event_df = pd.DataFrame(event_rows, columns=event_df.columns)
 
 
         inputdate = ""
@@ -955,24 +954,19 @@ class ShopFloorManager(OperationsManager):
         else:  
             event_df.to_csv(source_directory+'/'+str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv") 
 
-
         location_df = pd.DataFrame(columns=["EntityName","EntityID","Time","LocationName","LocationID"])
 
-        for locdata in self.getSimulator().getLocationData():
-            location_df.loc[len(location_df)] = locdata
+        location_df = pd.DataFrame(list(self.getSimulator().getLocationData()), columns=location_df.columns)
         
-
         if not self.getSimulator().getController().isOnline(): 
             location_df.to_csv(os.path.join("..", "data", "simulation", "LocationData.csv"), index=False)
         else:
             location_df.to_csv(source_directory+'/'+"LocationData.csv")
 
-
         buffer_df = pd.DataFrame(columns=["BufferName","BufferID","Machine","Time","No.Items"])
 
       
-        for bufferdata in self.getSimulator().getBufferData():
-            buffer_df.loc[len(buffer_df)] = bufferdata
+        buffer_df = pd.DataFrame(list(self.getSimulator().getBufferData()), columns=buffer_df.columns)
 
 
         if not self.getSimulator().getController().isOnline(): 
@@ -1051,7 +1045,6 @@ class ShopFloorManager(OperationsManager):
 #############################################################################################################
     def writeDataOutPut(self,algorithm,reportdict):
 
-
         report_df= pd.DataFrame(columns=["Topic","Object","Text"])
 
         for topic,text in reportdict.items():
@@ -1066,6 +1059,7 @@ class ShopFloorManager(OperationsManager):
             
         startday = self.getSimulator().getStartDay()
 
+        TBRM_rows = []
         try: 
             for prodordid,prodorder in self.getDemands().items():
             
@@ -1098,13 +1092,14 @@ class ShopFloorManager(OperationsManager):
                     else:
                         myorddata = {"ID":prodorder.getID(),"Product":prodorder.getFinalProduct().getName(),"Product/ID":prodorder.getFinalProduct().getID(),"Quantity To Produce":prodorder.getQuantity(),"Deadline":prodorder.getDeadline(),"Reference":prodorder.getReference(),"Work Orders/Work Center":myopr.getName(),"Work Orders/Work Center/ID":(myopr.getAlternativeResources()[0].getID() if len(myopr.getAlternativeResources()) > 0 else "-"),"Processing Machine":(myopr.getProcessMachine().getName() if myopr.getProcessMachine()!= None else "-"),"Work Orders/Operation":myopr.getReferenceName(),"Operation Order": myopr.getSequenceOrder(),"Work Orders/Expected Duration":myopr.getRandVar().sampleValue(),"Work Orders/Start(ORG)":myopr.getOriginalStart(),"Work Orders/Start":mystrt,"Work Orders/End(ORG)":myopr.getOriginalCompletion(),"Work Orders/End":mycomp,"Work Orders/Status":status,"Scheduled":prodorder in self.getSelectedOrders(),"Tardy":tardy,"Lateness (days)":lateness}
 
-                    TBRM_df.loc[len(TBRM_df)] = myorddata
+                    TBRM_rows.append(myorddata)
                     oprid+=1
                         
             inputdate = ""
             if self.inputdate !=None:
                 inputdate = str(self.inputdate.date())
 
+            TBRM_df = pd.DataFrame(TBRM_rows, columns=TBRM_df.columns)
             TBRM_df["Work Orders/Start"] = pd.to_datetime(TBRM_df["Work Orders/Start"]).dt.floor('s')
             TBRM_df["Work Orders/End"] = pd.to_datetime(TBRM_df["Work Orders/End"]).dt.floor('s')
 
