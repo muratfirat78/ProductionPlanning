@@ -952,6 +952,8 @@ class VisualManager():
                 self.getKPIArea().value += "Total lateness (days): "+str(self.getSelectedSchedule().getTotalLatenessDays())+ "\n"
 
                 self.getWeeksMenu().options = [str(d.date()) for d in self.getSelectedSchedule().getMyDays()]
+                if self.getResourceMenu().value == "Orders":
+                    self.showOrderSchedule()
                 
                 #self.showMachineSchedule(self.getSelectedSchedule().getMinDate(),self.getSelectedSchedule().getMinDate()+timedelta(days =5))
                   
@@ -1560,6 +1562,91 @@ class VisualManager():
             self.getController().getSimulator().saveLog("ERROR: in showing active machine jobs "+str(e))
 
         return
+
+    def showOrderSchedule(self):
+        """Plot deadlines and latest operation ends for KPI-completed orders."""
+        try:
+            schedule = self.getSelectedSchedule()
+            completion = schedule.getKPIs()["Completion"]
+            orders = schedule.getDataFrame().copy()
+            orders["Deadline"] = pd.to_datetime(orders["Deadline"], errors="coerce")
+            orders["Work Orders/End"] = pd.to_datetime(
+                orders["Work Orders/End"], errors="coerce"
+            )
+            # Collapse operation rows into one timeline row per order.
+            orders = orders.groupby("ID", as_index=False).agg({
+                "Deadline": "min",
+                "Work Orders/End": "max",
+            })
+            orders = orders[orders["Deadline"].notna()].sort_values("Deadline")
+
+            deadline_x = []
+            deadline_y = []
+            finish_x = []
+            finish_y = []
+            early_x = []
+            early_y = []
+            late_x = []
+            late_y = []
+
+            order_labels = []
+            for number, (_, order) in enumerate(orders.iterrows(), start=1):
+                order_id = str(number) + ". " + str(order["ID"])
+                order_labels.append(order_id)
+                deadline = order["Deadline"]
+                finish = order["Work Orders/End"]
+                deadline_x.append(deadline)
+                deadline_y.append(order_id)
+
+                if completion[order["ID"]] and pd.notna(finish):
+                    finish_x.append(finish)
+                    finish_y.append(order_id)
+                    line_x, line_y = (late_x, late_y) if finish > deadline else (early_x, early_y)
+                    line_x.extend([deadline, finish, None])
+                    line_y.extend([order_id, order_id, None])
+
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=early_x, y=early_y, mode="lines", name="Finished on/before deadline",
+                line=dict(color="green"),
+            ))
+            fig.add_trace(go.Scatter(
+                x=late_x, y=late_y, mode="lines", name="Finished after deadline",
+                line=dict(color="red"),
+            ))
+            fig.add_trace(go.Scatter(
+                x=deadline_x, y=deadline_y, mode="markers", name="Deadline",
+                marker=dict(color="red", size=10),
+                hovertemplate="Order %{y}<br>Deadline: %{x}<extra></extra>",
+            ))
+            # Draw finish markers last so they cover matching deadlines.
+            fig.add_trace(go.Scatter(
+                x=finish_x, y=finish_y, mode="markers", name="Finish",
+                marker=dict(color="green", size=10),
+                hovertemplate="Order %{y}<br>Finish: %{x}<extra></extra>",
+            ))
+            fig.update_layout(
+                title="Order deadlines and finish dates",
+                xaxis_title="Time",
+                yaxis_title="Order",
+                yaxis=dict(
+                    categoryorder="array",
+                    categoryarray=list(reversed(order_labels)),
+                    tickmode="array",
+                    tickvals=order_labels,
+                    ticktext=order_labels,
+                ),
+                height=max(500, 30 * len(orders)),
+            )
+
+            with self.getScheduleOutput():
+                clear_output()
+                fig.show(config=dict(displaylogo=False))
+        except Exception as e:
+            self.getController().getSimulator().saveLog(
+                "ERROR: in showing order schedule " + str(e)
+            )
+
 ##################################################################################################################################################
     def ViewMILPResults(self,event):
 
@@ -1784,6 +1871,9 @@ class VisualManager():
 
     def showDaySchedule(self,event):
 
+        if self.getResourceMenu().value == "Orders":
+            return
+
         showday = self.getWeeksMenu().value
 
         daydatetime = pd.to_datetime(showday, format='%Y-%m-%d')
@@ -1806,8 +1896,6 @@ class VisualManager():
                 self.getController().getSimulator().saveLog("REPORT: Combined schedule should be shown")
             else:
                 self.getController().getSimulator().saveLog("REPORT: Algortihm "+str(self.getSelectedSchedule().getAlgorithmName())+" doesn ot have combined schedule.")
-            
-
         #self.showSchedule(weekfirstday,lastday)
 
         return
@@ -1816,9 +1904,13 @@ class VisualManager():
 
         # Only expose the combined-view filters while that view is active.
         self.getCombinedFilterBox().layout.display = 'flex' if self.getResourceMenu().value == "Combined" else 'none'
+        self.getWeeksMenu().layout.display = 'none' if self.getResourceMenu().value == "Orders" else 'flex'
 
         with self.getScheduleOutput():
             clear_output()
+
+        if self.getResourceMenu().value == "Orders" and self.getSelectedSchedule() is not None:
+            self.showOrderSchedule()
 
         return
 
@@ -2328,7 +2420,7 @@ class VisualManager():
         self.setWeeksMenu(widgets.Dropdown(options = [],description = 'Day:'))
         self.getWeeksMenu().observe(self.showDaySchedule,'value')
 
-        self.setResourceMenu(widgets.Dropdown(options = ["Machines","Operators","Combined"],description = 'Resource:'))
+        self.setResourceMenu(widgets.Dropdown(options = ["Machines","Operators","Combined","Orders"],description = 'Resource:'))
         self.getResourceMenu().observe(self.resetSchedule,'value')
 
         self.setCombinedMachineFilter(widgets.Dropdown(options = ["All"],value = "All",description = 'Machine:'))
