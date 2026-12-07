@@ -949,6 +949,7 @@ class VisualManager():
 
                 self.getKPIArea().value = "Completed demands: "+str(self.getSelectedSchedule().getCompletedDemands())+"/ "+str(len(self.getSelectedSchedule().getDemands()))+ "\n"
                 self.getKPIArea().value += "Tardy demands: "+str(self.getSelectedSchedule().getTardyDemands())+"/ "+str(self.getSelectedSchedule().getCompletedDemands())+ "\n"
+                self.getKPIArea().value += "Total lateness (days): "+str(self.getSelectedSchedule().getTotalLatenessDays())+ "\n"
 
                 self.getWeeksMenu().options = [str(d.date()) for d in self.getSelectedSchedule().getMyDays()]
                 
