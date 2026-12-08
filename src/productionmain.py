@@ -949,9 +949,11 @@ class ShopFloorManager(OperationsManager):
         consdate = (datetime.now()).date()
 
         source_directory = '/content/'
+        output_dir = self.getSimulator().getController().output_dir
+        simulation_dir = os.path.join(output_dir, "simulation") if output_dir is not None else os.path.join("..", "data", "simulation")
             
         if not self.getSimulator().getController().isOnline(): 
-            event_df.to_csv(os.path.join("..", "data", "simulation", str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv"), index=False)
+            event_df.to_csv(os.path.join(simulation_dir, str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv"), index=False)
         else:  
             event_df.to_csv(source_directory+'/'+str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv") 
 
@@ -962,7 +964,7 @@ class ShopFloorManager(OperationsManager):
         
 
         if not self.getSimulator().getController().isOnline(): 
-            location_df.to_csv(os.path.join("..", "data", "simulation", "LocationData.csv"), index=False)
+            location_df.to_csv(os.path.join(simulation_dir, "LocationData.csv"), index=False)
         else:
             location_df.to_csv(source_directory+'/'+"LocationData.csv")
 
@@ -974,7 +976,7 @@ class ShopFloorManager(OperationsManager):
 
 
         if not self.getSimulator().getController().isOnline(): 
-            buffer_df.to_csv(os.path.join("..", "data", "simulation", "BufferData.csv"), index=False)
+            buffer_df.to_csv(os.path.join(simulation_dir, "BufferData.csv"), index=False)
         else:
             buffer_df.to_csv(source_directory+'/'+"BufferData.csv")
 
@@ -1110,10 +1112,12 @@ class ShopFloorManager(OperationsManager):
 
 
             source_directory = '/content/'
+            output_dir = self.getSimulator().getController().output_dir
+            schedules_dir = os.path.join(output_dir, "schedules") if output_dir is not None else os.path.join("..", "data", "schedules")
             
             if not self.getSimulator().getController().isOnline(): 
-                TBRM_df.to_csv(os.path.join("..", "data", "schedules","TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
-                report_df.to_csv(os.path.join("..", "data", "schedules","Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
+                TBRM_df.to_csv(os.path.join(schedules_dir,"TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
+                report_df.to_csv(os.path.join(schedules_dir,"Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
             else:
                 TBRM_df.to_csv(source_directory+'/'+"TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv")
                 report_df.to_csv(source_directory+'/'+"Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv")
