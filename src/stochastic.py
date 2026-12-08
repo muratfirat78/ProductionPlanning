@@ -1,9 +1,9 @@
-from datetime import timedelta,date
+import math
 import random
-import pandas as pd
+
+import numpy as np
 
 
-#______________________________________________________________________________________________________
 class RandomVar(object):
     def __init__(self):
         self.Sampling = []
@@ -11,61 +11,41 @@ class RandomVar(object):
 
     def getParameters(self):
         return self.Parameters
-        
 
     def getSampling(self):
         return self.Sampling
 
+    def generateDataPoints(self):
+        pass
+
     def sampleValue(self):
-        # will be overwritten by specific subobject
+        if len(self.Sampling) == 1:
+            self.generateDataPoints()
         return random.choice(self.getSampling())
 
-class LogNormalVar(RandomVar):
-    def __init__(self):
-        super().__init__()
-
-        N = len(self.getSampling())
-
-        mean = np.log(max(1, N / 2))
-        sigma = 0.4
-
-        self.Parameters["mean"] = mean
-        self.Parameters["sigma"] = sigma
-
-
-    def sampleValue(self):
-        index = int(np.random.lognormal(
-            self.Parameters["mean"],
-            self.Parameters["sigma"]
-        ))
-
-        # clamp to valid range
-        index = max(0, min(index, len(self.Sampling) - 1))
-        return self.Sampling[index]
-        
 
 class NormalVar(RandomVar):
-    def __init__(self):
-        super().__init__()
+    """Generate and reuse normally distributed processing times."""
 
-        N = len(self.getSampling())
+    def generateDataPoints(self):
+        """Generate 25 values between 0.8 and 2.5 times the original time."""
+        # Keep the original duration as the distribution's mean.
+        mean = self.Sampling[0]
+        if not math.isfinite(mean) or mean <= 0:
+            raise ValueError("The mean processing time must be finite and positive")
 
-        # automatic mean and std
-        mean_index = (N - 1) / 2
-        std_index = N / 6
+        variance = 5.0
+        std_dev = math.sqrt(variance)
+        self.Parameters.update(mean=mean, variance=variance)
+        # No fixed seed: each run generates a new sample.
+        rng = np.random.default_rng()
 
-        self.Parameters["mean_index"] = mean_index
-        self.Parameters["std_index"] = std_index
-
-
-    def sampleValue(self):
-        index = int(np.random.normal(
-            self.Parameters["mean_index"],
-            self.Parameters["std_index"]
-        ))
-
-        index = max(0, min(index, len(self.Sampling) - 1))
-        return self.Sampling[index]
-#____________________________________________________________________________________
-
-    
+        values = []
+        # Keep drawing until 25 values within the limits have been collected.
+        while len(values) < 25:
+            value = rng.normal(loc=mean, scale=std_dev)
+            # Redraw values outside the limits, including the limits themselves.
+            if 0.8 * mean < value < 2.5 * mean:
+                values.append(value)
+        # Preserve the original duration at index 0 for planning.
+        self.Sampling[1:] = values

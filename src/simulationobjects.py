@@ -551,8 +551,6 @@ class Process(object):
 
         self.MyRandVar = RandomVar()
             
-        if dist == 'LogNormal':
-            self.MyRandVar = LogNormalVar()
         if dist == 'Normal':
             self.MyRandVar = NormalVar()
        
