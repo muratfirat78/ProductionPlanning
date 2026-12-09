@@ -1,5 +1,6 @@
 from simulator import *
 from datetime import timedelta,date
+from math import log
 
 
 #################################################################################
@@ -12,6 +13,9 @@ class ProductionAlgManager(AlgorithmManager):
         self.decisionalgs["Select Items"] = dict() 
         self.decisionalgs["Select Items"]["EDDOrder"] = self.selectItemsEDDOrder
         self.decisionalgs["Select Items"]["CriticalRatio"] = self.selectItemsCriticalRatio
+        self.decisionalgs["Select Items"]["SLACK"] = self.selectItemsSlack
+        self.decisionalgs["Select Items"]["SPT"] = self.selectItemsSPT
+        self.decisionalgs["Select Items"]["ATC"] = self.selectItemsATC
         self.decisionalgs["Select Items"]["UnloadFeasible"] = self.selectItemsFeasibletoUnload
 
         self.decisionalgs["Assign Equipment"] = dict() 
@@ -171,7 +175,9 @@ class ProductionAlgManager(AlgorithmManager):
 
         
         return mostdemanded
-################################################################################################################################################    
+    
+################################################################################################################################################
+    
     def selectItemsEDDOrder(self,event):
         self.getSimulator().saveLog(" >>> Algorithm: selectItemsEDDOrder <<<")
 
@@ -221,78 +227,188 @@ class ProductionAlgManager(AlgorithmManager):
         """
         self.getSimulator().saveLog(" >>> Algorithm: selectItemsCriticalRatio <<<")
 
-        # Find where the candidates are waiting. Loading takes items from its
-        # source; setup takes them from the machine's input buffer.
-        if event.getType() == "Loading":
-            event_place = event.getFromLocation()
-        elif event.getType() == "Setup":
-            event_place = event.getEquipment().getInputBuffer()
-        else:
-            event_place = event.getEquipment()
-
-        # An event may have items from several orders reserved for it.
-        # Compare those orders only; items reserved for other events cannot be chosen.
-        orders = {}
-        for item in event_place.getItems():
-            if item.getReservedEvent() == event:
-                orders.setdefault(item.getDemand(), []).append(item)
-
-        now = self.getSimulator().getRealTime()
-        priorities = []
-        for order, items in orders.items():
-            # As with EDD, do not split an order's reserved items to make them fit.
-            # A different order may still fit, so continue rather than stop.
-            if len(items) > event_place.getCapacity():
-                continue
-
+        reserved_items_by_order = self._reservedOrdersThatFit(event)
+        current_time = self.getSimulator().getRealTime()
+        order_priorities = []
+        for order, reserved_items in reserved_items_by_order.items():
             # Estimate work left by adding the recorded durations of open operations.
             # Finished, cancelled and unknown operations do not contribute.
             # The first stored duration avoids drawing a new random sample on every
             # decision. Partial progress in an open operation is not deducted.
-            operations = order.getFinalProduct().getOperationSequences()[order.getID()]
-            work_left = sum(
-                operation.getRandVar().getSampling()[0]
-                for operation in operations
-                if not operation.isFinished() and not operation.isCancelled()
-                and operation.getName() != "Unknown"
-            )
+            remaining_work_minutes = self._estimateWorkLeft(order)
 
             # No operations remain: give these orders priority for handling and
             # avoid division by zero. The first tuple value (0) ranks them first.
-            if work_left == 0:
-                priorities.append((0, 0, order.getDeadline(), items))
+            if remaining_work_minutes == 0:
+                order_priorities.append((0, 0, order.getDeadline(), reserved_items))
                 continue
 
             deadline = order.getDeadline()
-            # Walk from the earlier timestamp to the later one, even if overdue.
-            # This lets the same loop count time on both sides of the deadline.
-            start, end = sorted((now, deadline))
-            minutes = 0
-            # Count one day segment at a time: Monday-Friday count for 24 hours;
-            # weekends do not count.
-            while start < end:
-                next_day = (start + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-                day_end = min(next_day, end)
-                if start.weekday() < 5:
-                    minutes += (day_end - start).total_seconds() / 60
-                start = day_end
-            # Reverse the sign for a past deadline, so overdue orders generally
-            # have a lower CR. An interval containing only weekend time gives zero.
-            if deadline < now:
-                minutes = -minutes
+            weekday_minutes_until_deadline = self._weekdayMinutesUntil(current_time, deadline)
+            critical_ratio = weekday_minutes_until_deadline / remaining_work_minutes
 
             # Example: 600 minutes available / 300 minutes of work gives CR = 2.
             # Tuple: (unfinished flag, CR, deadline, items). The deadline breaks
             # ties in CR; items are kept as the result, not used for comparison.
-            priorities.append((1, minutes / work_left, deadline, items))
+            order_priorities.append((1, critical_ratio, deadline, reserved_items))
 
         # No reserved order fits: let the caller handle the unsuccessful decision.
-        if not priorities:
+        if not order_priorities:
             self.getSimulator().saveLog(" REPORT: no reserved order fits the capacity. >>> Algorithm: selectItemsCriticalRatio <<<")
             return None
 
         # Rank completed orders first, then lowest CR, then earliest deadline.
-        return min(priorities, key=lambda priority: priority[:3])[3]
+        return min(order_priorities, key=lambda priority: priority[:3])[3]
+
+    def selectItemsSlack(self, event):
+        """Select an order's reserved items using its minimum slack time.
+
+        SLACK = weekday minutes until the deadline - estimated work left in minutes.
+        A lower slack means less time remains after completing the work.
+        Orders without remaining work are handled first, as in Critical Ratio.
+        """
+        self.getSimulator().saveLog(" >>> Algorithm: selectItemsSlack <<<")
+
+        reserved_items_by_order = self._reservedOrdersThatFit(event)
+        current_time = self.getSimulator().getRealTime()
+        order_priorities = []
+        for order, reserved_items in reserved_items_by_order.items():
+            remaining_work_minutes = self._estimateWorkLeft(order)
+            deadline = order.getDeadline()
+            if remaining_work_minutes == 0:
+                order_priorities.append((0, 0, deadline, reserved_items))
+                continue
+
+            weekday_minutes_until_deadline = self._weekdayMinutesUntil(current_time, deadline)
+            slack_minutes = weekday_minutes_until_deadline - remaining_work_minutes
+            # Earlier deadlines break equal-slack ties.
+            order_priorities.append((1, slack_minutes, deadline, reserved_items))
+
+        if not order_priorities:
+            self.getSimulator().saveLog(" REPORT: no reserved order fits the capacity. >>> Algorithm: selectItemsSlack <<<")
+            return None
+
+        return min(order_priorities, key=lambda priority: priority[:3])[3]
+
+    def selectItemsSPT(self, event):
+        """Select reserved items from the order with the shortest remaining work.
+
+        SPT = estimated remaining work in minutes; the lowest SPT goes first.
+        Remaining work is estimated as in Critical Ratio and SLACK.
+        Orders without remaining work are handled first; earlier deadlines break ties.
+        """
+        self.getSimulator().saveLog(" >>> Algorithm: selectItemsSPT <<<")
+
+        reserved_items_by_order = self._reservedOrdersThatFit(event)
+        order_priorities = []
+        for order, reserved_items in reserved_items_by_order.items():
+            remaining_work_minutes = self._estimateWorkLeft(order)
+            # Compare remaining work first, then deadline; keep the items as the result.
+            order_priorities.append((remaining_work_minutes, order.getDeadline(), reserved_items))
+
+        if not order_priorities:
+            self.getSimulator().saveLog(" REPORT: no reserved order fits the capacity. >>> Algorithm: selectItemsSPT <<<")
+            return None
+
+        return min(order_priorities, key=lambda priority: priority[:2])[2]
+
+    def selectItemsATC(self, event):
+        """Select reserved items using Apparent Tardiness Cost.
+
+        ATC = exp(-max(slack, 0) / (k * average work)) / remaining work.
+        Slack is weekday minutes until the deadline minus remaining work.
+        Average work is calculated over eligible orders with remaining work;
+        k = 2 and all orders have equal weights. Higher ATC means higher priority.
+        Orders without remaining work are handled first; earlier deadlines break ties.
+        """
+        self.getSimulator().saveLog(" >>> Algorithm: selectItemsATC <<<")
+
+        reserved_items_by_order = self._reservedOrdersThatFit(event)
+        orders_with_work = []
+        completed_orders = []
+        for order, reserved_items in reserved_items_by_order.items():
+            remaining_work_minutes = self._estimateWorkLeft(order)
+            # Completed orders go first and are excluded from the average and division.
+            if remaining_work_minutes == 0:
+                completed_orders.append((order.getDeadline(), reserved_items))
+            else:
+                orders_with_work.append((order, reserved_items, remaining_work_minutes))
+
+        if completed_orders:
+            return min(completed_orders, key=lambda priority: priority[0])[1]
+        if not orders_with_work:
+            self.getSimulator().saveLog(" REPORT: no reserved order fits the capacity. >>> Algorithm: selectItemsATC <<<")
+            return None
+
+        # Only reserved orders that fit and still have work contribute to the average.
+        average_work_minutes = sum(work for _, _, work in orders_with_work) / len(orders_with_work)
+        current_time = self.getSimulator().getRealTime()
+        scheduling_parameter = 2
+        order_priorities = []
+        for order, reserved_items, remaining_work_minutes in orders_with_work:
+            deadline = order.getDeadline()
+            weekday_minutes_until_deadline = self._weekdayMinutesUntil(current_time, deadline)
+            slack_minutes = weekday_minutes_until_deadline - remaining_work_minutes
+
+            # Maximizing ATC is equivalent to minimizing its negative logarithm.
+            # This also avoids rounding very small exponential values down to zero.
+            negative_log_atc = log(remaining_work_minutes) + max(slack_minutes, 0) / (scheduling_parameter * average_work_minutes)
+            order_priorities.append((negative_log_atc, deadline, reserved_items))
+
+        # The earliest deadline breaks a tie in priority.
+        return min(order_priorities, key=lambda priority: priority[:2])[2]
+
+    def _reservedOrdersThatFit(self, event):
+        """Group reserved items by order, excluding orders that do not fit."""
+        # Loading takes items from its source; setup takes them from the input buffer.
+        if event.getType() == "Loading":
+            item_location = event.getFromLocation()
+        elif event.getType() == "Setup":
+            item_location = event.getEquipment().getInputBuffer()
+        else:
+            item_location = event.getEquipment()
+
+        reserved_items_by_order = {}
+        for item in item_location.getItems():
+            if item.getReservedEvent() == event:
+                reserved_items_by_order.setdefault(item.getDemand(), []).append(item)
+
+        # Do not split an order's reserved items to make them fit.
+        return {
+            order: items for order, items in reserved_items_by_order.items()
+            if len(items) <= item_location.getCapacity()
+        }
+    
+#########################################################################################################################################################
+    
+    def _estimateWorkLeft(self, order):
+        # Use the first recorded duration for each open, known operation;
+        # partial progress is not deducted.
+        order_operations = order.getFinalProduct().getOperationSequences()[order.getID()]
+        return sum(
+            operation.getRandVar().getSampling()[0]
+            for operation in order_operations
+            if not operation.isFinished() and not operation.isCancelled()
+            and operation.getName() != "Unknown"
+        )
+    
+#########################################################################################################################################################
+
+    def _weekdayMinutesUntil(self, now, deadline):
+        """Count weekday minutes until the deadline, negative when overdue.
+
+        Monday-Friday count for 24 hours per day; weekends do not count.
+        """
+        # Count from the earlier timestamp to the later one, one day at a time.
+        count_from, count_until = sorted((now, deadline))
+        weekday_minutes = 0
+        while count_from < count_until:
+            next_midnight = (count_from + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+            count_until_today = min(next_midnight, count_until)
+            if count_from.weekday() < 5:
+                weekday_minutes += (count_until_today - count_from).total_seconds() / 60
+            count_from = count_until_today
+        return -weekday_minutes if deadline < now else weekday_minutes
 
 #########################################################################################################################################################
 
