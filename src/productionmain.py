@@ -313,7 +313,12 @@ class ShopFloorManager(OperationsManager):
                         if progress_step[1] == progress_step[0]: 
                             feasible = False
             if feasible:
-                self.removeFromSchedule(event,"Pending")    
+                self.removeFromSchedule(event,"Pending")
+                if event.getName() == "Trailer Loading":
+                    # Other trailers can select remaining orders in the same simulation minute.
+                    next_loading_event = event.getFromLocation().generateEvent(False)
+                    if next_loading_event is not None:
+                        self.scheduleEvent(next_loading_event, self.getSimulator().getTime())
             else:
                 event.getLogisticalEvents().clear(); self.resetDecisions(event,success_decisions,debugtimes,debugeventids)
                 event.increaseDecisionWaitingTime()
@@ -627,7 +632,9 @@ class ShopFloorManager(OperationsManager):
                         if self.getSimulator().getTime() in debugtimes or event.getID() in debugeventids:
                             self.getSimulator().saveLog(" REPORT: return "+str(len(alg_return))) 
                         for item in alg_return:
-                            event.getItems().append(item) 
+                            event.getItems().append(item)
+                            if event.getName() == "Trailer Loading":
+                                item.setReservedEvent(event)
                     if decision_type == "Assign Processor":  
                         event.getEquipment().getProcessMatch()[event] = alg_return 
                         event.setProcessor(alg_return)
@@ -663,6 +670,10 @@ class ShopFloorManager(OperationsManager):
                 event.getResource().setIdle(True)
                 event.setResource(None)
             if decision_type == "Select Items":
+                if event.getName() == "Trailer Loading":
+                    # A failed attempt must leave its order available for another selection.
+                    for item in event.getItems():
+                        item.setReservedEvent(None)
                 event.getItems().clear()
    
 

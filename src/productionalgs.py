@@ -31,6 +31,11 @@ class ProductionAlgManager(AlgorithmManager):
     def getDecisionAlgorithms(self):
         return self.decisionalgs 
 
+    def isSelectableItem(self, item, event):
+        # Loading compares waiting orders; other events keep their existing reservations.
+        return (item.getReservedEvent() == event or
+                (event.getName() == "Trailer Loading" and item.getReservedEvent() is None))
+
 #####################################################################################################################
     def assignStraightEquipment(self,event):
 
@@ -187,7 +192,7 @@ class ProductionAlgManager(AlgorithmManager):
             event_place = event.getEquipment()
            
         for item in event_place.getItems():
-            if item.getReservedEvent()!= event:
+            if not self.isSelectableItem(item, event):
                 continue
             myorder = item.getDemand()
             if not myorder in select_dict:
@@ -214,7 +219,7 @@ class ProductionAlgManager(AlgorithmManager):
         return  select_dict[orders[select_id]]
 ################################################################################################################################################### 
     def selectItemsCriticalRatio(self, event):
-        """Select an order's reserved items using its critical ratio.
+        """Select an eligible order's items using its critical ratio.
 
         CR = weekday minutes until the deadline / estimated work left in minutes.
         A lower CR means less time available relative to the work still to do.
@@ -230,17 +235,16 @@ class ProductionAlgManager(AlgorithmManager):
         else:
             event_place = event.getEquipment()
 
-        # An event may have items from several orders reserved for it.
-        # Compare those orders only; items reserved for other events cannot be chosen.
+        # Never select items already reserved by another event.
         orders = {}
         for item in event_place.getItems():
-            if item.getReservedEvent() == event:
+            if self.isSelectableItem(item, event):
                 orders.setdefault(item.getDemand(), []).append(item)
 
         now = self.getSimulator().getRealTime()
         priorities = []
         for order, items in orders.items():
-            # As with EDD, do not split an order's reserved items to make them fit.
+            # As with EDD, do not split an order's eligible items to make them fit.
             # A different order may still fit, so continue rather than stop.
             if len(items) > event_place.getCapacity():
                 continue
@@ -256,7 +260,6 @@ class ProductionAlgManager(AlgorithmManager):
                 if not operation.isFinished() and not operation.isCancelled()
                 and operation.getName() != "Unknown"
             )
-
             # No operations remain: give these orders priority for handling and
             # avoid division by zero. The first tuple value (0) ranks them first.
             if work_left == 0:
@@ -286,9 +289,9 @@ class ProductionAlgManager(AlgorithmManager):
             # ties in CR; items are kept as the result, not used for comparison.
             priorities.append((1, minutes / work_left, deadline, items))
 
-        # No reserved order fits: let the caller handle the unsuccessful decision.
+        # No eligible order fits: let the caller handle the unsuccessful decision.
         if not priorities:
-            self.getSimulator().saveLog(" REPORT: no reserved order fits the capacity. >>> Algorithm: selectItemsCriticalRatio <<<")
+            self.getSimulator().saveLog(" REPORT: no eligible order fits the capacity. >>> Algorithm: selectItemsCriticalRatio <<<")
             return None
 
         # Rank completed orders first, then lowest CR, then earliest deadline.

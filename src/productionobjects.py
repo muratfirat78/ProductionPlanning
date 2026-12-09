@@ -79,12 +79,24 @@ class Buffer(Resource):
         if (self.isInputType() and self.getMachine() == None):
             return
 
+        if eventtype.getName() == "Trailer Loading":
+            # One pending request per buffer is enough: it will choose from all
+            # unreserved orders when a trailer and operator become available.
+            pending_events = self.getSimulator().getEventQueue()["Pending"]
+            if any(event.getName() == "Trailer Loading" and event.getFromLocation() == self
+                   for event in pending_events):
+                return
+
   
         generated_event = ExecEvent((None if self.isInputType() else self),None,eventtype)        
         self.getSimulator().getEventQueue()["Pending"].append(generated_event)       
 
         if display: 
             self.getSimulator().saveLog("REPORT: In generating event "+self.getName()+"@"+self.getLocation().getName()+" output buffer? "+str(not self.isInputType())+", event: "+generated_event.getName()+"("+str(generated_event.getID())+"), unreserved items: "+str(len(unreserved_items)))
+
+        # Trailer loading reserves only the selected order, not the whole buffer.
+        if eventtype.getName() == "Trailer Loading":
+            return generated_event
 
         # reserve items till selection
 
