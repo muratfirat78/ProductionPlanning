@@ -804,9 +804,16 @@ class Item(object):
         self.location = None
         self.ID = myid
         self.Demand = demand
+        self.Reserved = False  # True means a request exists, not that an event owns this item.
         self.reservedEvent = None
         self.myBatch = None
        
+
+    def setReserved(self, reserved):
+        self.Reserved = reserved
+
+    def isReserved(self):
+        return self.Reserved
 
     def setReservedEvent(self,ev):
         self.reservedEvent = ev

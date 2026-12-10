@@ -187,7 +187,7 @@ class ProductionAlgManager(AlgorithmManager):
             event_place = event.getEquipment()
            
         for item in event_place.getItems():
-            if item.getReservedEvent()!= event:
+            if not item.isReserved() or item.getReservedEvent() is not None:
                 continue
             myorder = item.getDemand()
             if not myorder in select_dict:
@@ -214,7 +214,7 @@ class ProductionAlgManager(AlgorithmManager):
         return  select_dict[orders[select_id]]
 ################################################################################################################################################### 
     def selectItemsCriticalRatio(self, event):
-        """Select an order's reserved items using its critical ratio.
+        """Select an openly reserved order's items using its critical ratio.
 
         CR = weekday minutes until the deadline / estimated work left in minutes.
         A lower CR means less time available relative to the work still to do.
@@ -230,11 +230,10 @@ class ProductionAlgManager(AlgorithmManager):
         else:
             event_place = event.getEquipment()
 
-        # An event may have items from several orders reserved for it.
-        # Compare those orders only; items reserved for other events cannot be chosen.
+        # Requests share waiting orders; selected items belong exclusively to their event.
         orders = {}
         for item in event_place.getItems():
-            if item.getReservedEvent() == event:
+            if item.isReserved() and item.getReservedEvent() is None:
                 orders.setdefault(item.getDemand(), []).append(item)
 
         now = self.getSimulator().getRealTime()
