@@ -627,7 +627,9 @@ class ShopFloorManager(OperationsManager):
                         if self.getSimulator().getTime() in debugtimes or event.getID() in debugeventids:
                             self.getSimulator().saveLog(" REPORT: return "+str(len(alg_return))) 
                         for item in alg_return:
-                            event.getItems().append(item) 
+                            event.getItems().append(item)
+                            # Claim only the selected items, for both loading and setup.
+                            item.setReservedEvent(event)
                     if decision_type == "Assign Processor":  
                         event.getEquipment().getProcessMatch()[event] = alg_return 
                         event.setProcessor(alg_return)
@@ -663,6 +665,9 @@ class ShopFloorManager(OperationsManager):
                 event.getResource().setIdle(True)
                 event.setResource(None)
             if decision_type == "Select Items":
+                # The request stays pending, so keep its open reservation for a retry.
+                for item in event.getItems():
+                    item.setReservedEvent(None)
                 event.getItems().clear()
    
 
@@ -885,6 +890,8 @@ class ShopFloorManager(OperationsManager):
                 event.getFromLocation().getItems().remove(myitem)
                 event.getToLocation().getItems().append(myitem)
                 myitem.setReservedEvent(None)
+                # Arrival starts a new stage; its buffer may now request the next event.
+                myitem.setReserved(False)
             if self.getSimulator().getTime() in debugtimes or event.getID() in debugeventids:
                 self.getSimulator().saveLog("REPORT: from location items  "+str(len(event.getFromLocation().getItems())))
 

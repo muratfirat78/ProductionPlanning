@@ -51,7 +51,7 @@ class Buffer(Resource):
         return
 
     def getUnreservedItems(self):
-        return [i for i in self.getItems() if i.getReservedEvent() == None]
+        return [item for item in self.getItems() if not item.isReserved()]
 ##########################################################################################################  
     def generateEvent(self,display):
 
@@ -62,9 +62,7 @@ class Buffer(Resource):
         eventtype = self.getWorkMgr().getEventGenerationDict()[self]
 
             
-        unreserved_items = [i for i in self.getItems() if i.getReservedEvent() == None]
-
-        unreserved_batches = [i for i in self.getBatches() if i.getReservedEvent() == None]
+        unreserved_items = self.getUnreservedItems()
         
         if display: 
             self.getSimulator().saveLog("REPORT: event generation at "+self.getName()+", items: "+(("["+str(self.getItems()[0].getID()) if len(self.getItems()) >0 else '')+"-"+(str(self.getItems()[-1].getID())+"]" if len(self.getItems())>0 else ''))+", unreserved items: "+(("["+str(self.getUnreservedItems()[0].getID()) if len(self.getUnreservedItems()) >0 else '')+"-"+(str(self.getUnreservedItems()[-1].getID())+"]" if len(self.getUnreservedItems())>0 else 'No unreserved items!')))
@@ -79,23 +77,21 @@ class Buffer(Resource):
         if (self.isInputType() and self.getMachine() == None):
             return
 
-  
-        generated_event = ExecEvent((None if self.isInputType() else self),None,eventtype)        
-        self.getSimulator().getEventQueue()["Pending"].append(generated_event)       
+        # Selection handles one order at a time, so each arriving order needs a request.
+        # Requests share the open items: they do not own the order that created them.
+        items_by_order = {}
+        for item in unreserved_items:
+            items_by_order.setdefault(item.getDemand(), []).append(item)
 
-        if display: 
-            self.getSimulator().saveLog("REPORT: In generating event "+self.getName()+"@"+self.getLocation().getName()+" output buffer? "+str(not self.isInputType())+", event: "+generated_event.getName()+"("+str(generated_event.getID())+"), unreserved items: "+str(len(unreserved_items)))
+        for order_items in items_by_order.values():
+            generated_event = ExecEvent((None if self.isInputType() else self),None,eventtype)
+            generated_event.setEquipment(self.getMachine() if eventtype.getName() == "Machine Setup" else None)
+            self.getSimulator().getEventQueue()["Pending"].append(generated_event)
+            for item in order_items:
+                item.setReserved(True)
 
-        # reserve items till selection
-
-        for b in unreserved_batches:
-            b.setReservedEvent(generated_event)
-          
-        if len(unreserved_batches) == 0:
-            for item in unreserved_items:
-                item.setReservedEvent(generated_event) 
-        
-        generated_event.setEquipment(self.getMachine() if eventtype.getName() == "Machine Setup" else None) 
+            if display:
+                self.getSimulator().saveLog("REPORT: Generated "+generated_event.getName()+"("+str(generated_event.getID())+") at "+self.getName()+", openly reserved items: "+str(len(order_items)))
               
         return
 ############################################################################################################        
