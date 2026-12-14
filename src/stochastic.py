@@ -16,6 +16,28 @@ class RandomVar(object):
     def getSampling(self):
         return self.Sampling
 
+
+    def generatenormaldatapoints(self):
+
+        mean = self.Sampling[0]
+        variance = 5.0
+        std_dev = math.sqrt(variance)  # Standard deviation is sqrt(variance) 
+        
+        # Initialize the random number generator
+        rng = np.random.default_rng(seed=42)  # Omit 'seed' for unseeded randomness
+        
+        # Generate  random values
+        self.Sampling.clear()
+        values = rng.normal(loc=mean, scale=std_dev, size=25)
+        for value in values: 
+            self.Sampling.append(value)
+
+        self.Sampling.insert(int(len(self.Sampling.clear()/2)),mean)
+
+        return
+        
+        
+
     def sampleValue(self):
         # will be overwritten by specific subobject
         return random.choice(self.getSampling())
