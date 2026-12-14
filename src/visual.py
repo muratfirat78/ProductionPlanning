@@ -781,8 +781,19 @@ class VisualManager():
 #############################################################################################################################################    
     def RunSim(self,event):
 
- 
         self.runbutton.disabled = True #not self.getController().getSimulator().isDisplayMode()
+
+        # now it runs the last instance in the list
+        self.getTitle().value = self.getController().getInstances()[-2].printInstance()
+        self.getController().runInstance(self.getController().getInstances()[-2])
+
+
+        self.getTitle().value = self.getController().getInstances()[-1].printInstance()
+        self.getController().runInstance(self.getController().getInstances()[-1])
+
+        return
+
+        '''
         
         self.getController().getSimulator().RunSimulation(self.getController().getWorkManager())
         
@@ -818,12 +829,18 @@ class VisualManager():
                 self.runbutton.disabled = False 
 
         return 
+        '''
 #############################################################################################################################################    
     
     def ReadInput(self,event):
 
         try: 
-            selectedOrders = self.getController().getWorkManager().createInstance()
+            self.getController().getSimulator().saveLog("REPORT: in reading input....")  
+            self.getController().createInstances()
+            selectedOrders = self.getController().getInstances()[-1].getSelectedOrders()
+            self.getController().getSimulator().saveLog("REPORT: instance creation done..")  
+            #selectedOrders = self.getController().getWorkManager().createInstance()
+            self.getTitle().value = "All instances"+str(len(self.getController().getInstances()))+", (Last Instance) TimeLimit: "+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(len(self.getController().getWorkManager().getDemands()))
         except Exception as e:
             self.getController().getSimulator().saveLog("ERROR: in reading input "+str(e))  
            
@@ -838,9 +855,6 @@ class VisualManager():
         self.getOrders().disabled = True
         self.getUseCaseMenu().disabled = True
 
-        
-            
-
 
         self.getResourceDrop().options = [ res.getName() for res in self.getController().getWorkManager().getResources()]
         self.getResourceDrop2().options = [ res.getName() for res in self.getController().getWorkManager().getResources() if res.getType() == "Machine"]
@@ -853,19 +867,15 @@ class VisualManager():
         
     def setDropSimOrders(self,event):
 
-        if self.getController().getWorkManager()!= None:
-            self.getController().getWorkManager().setNoOrders(self.getOrders().value)
+        #if self.getController().getWorkManager()!= None:
+        #    self.getController().getWorkManager().setNoOrders(self.getOrders().value)
     
-            self.getTitle().value = 'TimeLimit: '+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(self.getController().getWorkManager().getNoOrders())
+        #    self.getTitle().value = 'TimeLimit: '+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(self.getController().getWorkManager().getNoOrders())
         return  
 
     def setDropSimWeeks(self,event):
 
-        if self.getController().getWorkManager()!= None:
-        
-            self.getController().getSimulator().setRunWeeks(self.getWeeksDrop().value)
-            self.getTitle().value = 'TimeLimit: '+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(self.getController().getWorkManager().getNoOrders())+", Use Case: "+self.getController().getUseCase()
-        
+   
         return 
 
     def ShowDiag(self,event):
@@ -2122,8 +2132,8 @@ class VisualManager():
     def applyUseCase(self,event):
   
         self.getController().setUseCase(self.getUseCaseMenu().value)
-        self.getController().getWorkManager().setNoOrders(self.getOrders().value)
-        self.getTitle().value = 'TimeLimit: '+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(self.getController().getWorkManager().getNoOrders())+", Use Case: "+self.getController().getUseCase()
+        #self.getController().getWorkManager().setNoOrders(self.getOrders().value)
+        self.getTitle().value =" Use Case: "+self.getController().getUseCase()
 
         self.getEventTypes().options = [x for x in  self.getController().getWorkManager().getEventTypes().keys()]
      
@@ -2242,7 +2252,7 @@ class VisualManager():
         self.setIDTxt(widgets.Text(value='',description='ID:',disabled=False))
  
         
-        self.getController().getSimulator().setRunWeeks(self.getWeeksDrop().value)
+        
   
 
         self.ProcessOutput = widgets.Output()
@@ -2348,6 +2358,17 @@ class VisualManager():
         simbox = VBox(children=[self.getWeeksDrop(),HBox(children=[VBox(children=[self.getSimSuspendCheck(),self.getSimDisplayCheck(),HBox(children=[self.getTimeStep(),self.getTimeApply()]),HBox(children=[self.getEventIDs(),self.getSelectEvent(),self.getSelectedEvents()])])])])
 
         self.setSimBox(simbox)
+
+
+        currentdate =  datetime.now()
+        startday = datetime(currentdate.year, currentdate.month, currentdate.day)
+        startday = startday+timedelta(hours= 24) # next day
+        while startday.weekday() > 4:   # skip weekend
+            startday = startday+timedelta(days=1)
+
+        self.getController().getSimulator().setStartDay(startday)
+
+        self.getController().getSimulator().setRunWeeks(10)
 
         self.getController().getSimulator().saveLog("REPORT: checked.. use cases "+str(len(self.getController().getSimulator().getUseCases())))  
         
@@ -2488,14 +2509,12 @@ class VisualManager():
         self.getController().getSimulator().saveLog("REPORT: controller workmanager none?" + str(self.getController().getWorkManager()== None))  
         
         if self.getController().getWorkManager()!= None:
-            self.getController().getWorkManager().setNoOrders(self.getOrders().value)
-            self.getTitle().value = 'TimeLimit: '+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(self.getController().getWorkManager().getNoOrders())+", Use Case: "+self.getController().getUseCase()
+           #self.getController().getWorkManager().setNoOrders(self.getOrders().value)
+           self.getTitle().value = ", Use Case: "+self.getController().getUseCase()
 
-            self.getEventTypes().options = [x for x in  self.getController().getWorkManager().getEventTypes().keys()]
+           self.getEventTypes().options = [x for x in  self.getController().getWorkManager().getEventTypes().keys()]
 
         
-
-
         self.BoxMatches['Use Cases'] =  self.getUseCaseBox()
         self.BoxMatches['Simulation Run'] =  self.getRunBox()
         self.BoxMatches['Demand'] =  self.getOrderBox()
@@ -2520,6 +2539,8 @@ class VisualManager():
                               self.getTitle(),separator,
                                HBox(children = [self.getMainmenu(),VBox(children = [vseparator]),self.getMainBox(),self.getUseCaseBox(),self.getRunBox(),self.getOrderBox(),self.getLogBox(),self.getResultBox(),self.getDiagBox(), self.getSimBox()])]
                   )    
+
+        self.getController().getSimulator().saveLog("REPORT: tab generation complete")  
         return tab 
 
     def applyvalue(self,value):

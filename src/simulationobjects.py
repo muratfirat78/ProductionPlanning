@@ -563,6 +563,7 @@ class Process(object):
         self.AlternativeResources = []
         self.Cancelled = False
         self.Finished = False  # when read from input file.
+        self.SimFinished = False
         self.start = None  # from input file
         self.completion = None
         self.Demand = demand
@@ -574,6 +575,18 @@ class Process(object):
         self.orgMachine = None
         self.orgStatus = None
         self.ReferenceName = None
+
+    def setSimFinished(self):
+        self.SimFinished = True
+        return
+
+    def resetSimFinished(self):
+        self.SimFinished = False
+        return
+
+    def isSimFinished(self):
+        return self.SimFinished
+        
 
     def setReferenceName(self,nm):
         self.ReferenceName = nm
@@ -812,6 +825,8 @@ class Item(object):
         self.reservedEvent = ev
         return 
 
+
+
     def getReservedEvent(self):
         return self.reservedEvent
  
@@ -821,6 +836,8 @@ class Item(object):
 
         for opr in oprseq:
             if opr.isCancelled() or opr.isFinished() or opr.getName() == "Unknown":
+                continue
+            if opr.isSimFinished():
                 continue
             return opr
                 

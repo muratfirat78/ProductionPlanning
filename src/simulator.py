@@ -44,16 +44,24 @@ class Simulator(object):
         self.timetostop = 0
         self.displayevents = []
         self.usecases = []
-   
+        self.CurrentInstance = None
 
-        startday = startday+timedelta(hours= 24) # next day
+        self.startday = None
 
-        while startday.weekday() > 4:
-            startday = startday+timedelta(days=1)
+
+    def setStartDay(self,sdt):
+        self.startday = sdt
+        return 
+    
+    def setCurrentInstance(self,myins):
+        self.CurrentInstance = myins
+        self.setStartDay(myins.getStartDate())
+        self.TimeLimit = myins.getSchedulingHorizon()*60*self.shifthours*self.shiftsperday*self.weekdays
+        return
+    
+    def getCurrentInstance(self):
+        return self.CurrentInstance
         
-        self.setStartDay(startday) 
-
-        print("Start day: ",self.getStartDay().date()," weekday: ",self.getStartDay().weekday(), " day: ",self.getStartDay().strftime("%A"),", TimeLimit: ",self.TimeLimit)
 
     def getUseCases(self):
         return self.usecases
@@ -126,8 +134,7 @@ class Simulator(object):
         return
         
     def setRunWeeks(self,weeks):
-        self.TimeLimit =  weeks*60*self.shifthours*self.shiftsperday*self.weekdays
-
+        self.TimeLimit = weeks*60*self.shifthours*self.shiftsperday*self.weekdays
         return
 
     def getTimelimit(self):
@@ -143,12 +150,12 @@ class Simulator(object):
             return self.shiftmapping[hour]
         else:
             return 0
+
         
-    def setStartDay(self,myday):
-        self.startday = myday
-        return
     def getStartDay(self):
         return self.startday
+        
+       
 
     def setCurrentShift(self,shft):
         self.currentShift = shft
@@ -189,6 +196,20 @@ class Simulator(object):
     def checkRealTime(self,time):
         return self.getStartDay()+timedelta(minutes = time)
 
+    def reset(self):
+
+        self.resetTime()
+        self.getEventQueue().clear()
+        self.getEventQueue()["Pending"] = []
+
+        self.getEventData().clear()  # [{"EventID':...,"EventName":...,'Location Name/ID':...,"Equipment Name/ID":...,"Resource Name/ID":...,"Items":...}]
+        self.getExecutionData().clear()  # [{"EventID':...,"EventName":...,'Status':...}]
+        self.getLocationData().clear() 
+        self.getBufferData().clear() 
+        
+        
+
+        return 
 ############################################################################################
     def RunSimulation(self,OperationsMgr): 
 
@@ -197,9 +218,6 @@ class Simulator(object):
             start = timer()
             remaining_events = []
 
-
-         
-            
             self.timetostop = self.getTime()+self.getTimeLimit()*int(not self.isSuspendMode())+self.getTimeIncrement()*int(self.isSuspendMode())
 
             self.saveLog("REPORT: Suspend mode: "+str(self.isSuspendMode())+", Time-to-stop: "+str(self.timetostop))
@@ -209,9 +227,7 @@ class Simulator(object):
             while self.getTime() < self.getTimeLimit():
 
                 self.setCurrentDay(datetime(self.getRealTime().year, self.getRealTime().month, self.getRealTime().day))
-
-            
-                
+ 
                 while self.getCurrentDay().weekday() >= self.weekdays:
 
                   
@@ -389,6 +405,9 @@ class Simulator(object):
         return
     def getTime(self):
         return self.time
+    def resetTime(self):
+        self.time = 0
+        return 
     def getEventNo(self):
         self.eventno+=1
         return self.eventno
@@ -407,10 +426,15 @@ class OperationsManager(object):
         self.DemandTypes = []
         self.DemandTypeName = None
         self.EventTypes = dict()
+        self.EventGenerationDict = dict()
         self.AlgorithmManager = AlgorithmManager(sim,self)
         self.DataManager = DataManager(sim,self)
         self.usecase = ''
         self.layout = Layout("UseCase")
+
+
+    def getEventGenerationDict(self):
+        return self.EventGenerationDict
 
     def getLayout(self):
         return self.layout
@@ -454,6 +478,9 @@ class OperationsManager(object):
     def createResources(self,res_dict):
         # overwritten by subclassess
         return
+
+    def getResources(self):
+        return self.Resources
 
     def setOperations(self,demandtype):
         #overwritten by subclassess

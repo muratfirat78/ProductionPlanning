@@ -98,14 +98,125 @@ class Buffer(Resource):
         generated_event.setEquipment(self.getMachine() if eventtype.getName() == "Machine Setup" else None) 
               
         return
-############################################################################################################        
+############################################################################################################      
+class Instance(object):
+    def __init__(self,usecasename):
+
+        self.inputdate = None
+        self.NoOrders = 5
+       
+    
+        self.SchedulingHorizon = 10  # no.weeks
+        self.Orders = dict()
+        self.StartDate = None
+        self.RandomSeed = None
+       
+        self.SelectedOrders = []
+        self.itemid = 0
+        self.resourceid = 0   
+        self.demandid = 0
+        self.CentralInventory = None
+        self.Schedules = []
+
+
+    def getSchedules(self):
+        return self.Schedules
+
+
+    def printInstance(self):
+        return "Instance_Orders "+str(len(self.getSelectedOrders()))+"_Start Date "+str(self.getStartDate().date())+"_Sch.Horizon "+str(self.getSchedulingHorizon())+" weeks "
+
+    def setCentralInventory(self,cinv):
+        self.CentralInventory = cinv
+        return 
+
+
+
+    
+    def getCentralInventory(self):
+        return self.CentralInventory
+
+    def getResources(self):
+        return self.Resources
+        
+
+    def setInputDate(self,dt):
+        self.inputdate = dt 
+        return
+
+    def getInputDate(self):
+        return self.inputdate
+
+    def getUsecasename(self):
+        return self.Usecasename
+
+
+    def getNoOrders(self):
+        return self.NoOrders
+
+    def setNoOrders(self,noord):
+        self.NoOrders = noord
+
+    def getSchedulingHorizon(self):
+        return self.SchedulingHorizon
+
+    def setSchedulingHorizon(self,sch_h):
+        self.SchedulingHorizon = sch_h
+        return
+
+    def setStartDate(self,sdt):
+        self.StartDate = sdt
+        return
+
+    def getStartDate(self):
+        return self.StartDate
+
+
+    def getRandomSeed(self):
+        return self.RandomSeed
+
+    def getProducts(self):
+        return self.Products
+
+
+    def getProductionOrders(self):
+        return self.ProductionOrders
+
+    def getSelectedOrders(self):
+        return self.SelectedOrders
+
+        
+    #def get(self):
+     #return self.
+
+
+    def giveItemID(self):
+        self.itemid+=1
+        return self.itemid
+
+
+    def giveResouceID(self):
+        self.resourceid+=1
+        return self.resourceid
+
+    def giveDemandID(self):
+        self.demandid+=1
+        return self.demandid
+    
+
+
+###########################################################################################################
 class Schedule(object):
     def __init__(self,datadate,constructiondate,algname,data_df,workmgr):
 
+        
+
+        self.MyInstance = None
         self.DataExportDate = datadate
         self.ConstuctionDate = constructiondate
         self.AlgorithmName = algname
         self.DataFrame = data_df
+        self.Parameters = dict() # key: param name, val: param value
 
         workmgr.getSimulator().saveLog("REPORT: Constructing schedule: "+str(algname)+", cons date"+str(constructiondate))
        
@@ -211,6 +322,9 @@ class Schedule(object):
         return self.MyWeeks
     def getMyDays(self):
         return self.MyDays
+
+    def getInstance(self):
+        return self.MyInstance 
         
     def findMachineShift(self,day,workmgr):
 
@@ -343,9 +457,7 @@ class Machine(Resource):
         self.ProgressList = [] # [(event,(st,cp))]
         self.suspendedevents = dict() # key: event, val: processor
         
-   
 
-    
     
     def getSuspendedEvents(self):
         return self.suspendedevents
@@ -515,6 +627,16 @@ class ProductionOrder(Demand):
      
     def getFinalProduct(self):
         return self.getDemandType() #converting terminology
+
+    
+    def resetSimOperations(self):
+
+        oprseq = self.getFinalProduct().getOperationSequences()[self.getID()]
+
+        for opr in oprseq:
+            opr.resetSimFinished()
+           
+        return 
 
     def getSimExecData(self):
         return self.SimExecutionData
