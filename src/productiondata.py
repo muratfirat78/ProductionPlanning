@@ -20,6 +20,15 @@ class ProductionDataManager(DataManager):
     def getDemand_process_df(self):
         return self.demand_process_df
 
+    def _get_input_directory(self):
+        controller = self.getOperationsManager().getSimulator().getController()
+        if controller.input_dir is not None:
+            return str(controller.input_dir)
+        return os.path.join(
+            os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
+            controller.getUseCase()
+        )
+
 ###########################################################################################
     
     def ReadResources(self):
@@ -28,13 +37,9 @@ class ProductionDataManager(DataManager):
 
         self.getOperationsManager().getSimulator().saveLog("REPORT: "+str(self.getOperationsManager().getSimulator().getController().getUseCase()))
 
-        usecase = self.getOperationsManager().getSimulator().getController().getUseCase()
         simulator = self.getOperationsManager().getSimulator() 
         
-        abs_file_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
-            usecase
-        )
+        abs_file_path = self._get_input_directory()
 
         source_directory = '/content/'
 
@@ -187,8 +192,6 @@ class ProductionDataManager(DataManager):
 #####################################################################################################################################
     def ReadDemandFile(self):
 
-        usecase = self.getOperationsManager().getSimulator().getController().getUseCase()
-        
         source_directory = '/content/'
 
   
@@ -197,10 +200,7 @@ class ProductionDataManager(DataManager):
 
         if not self.getOperationsManager().getSimulator().getController().isOnline(): 
             
-            abs_file_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
-            usecase
-            )
+            abs_file_path = self._get_input_directory()
 
             for root, dirs, files in os.walk(abs_file_path):
                 for file in files: 

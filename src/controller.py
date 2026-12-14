@@ -1,4 +1,4 @@
-
+from pathlib import Path
 from visual import *
 from simulator import *
 from productionmain import *
@@ -6,7 +6,7 @@ from logisticsmain import *
 from ProductionMILPScheduling import * 
 
 class Controller:
-    def __init__(self,gitfolder,online):  
+    def __init__(self,gitfolder,online,metadata_dir=None,input_dir=None,output_dir=None):
         self.online = online
         self.VisualManager = VisualManager()
         self.VisualManager.setController(self)
@@ -16,6 +16,9 @@ class Controller:
         self.MILPManager = ProductionMILPManager(self.Simulator)
         self.UseCase = None
         self.GitDir = gitfolder
+        self.metadata_dir = Path(metadata_dir) if metadata_dir is not None else None
+        self.input_dir = Path(input_dir) if input_dir is not None else None
+        self.output_dir = Path(output_dir) if output_dir is not None else None
         
 
     def setGitDir(self,gitdir):
@@ -86,6 +89,8 @@ class Controller:
             self.applyUseCase()
 
         except Exception as e:
+            if self.metadata_dir is not None:
+                raise
             display("ERROR: in setting use case "+str(e))
             #self.getSimulator().saveLog("ERROR: in setting use case "+str(e))  
       
@@ -100,10 +105,13 @@ class Controller:
 
             source_directory = '/content/'
 
-            abs_file_path = os.path.join(
-                os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
-                "usecases"
-            )
+            if self.metadata_dir is not None:
+                abs_file_path = str(self.metadata_dir)
+            else:
+                abs_file_path = os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
+                    "usecases"
+                )
 
             #self.getSimulator().saveLog("REPORT: path "+str(abs_file_path))
 
@@ -192,6 +200,8 @@ class Controller:
                             
        
         except Exception as e:
+            if self.metadata_dir is not None:
+                raise
             display("ERROR: in reading use case "+str(e))  
      
         return
