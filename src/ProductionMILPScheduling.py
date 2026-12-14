@@ -21,7 +21,9 @@ class Job(object):
         self.Completion = None
         self.Type = mytype
         self.Preemptable = preempt
-        self.Name = mytype+"_"+str(myid)+"_"+str(myopr.getDemand().getFinalProduct().getPN())
+
+        dmndstr = ( str(myopr.getDemand().getFinalProduct().getPN())  if myopr!= None else "EndJob")
+        self.Name = mytype+"_"+str(myid)+"_"+dmndstr
         self.ID = myid
         self.MILPConstraint = None # sum(x_jm) <= 1
         self.PrecedenceConstraint = None # sum(x_j'm) <= sum(x_jm) for j -> j'
@@ -33,7 +35,8 @@ class Job(object):
         self.MatchEdgesDict = dict() # key: machine, val: [edges]
         self.StartVar = None
         self.ScheduledVar = None
-        self.ScheduledConstraint = None # A_j <= sum_m(c_mjx_mj)
+        self.ScheduledConstraint = None # A_j <= sum_m(x_mj)
+        self.RescheduleConstraint = None #  sum_m(c_mjx_mj) <= C_j
         self.AdaptedProcessTime = 0 
 
     def getMatchEdgesDict(self):
@@ -67,6 +70,14 @@ class Job(object):
 
     def getScheduledConstraint(self):
         return self.ScheduledConstraint
+
+    def setRescheduleConstraint(self,vr):
+        self.RescheduleConstraint = vr
+        return 
+
+    def getRescheduleConstraint(self):
+        return self.RescheduleConstraint
+    
     
          
         
@@ -283,8 +294,46 @@ class SchOperator(object):
     def getShiftjobs(self):
         return self.Shiftjobs
 ##################################################################################################
+class TimeSlot(object):
+    def __init__(self,starttime,endtime,length,stshft,endshft):
+        self.starttime = starttime
+        self.endtime = endtime
+        self.timelength = length
+        self.startshift = stshft
+        self.endshift = endshft
+        self.machine = None
+
+    def setMachine(self,mach):
+        self.machine = mach
+        return
+
+    def getMachine(self):
+        return self.machine
+        
+
+    def getStartTime(self):
+        return self.starttime
+
+    def getEndTime(self):
+        return self.endtime
+
+    def printTimeSlot(self):
+        mym = self.getMachine()
+        return ">> TimeSlot: "+str(self.starttime)+"-"+str(self.endtime)+", length: "+str(self.timelength)
+        #+", shifts: "+str([str((s.getStartTime(),s.getEndTime()))+", ("+str(s.getShiftNo())+")" for s in mym.getMyShifts() if (s.getEndTime() >= self.getStartTime()) and (s.getStartTime() <= self.getEndTime())])
+
+    def getTimeLength(self):
+        return self.timelength 
+
+    def getStartShift(self):
+        return self.startshift
+
+    def getEndShift(self):
+        return self.endshift
+    
+##################################################################################################
 class MatchVar(object):
-    def __init__(self,mach,job,start,stshift,comp):
+    def __init__(self,mach,job,start,stshift,comp,compshift):
         self.Machine = mach
         self.Job = job
         self.Start = start
@@ -293,6 +342,10 @@ class MatchVar(object):
         self.StartShift = stshift
         self.ShiftUse = dict()  #key: shift, val: used man-hour capacity
 
+        self.CompletionShift = compshift
+
+    def getCompletionShift(self):
+        return self.CompletionShift
 
     def getShiftUse(self):
         return self.ShiftUse
@@ -338,8 +391,103 @@ class SchMachine(object):
 
         self.makespanVar = None
         self.makespanCons = None
-        self.MatchingEdgesDict = dict() # key: shift, val: SlotEdgesDict  (key:(st,end), val: [EdgeVar]) 
+        self.MatchingEdgesDict = dict() # key: shift, val: SlotEdgesDict  (key:(st,end), val: [EdgeVar])
+        self.timeslots = []
 
+
+     
+
+    
+    def getTimeSlots(self):
+        return self.timeslots
+
+        
+
+########################################################################################################
+    def findTimeSlots(self):
+        
+        self.timeslots.clear()
+        
+        # initialization
+        starttime = self.getMyShifts()[0].getStartTime(); startshift = self.getMyShifts()[0]
+       
+
+        for schid in range(len(self.getSchedule())):
+            
+            schtuple = self.getSchedule()[schid] # ((startshift,starttime),(endshift,completion))
+            lastshift = schtuple[0][0]; endtime = schtuple[0][1]
+
+            
+            if starttime < endtime:
+
+                # bring last shift earlier, if necesary
+                if endtime == lastshift.getStartTime():
+                    lastshift_index = self.getMyShifts().index(lastshift)
+                    if lastshift_index > 0:
+                        lastshift = self.getMyShifts()[lastshift_index-1]
+                        if lastshift.getShiftNo() == 3:
+                            if lastshift_index > 0:
+                                lastshift = self.getMyShifts()[lastshift_index-1]
+                            else:
+                                break
+                    else:
+                        break
+                # bring last shift earlier, if necesary
+                endtime = min(lastshift.getEndTime()+1,endtime) 
+                
+                slotshift = startshift
+
+                # bring start shift later, if necesary
+                # in case job processing just finishes with the shift time
+
+                slotshift_index = self.getMyShifts().index(slotshift)
+                if starttime == slotshift.getEndTime():
+                    
+                    if slotshift_index < len(self.getMyShifts())-1:
+                        slotshift_index+=1
+                        slotshift = self.getMyShifts()[slotshift_index]
+                    else:
+                        break
+
+                # in case we land into 3. shift, skip it for slot start
+                
+                if slotshift.getShiftNo() == 3:
+                   
+                    if slotshift_index < len(self.getMyShifts())-1:
+                        slotshift_index+=1
+                        slotshift = self.getMyShifts()[slotshift_index]
+                    else:
+                        break
+
+                # bring start shift later, if necesary  
+                starttime = max(slotshift.getStartTime(),starttime)
+
+                # now calculate the length of the slot
+                slotstart = starttime
+                    
+                if slotstart < endtime:
+
+                    length = min(slotshift.getEndTime()+1,endtime) - slotstart
+ 
+
+                    # go through the shifts
+                    while slotshift.getEndTime() < lastshift.getStartTime(): 
+                        slotshift_index+=1
+                        slotshift = self.getMyShifts()[slotshift_index]
+                        length += min(slotshift.getEndTime()+1,endtime) - slotshift.getStartTime()
+
+                      
+
+                    # starttime,endtime,length,stshft,endshft
+                    myslot = TimeSlot(starttime,endtime,length,startshift,slotshift)  
+                    myslot.setMachine(self)
+                    self.timeslots.append(myslot)
+
+            starttime = schtuple[1][1]; startshift = schtuple[1][0]
+
+
+        return
+######################################################################################################################################
 
     def getMatchingEdgesDict(self):
         return self.MatchingEdgesDict
@@ -365,7 +513,7 @@ class SchMachine(object):
 
         activetime = 0
 
-        for schid in range(len(self.getJobStarts())):
+        for schid in range(len(self.getJobStarts())-1):
             starttuple = self.getJobStarts()[schid]
             activetime+= starttuple[0].getOperation().getRandVar().sampleValue()
 
@@ -413,8 +561,8 @@ class SchMachine(object):
            
      
         return timelength
-
-
+#################################################################################################
+    
 ################################################################################
 class Shift(object):
     def __init__(self,mydate,shiftno,start,shiftmins):
@@ -427,6 +575,13 @@ class Shift(object):
         self.MFCapconstraint = None
         self.BWCapconstraint = None
         self.FTEUse = dict() # key: process type, val: available man-hour in the shift. 
+        self.MFEdgeDict = dict() # key: machine, val: [edge]
+        self.BWEdgeDict = dict() # key: machine, val: [edge]
+
+    def getMFEdgeDict(self):
+        return self.MFEdgeDict 
+    def getBWEdgeDict(self):
+        return self.BWEdgeDict 
 
     def getFTEUse(self):
         return self.FTEUse
@@ -512,10 +667,39 @@ class ProductionMILPManager(MILPManager):
         self.bigM = 100000000
         self.epsilon = 0.001
         self.OperationJobDict = dict()
-        self.direct_jobs = 20; self.first_successors = 15; self.second_successors = 15; self.third_successors = 15; 
+        self.direct_jobs = 20; self.first_successors = 15; self.second_successors = 15; self.third_successors = 12; 
         self.MatchingTimeGranularity = 15
-        self.periodvarlimit = 50
-        self.jobvarlimit = 75
+        self.periodvarlimit = 5
+        self.jobvarlimit = 50
+        self.ScheduleDict = dict() # key: job, val: selected matching edge
+        self.reschedulingmode = False # this is true if there are job scheduled. 
+        self.LogInfo = dict() #key: Round, val: [infotext]
+        self.instancelog = True
+        self.jobselectionlog = True
+        self.matchingedgeslog = True
+
+    def isMatchingedgesLog(self):
+        return self.matchingedgeslog
+
+    def isInstanceConsLog(self):
+        return self.instancelog
+
+    def isJobselectionlog(self):
+        return self.jobselectionlog
+
+    def getLogInfo(self):
+        return self.LogInfo 
+
+    def getSheduleDict(self):
+        return self.ScheduleDict
+
+    def isReschedulingmode(self):
+        return self.reschedulingmode
+
+ 
+    def setReschedulingmode(self,myt):
+        self.reschedulingmode = myt
+        return 
 
 
     def increaseRunEdges(self):
@@ -687,88 +871,7 @@ class ProductionMILPManager(MILPManager):
         return (latest_completion-earliest_start)/(job.getCompletion()-job.getStart())
  
 ##############################################################################################################
-    def checkFeasibility(self,machine,slotlength,slotshifts,shift,starttime,job):
-
-        Reason = ""
-        completion = None
-        progress = self.getProgress()
-        shiftfteuse = dict()
-
-
-        #progress.value+=" > feasibility check 1.."+str(job.getEarliestStart())+"\n"
-
-        
-
-        if starttime < job.getEarliestStart(self.getSchedulableJobs()):
-            return (False,completion,shiftfteuse)
-
-        #progress.value+=" > feasibility check 2.."+"\n"
-
-        if job.getProcessTime() > slotlength:
-            Reason+=" Slot has shorter length than job proceess time"
-            return (False,completion,shiftfteuse)
-
-
-        #progress.value+=" > feasibility check 3.."+"\n"
-
-        if machine.getMachine().getName() != "OUT - Outsourced activity_(OUT - Outsourced)":
-            # check start conflicting jobs      
-            for jobsch in machine.getSchedule():
-                if jobsch[0][1] <= starttime and jobsch[1][1] >= starttime:
-                    return (False,completion,shiftfteuse) 
-
-
-        #progress.value+=" > feasibility check finding completion time .."+"\n"
-        
-        # tracking the start till the completion 
-        currenttime = starttime
-        procss_shft_strt = currenttime
-        proctime = job.getProcessTime()
-
-        shiftid = 0
-        
-        for slotshift in slotshifts:
-            if slotshift == shift:
-                break
-            shiftid+=1
-
-        currentshift = slotshifts[shiftid]
-        procss_shft_strt = starttime
-
-        
-        while proctime > 0: 
-            if proctime <= currentshift.getEndTime() - procss_shft_strt: 
-                currenttime = proctime+procss_shft_strt
-                shiftfteuse[currentshift] = proctime
-                proctime = 0       
-            else: 
-                shiftfteuse[currentshift] = (currentshift.getEndTime()+1 - procss_shft_strt)
-                shiftid+=1
-                if shiftid >= len(slotshifts):
-                    return (False,completion) 
-                proctime -= (currentshift.getEndTime()+1 - procss_shft_strt)
-                currentshift = slotshifts[shiftid]
-                procss_shft_strt = currentshift.getStartTime()
-                currenttime = procss_shft_strt
-
-        if machine.getMachine().getName() != "OUT - Outsourced activity_(OUT - Outsourced)":
-        # check completion conflicting jobs
-            for jobsch in machine.getSchedule():
-                if jobsch[0][1] <= currenttime and jobsch[1][1] >= currenttime:
-                    return (False,completion,shiftfteuse) 
-
-        if machine.getMachine().getName() != "OUT - Outsourced activity_(OUT - Outsourced)":
-        # now only jobs that are processed between start and completions times are left. 
-            for jobsch in machine.getSchedule():
-                if jobsch[0][1] >= starttime and jobsch[1][1] <= currenttime:
-                    return (False,completion,shiftfteuse) 
-
-        completion = currenttime
-
-        return (True,completion,shiftfteuse)     
-
-#############################################################################################################################
- 
+    
 ####################################################################################################################################
 
     def getShift(self,mytime):
@@ -787,7 +890,6 @@ class ProductionMILPManager(MILPManager):
         return self.getShiftStart(mytime)+self.shift_minutes*int((mytime%self.shift_minutes)>0)
 
     def getShiftNo(self,mytime):
-        
         return self.shiftmapping[self.convertSimTimeToDate(mytime).hour]
 
 
@@ -803,12 +905,17 @@ class ProductionMILPManager(MILPManager):
 
         progress = self.getProgress()
 
-        progress.value+=" Scheduling problem instance construction \n" 
+        logtopic = "Construct Instance"
+
+
+        if self.isInstanceConsLog():
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " Scheduling problem instance construction starts"
 
         passeddeadlines = 0
         self.setMatchingTimeGranularity(10)
 
-        progress.value+=" > Time slot length in minutes: "+str(self.getMatchingTimeGranularity())+"\n"
+        if self.isInstanceConsLog():
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > Time granularity in minutes: "+str(self.getMatchingTimeGranularity())
        
         self.setTimeHorizon(self.getSimulator().getTimeLimit())
 
@@ -828,6 +935,8 @@ class ProductionMILPManager(MILPManager):
                 previous_job = None
                 oprid = 1
                 for operation in operation_sequence:
+                    if self.isInstanceConsLog():
+                        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" >> Job ("+str(oprid)+") of opr "+operation.getName()+",is created. "
                     myjob = Job(operation,"Processing",True,self.giveJobID()) # args: myopr,mytype,preempt,myid
 
                     myjob.setGCD(self.getMatchingTimeGranularity())
@@ -853,6 +962,7 @@ class ProductionMILPManager(MILPManager):
                             
                                 
                         jobstoschedule+=1
+
                         
                    
                     self.getJobs().append(myjob);
@@ -870,6 +980,8 @@ class ProductionMILPManager(MILPManager):
                             passeddeadlines+=1
                             
 
+                        if self.isInstanceConsLog():
+                            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" >> Job ("+str(oprid)+") of opr "+myjob.getOperation().getName()+", has deadline "+str(prodorder.getDeadline())
                         myjob.setDeadLine(prodorder.getDeadline())
 
                         curr_deadline = self.convertSimTime(myjob.getDeadLine())#prodorder.getDeadline())
@@ -879,6 +991,8 @@ class ProductionMILPManager(MILPManager):
                         while predjob!= None:
                             
                             predjob.setDeadLine(self.convertSimTimeToLSTDate(successorlst))
+                            if self.isInstanceConsLog():
+                                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" >> Pred Job of opr "+predjob.getOperation().getName()+", has deadline "+str(self.convertSimTimeToLSTDate(successorlst))
                             successorlst = self.giveLST(predjob,successorlst)
                             predjob = predjob.getPredecessor()
                             preddepth+=1
@@ -897,11 +1011,22 @@ class ProductionMILPManager(MILPManager):
 
             if self.getMaxProcessTime() == self.getMinProcessTime():
                 self.setMaxProcessTime(self.getMaxProcessTime()+1)
-     
+
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > Selected orders: "+str(len(self.getSimulator().getController().getWorkManager().getSelectedOrders()))
+            
             progress.value+=" > Selected orders: "+str(len(self.getSimulator().getController().getWorkManager().getSelectedOrders()))+"\n"
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > Time horizon: "+str(self.getTimeHorizon())
             progress.value+=" > Time horizon: "+str(self.getTimeHorizon())+"\n"
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > No Jobs: "+str(len(self.getJobs()))+", to be scheduled: "+str(jobstoschedule)
             progress.value+=" > No Jobs: "+str(len(self.getJobs()))+", to be scheduled: "+str(jobstoschedule)+ "\n" 
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > No Machines: "+str(len(self.getMachines()))+", No Operators: "+str(len(self.getOperators()))
             progress.value+=" > No Machines: "+str(len(self.getMachines()))+", No Operators: "+str(len(self.getOperators()))+"\n"
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > PASSED deadlines  "+str(passeddeadlines)
             progress.value+=" > PASSED deadlines  "+str(passeddeadlines)+" \n" 
                             
 
@@ -911,6 +1036,8 @@ class ProductionMILPManager(MILPManager):
          
             # time count: 
 
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " > Shift creation starts.. "
             #progress.value+=" > Shift creation starts.. "+ "\n" 
             mytime = 0
             prev_shift = None
@@ -930,9 +1057,9 @@ class ProductionMILPManager(MILPManager):
                 myshift = Shift(mydate.date(),shftno,mytime,self.shift_minutes)
                 if not mydate.date() in self.getShifts():
                     self.getShifts()[mydate.date()] = dict()
-                
-                #progress.value+=" >> date: "+str(mydate.date())+", shift no "+str(shftno)+"\n"
-                
+
+                if self.isInstanceConsLog():
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " >> date: "+str(mydate.date())+", shift no "+str(shftno)+", ["+str(myshift.getStartTime())+":"+str(myshift.getEndTime())+"]"
                
                 self.getShifts()[mydate.date()][shftno] = myshift
 
@@ -945,6 +1072,10 @@ class ProductionMILPManager(MILPManager):
 
             
             #progress.value+=" > Shift creation completed.. "+ "\n" 
+
+            if self.isInstanceConsLog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" > Shift creation completed.. "
+                   
 
             
             for mach in self.getMachines():  
@@ -963,6 +1094,8 @@ class ProductionMILPManager(MILPManager):
                     #progress.value+=" shifts on first date .."+str([k for k in self.getShifts()[mydate.date()].keys()])+"\n"
                     currentshift = self.getShifts()[mydate.date()][3] # very first shift
                 else:
+                    
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = "ERROR: first date not in shifts.."
                     progress.value+="ERROR: first date not in shifts.."+"\n"
 
                 #progress.value+="first shift none? "+str(currentshift== None)+"\n"
@@ -976,7 +1109,10 @@ class ProductionMILPManager(MILPManager):
 
                                 processmachine = mach.getMachine()
 
+                                if self.isInstanceConsLog():
+                                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" >> Mach "+processmachine.getName()+", Shift: "+currentshift.printShift(self)
                                 #progress.value+=" >> Mach "+processmachine.getName()+", Shift: "+currentshift.printShift(self)+"\n"
+                          
                                 #progress.value+=" >> Shift start slot: "+str(slotstart)+", granularity: "+str(self.getMatchingTimeGranularity())+"\n"
 
                                 while slotstart < currentshift.getEndTime():
@@ -1002,14 +1138,22 @@ class ProductionMILPManager(MILPManager):
                             
                     currentshift = currentshift.getNext()
 
+            
 
-                if mach.getMachine().getName() == "UMC400_(M5-06)":
-                    progress.value+=" mach "+mach.getMachine().getName()+" no.shifts: "+str(len(mach.getMyShifts()))+"\n"
-                
+            endjob = Job(None,"Schedule_End",False,self.giveJobID()) # args: myopr,mytype,preempt,myid
+            for mach in self.getMachines():
+                mach.getSchedule().append(((mach.getMyShifts()[-1],mach.getMyShifts()[-1].getEndTime()+1-self.getMatchingTimeGranularity()),(mach.getMyShifts()[-1],mach.getMyShifts()[-1].getEndTime())))
+                mach.getJobStarts().append((endjob,mach.getMyShifts()[-1].getEndTime()+1-self.getMatchingTimeGranularity()))
 
+                mach.findTimeSlots()
+
+                progress.value+= " Initial time slot mach: "+mach.getMachine().getName()+"\n"
+                for timeslot in mach.getTimeSlots():
+                    progress.value+= timeslot.printTimeSlot()+"\n"
             
 
         except Exception as e:
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="ERROR: MILP instance construction "+str(e)
             progress.value+="ERROR: MILP instance construction "+str(e)+"\n"
             
         return
@@ -1021,6 +1165,11 @@ class ProductionMILPManager(MILPManager):
         progress = self.getProgress()
 
         reportdict = dict()
+
+        logtopic = "Schedule Construction"
+
+       
+        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" Schedule construction starts.."
         
         self.constructInstance()
 
@@ -1032,14 +1181,21 @@ class ProductionMILPManager(MILPManager):
 
         totalscheduled = 0
         nrscheduled = 1
+        last_scheduled = -1
 
         ########## MAIN SCHEDULING LOOP: MILP RUNS ############################
         # Stopping criteria: 1- No match found, 2- No job scheduled      
         while nrscheduled > 0: 
             
+            
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" New Round model to be initiated.. "
+          
             self.MILPModel = pywraplp.Solver.CreateSolver(self.solverType)
             if not self.MILPModel:
-                progress.value+=" > ERROR: Model could not be created.."+"\n"
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" > ERROR: Model could not be created.."
+
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" New Round LP solver model initiated.. "+"\n"
+           
             objective = self.MILPModel.Objective(); objective.SetMaximization()
 
             try: 
@@ -1050,38 +1206,51 @@ class ProductionMILPManager(MILPManager):
                         capcons2 = self.MILPModel.Constraint(0,myshift.getOperatorCapacity("Benchwork",self),str(myshift.getDay())+"_"+str(shiftno)+"_BWcap")
                         myshift.setBWCapconstraint(capcons2)
             except Exception as e:
-                progress.value+="ERROR: in shift constraints "+str(e)+"\n"
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="ERROR: in creating shift constraints "+str(e)
+              
 
             self.selectJobs(self.MILPRound)
             self.findMatchingEdges()
             
             if self.getRunEdges() == 0: 
                 break 
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="Round "+str(self.MILPRound)+" checking conflicts..."
 
-            '''
-            for mach in self.getMachines():  
-                if mach.getMachine().getName() == "M3-02_(FR3_02)":
-                    progress.value+=" > Mach "+mach.getMachine().getName()+"\n"
-                    for myshift,edgedict in mach.getMatchingEdgesDict().items():
-                        if sum([len(edgevarlist) for timeperiod,edgevarlist in edgedict.items()]) > 0:
-                            progress.value+=" >>   Shift: "+myshift.printShift(self)+"\n"
-                            progress.value+=" >>>    Edges"+str([str(timeperiod)+":"+str(len(edgevarlist)) for timeperiod,edgevarlist in edgedict.items() if len(edgevarlist) > 0])+"\n" 
-                        #progress.value+=" >>>    Set*Edges"+str([str(timeperiod)+":"+str(len(set(edgevarlist))) for timeperiod,edgevarlist in edgedict.items() ])+"\n" 
-            '''
-            
             self.checkConflicts()
-            progress.value+="Round "+str(self.MILPRound)+" starts solving... \n" 
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="Round "+str(self.MILPRound)+" starts solving..." 
+
       
             nrscheduled = self.solveProblem()
-            totalscheduled+=nrscheduled 
-            self.MILPRound+=1
+
+            if not self.isReschedulingmode(): 
+                totalscheduled+=nrscheduled 
+            else:
+                nrscheduled = last_scheduled 
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="Round "+str(self.MILPRound)+" solved, scheduled "+str(nrscheduled )
+            progress.value+="Round "+str(self.MILPRound)+" solved, scheduled "+str(nrscheduled )+"\n" 
+
+            self.MILPRound+=int(self.isReschedulingmode())
+
+            self.setReschedulingmode(not self.isReschedulingmode())
+            
+            if nrscheduled > 0: 
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="Round "+str(self.MILPRound)+" rescheduling:"+str(self.isReschedulingmode())
+                progress.value+="Round "+str(self.MILPRound)+" rescheduling:"+str(self.isReschedulingmode())+"\n" 
+
+            #if (self.MILPRound > 1):
+            #    break
+
+            last_scheduled = nrscheduled
+
+            
         ########## MAIN SCHEDULING LOOP: MILP RUNS ############################
 
-
+   
         progress.value+=" total scheduled jobs: "+str(totalscheduled)+", all to schedule: "+str(len([j for j in self.getJobs() if not (j.getOperation().isCancelled() or j.getOperation().isFinished())]))+"\n"
 
         tardyorders = 0; completedorders = 0; totallateness = 0
          # check precedence feasibility:  
+        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" checking precedence feasibilities.. "
         progress.value+=" checking precedence feasibilities.. "+"\n"
         for prodorder in self.getSimulator().getController().getWorkManager().getSelectedOrders():
             operation_sequence = prodorder.getFinalProduct().getOperationSequences()[prodorder.getID()]
@@ -1103,6 +1272,7 @@ class ProductionMILPManager(MILPManager):
                 
                 if active_predecessor != None:
                     if active_predecessor.getCompletion() > operation.getStart():
+                        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="Precedence violation: operation "+str(operation.getName())+" starts "+str(operation.getStart())+" before pred "+str(active_predecessor.getName())+" gets completed"+str(active_predecessor.getCompletion())
                         progress.value+="Precedence violation: operation "+str(operation.getName())+" starts "+str(operation.getStart())+" before pred "+str(active_predecessor.getName())+" gets completed"+str(active_predecessor.getCompletion())+"\n"
                         
                 active_predecessor = operation
@@ -1110,6 +1280,7 @@ class ProductionMILPManager(MILPManager):
        
 
         try: 
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = " Finding machine utilizations and schedules "
             progress.value+="finding machine utilizations and schedules "+"\n"
 
             schedule_end_date = self.convertSimTimeToDate(self.getTimeHorizon())
@@ -1123,9 +1294,10 @@ class ProductionMILPManager(MILPManager):
                 if resource in self.getMachineDict():
 
                     machine = self.getMachineDict()[resource]
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = "Utilization of machine "+resource.getName()+": "+str(round(machine.calculateUtilization(),2))
                     progress.value+= "Utilization of machine "+resource.getName()+": "+str(round(machine.calculateUtilization(),2))+"\n"   
                     reportdict["Utilization_"+str(len(reportdict))] = (" Machine "+resource.getName(),str(round(machine.calculateUtilization(),2))+" %")
-                    for schid in range(len(machine.getJobStarts())):
+                    for schid in range(len(machine.getJobStarts())-1):
                         schtuple = machine.getSchedule()[schid]; starttuple = machine.getJobStarts()[schid]
     
                         schedule_row = {"PN":starttuple[0].getProduct().getPN(),"Quantity":starttuple[0].getOperation().getDemand().getQuantity(),"Work Orders/Start":self.convertSimTimeToDate(schtuple[0][1]),"Work Orders/End":self.convertSimTimeToDate(schtuple[1][1]),"Work Orders/Work Center":machine.getMachine().getName(),"Work Orders/Expected Duration":starttuple[0].getOperation().getRandVar().sampleValue(),"Product/ID":starttuple[0].getOperation().getDemand().getFinalProduct().getID() ,"Quantity":starttuple[0].getOperation().getDemand().getQuantity(),"Product":starttuple[0].getOperation().getDemand().getFinalProduct().getName(),"Deadline":starttuple[0].getOperation().getDemand().getDeadline(),"Reference":starttuple[0].getOperation().getDemand().getReference()}
@@ -1134,6 +1306,7 @@ class ProductionMILPManager(MILPManager):
                     
 
             source_directory = '/content/'
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =  "schedules of machines... "
             progress.value+= "schedules of machines... "+"\n"  
             for resource in self.getSimulator().getController().getWorkManager().getResources():
                 if resource in self.getMachineDict():
@@ -1201,173 +1374,199 @@ class ProductionMILPManager(MILPManager):
             reportdict["Lateness_"+str(len(reportdict))] = ("Overall maximum",maxlateness)
            
         except Exception as e:
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =  "ERROR: in writing machine schedules "+str(e)
             progress.value+="ERROR: in writing machine schedules "+str(e)+"\n"     
 
         try: 
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = ">>> MILP parameters -> schedulable jobs: "+str(self.direct_jobs)+", first_successors: "+str(self.first_successors)+", second_successors: "+str(self.second_successors)
             progress.value+=">>> MILP parameters -> schedulable jobs: "+str(self.direct_jobs)+", first_successors: "+str(self.first_successors)+", second_successors: "+str(self.second_successors)+"\n"
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = ">>> Completed orders: "+str(completedorders)+"/ "+str(len(self.getSimulator().getController().getWorkManager().getSelectedOrders()))
             progress.value+=">>> Completed orders: "+str(completedorders)+"/ "+str(len(self.getSimulator().getController().getWorkManager().getSelectedOrders()))+"\n"
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = ">>> Tardy orders: "+str(tardyorders)+", total lateness: "+str(totallateness)
             progress.value+=">>> Tardy orders: "+str(tardyorders)+", total lateness: "+str(totallateness)+"\n"
             
             progress.value+="writing the output "+"\n"
             self.getSimulator().getController().getWorkManager().writeDataOutPut("MILP",reportdict)
+
+
+            log_df= pd.DataFrame(columns=["ID","Text"])
+            logid = 0
+            for topic,text in self.getLogInfo().items():
+                report_line = pd.DataFrame({"ID":[topic],"Text":[text]})
+                logid+=1
+                log_df = pd.concat([log_df,report_line],ignore_index=True)
+
+            if not self.getSimulator().getController().isOnline(): 
+                log_df.to_csv(os.path.join("..", "data", "schedules","LOG.csv"),index = False)
+            
+            
         except Exception as e:
                 progress.value+="ERROR: in writing the output "+str(e)+"\n"
         
 
         return 
 #########################################################################################################################
+    def printSelectedMachineJobs(self,machinejobs,machinedict,logtopic,joblimit,nopreds,predjobscounted,predjobs):
+
+        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" machine jobs after "+str(nopreds)+"-pred job selection:"
+        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =str(nopreds)+"-pred counted: "+str(predjobscounted)+" <? "+str(joblimit)+"all "+str(nopreds)+"-pred: "+str(predjobs)+", all jobs: "+str(len(self.SchedulableJobs))
+        
+        for mach,joblist in machinejobs.items():
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" Machine "+str(mach.getName())+" - jobs "+str(len(joblist))+"/"+str(len(machinedict[mach]))
+        return
 
 #####################################################################################################################################################        
     def selectJobs(self,milprun):
 
         minjobpermachine = 3
         progress = self.getProgress()
+
+        logtopic = "Job Selection_Round "+str(milprun)
+
+        if self.isJobselectionlog():
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" Job Selection starts.."
+
+            
         try: 
 
-            machinedict = dict()
-            machinejobs = dict() # to check if every machine has some candidate jobs 
-
-            for res in self.getSimulator().getController().getWorkManager().getResources():
-                if res.getType() == "Machine":
-
-
-                    var_str = 'ms_'+str(res.getName())
-                    spanvar = self.MILPModel.NumVar(0,1000000,var_str)
-
-                    self.getMachineDict()[res].setMakeSpanVar(spanvar)
-                    self.MILPModel.Objective().SetCoefficient(self.getMachineDict()[res].getMakeSpanVar(),-1)
-                    self.getMachineDict()[res].setMakeSpanCons(self.MILPModel.Constraint(0,0,var_str+'_cons'))
-                    self.getMachineDict()[res].getMakeSpanCons().SetCoefficient(self.getMachineDict()[res].getMakeSpanVar(),-1)
-                    
-                    machinejobs[res] = [] # this dictionary\ keeps the jobs that are in the scheduling model 
-                    machinedict[res] = [] # this dictionary keeps the jobs that can be in the scheduling model
             
+            
+            if not self.isReschedulingmode():
 
-            allschedulables = [j for j in self.getJobs() if j.isSchedulable() and len(j.getOperation().getAlternativeResources()) > 0]
-            EDDordered = sorted(allschedulables,key=lambda x: x.getDeadLine(), reverse= False)
+                self.SchedulableJobs = []
 
-
-            self.SchedulableJobs = []; 
-            nopredjobs = []; nopredscounted = 0
-
-            for j in EDDordered:
-                for mach in j.getOperation().getAlternativeResources():
-                    machinedict[mach].append(j)
-                directinsert = False
+                machinedict = dict()
+                machinejobs = dict() # to check if every machine has some candidate jobs 
+    
+                for res in self.getSimulator().getController().getWorkManager().getResources():
+                    if res.getType() == "Machine":
+    
+                        machinejobs[res] = [] # this dictionary\ keeps the jobs that are in the scheduling model 
+                        machinedict[res] = [] # this dictionary keeps the jobs that can be in the scheduling model
                 
-                if (min([len(machinejobs[mach]) for mach in j.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1 ) :
-                    
-                    directinsert = True
-                else:
-                    if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in j.getOperation().getAlternativeResources()]:
-                        directinsert = True
-                    
-                if nopredscounted < self.direct_jobs+1000000*int(directinsert):
-                    nopredjobs.append(j)
-                    self.SchedulableJobs.append(j)
+    
+                allschedulables = [j for j in self.getJobs() if j.isSchedulable() and len(j.getOperation().getAlternativeResources()) > 0]
+                EDDordered = sorted(allschedulables,key=lambda x: x.getDeadLine(), reverse= False)
+    
+    
+                
+                nopredjobs = []; nopredscounted = 0
+    
+                for j in EDDordered:
                     for mach in j.getOperation().getAlternativeResources():
-                        machinejobs[mach].append(j)
+                        machinedict[mach].append(j)
+                    directinsert = False
+                    
+                    if (min([len(machinejobs[mach]) for mach in j.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1 ) :
                         
-                    nopredscounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model. 
+                        directinsert = True
+                    else:
+                        if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in j.getOperation().getAlternativeResources()]:
+                            directinsert = True
+                        
+                    if nopredscounted < self.direct_jobs+1000000*int(directinsert):
+                        nopredjobs.append(j)
+                        self.SchedulableJobs.append(j)
+                        for mach in j.getOperation().getAlternativeResources():
+                            machinejobs[mach].append(j)
+                            
+                        nopredscounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model. 
 
-            progress.value+=" machine jobs after no-pred job selection:" +"\n"
-            progress.value+=" nopredscounted: "+str(nopredscounted)+" <? "+str(self.direct_jobs)+"all no-pred: "+str(len(nopredjobs))+", all jobs: "+str(len(self.SchedulableJobs))+"\n"
+                if self.isJobselectionlog():
+                    self.printSelectedMachineJobs(machinejobs,machinedict,logtopic,self.direct_jobs,0,nopredscounted,len(nopredjobs))  #logtopic,joblimit,nopreds,predjobscounted,predjobs
+               
+
+                
+                onepredjobs = []; onepredcounted = 0
+                for job in nopredjobs:
+                    successor = job.getSuccessortoSchedule()
+                    if successor!= None: 
+                        
+                        for mach in successor.getOperation().getAlternativeResources():
+                            machinedict[mach].append(successor)
+                        directinsert = False
+                        if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1 ) :
+                            directinsert = True
+                        else:
+                            if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
+                                directinsert = True
+                        
+                        if onepredcounted < self.first_successors+1000000*int(directinsert):
+                            onepredjobs.append(successor)
+                            self.SchedulableJobs.append(successor)
+                            for mach in successor.getOperation().getAlternativeResources():
+                                machinejobs[mach].append(successor)
+                            
+                            onepredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
+    
+
+                if self.isJobselectionlog():
+                    self.printSelectedMachineJobs(machinejobs,machinedict,logtopic,self.first_successors,1,onepredcounted,len(onepredjobs))  #logtopic,joblimit,nopreds,predjobs
+                   
            
-            #for mach,joblist in machinejobs.items():
-            #    progress.value+=" machine "+str(mach.getName())+" - jobs "+str(len(joblist))+"/"+str(len(machinedict[mach]))+"\n"
-            
-            
-            onepredjobs = []; onepredcounted = 0
-            for job in nopredjobs:
-                successor = job.getSuccessortoSchedule()
-                if successor!= None: 
-                    
-                    for mach in successor.getOperation().getAlternativeResources():
-                        machinedict[mach].append(successor)
-                    directinsert = False
-                    if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1 ) :
-                        directinsert = True
-                    else:
-                        if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
-                            directinsert = True
-                    
-                    if onepredcounted < self.first_successors+1000000*int(directinsert):
-                        onepredjobs.append(successor)
-                        self.SchedulableJobs.append(successor)
-                        for mach in successor.getOperation().getAlternativeResources():
-                            machinejobs[mach].append(successor)
+                twopredjobs = []; twopredcounted = 0
+                for job in onepredjobs:
+                    successor = job.getSuccessortoSchedule()
+                    if successor!= None: 
                         
-                        onepredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
-
-
-
-            progress.value+=" machine jobs after 1-pred job selection:" +"\n"
-            progress.value+=" onepredcounted: "+str(onepredcounted)+" <? "+str(self.first_successors)+", all 1-pred: "+str(len(onepredjobs))+", all jobs: "+str(len(self.SchedulableJobs))+"\n"
-            #for mach,joblist in machinejobs.items():
-            #    progress.value+=" machine "+str(mach.getName())+" - jobs "+str(len(joblist))+"/"+str(len(machinedict[mach]))+"\n"
-
-
-            twopredjobs = []; twopredcounted = 0
-            for job in onepredjobs:
-                successor = job.getSuccessortoSchedule()
-                if successor!= None: 
-                    
-                    for mach in successor.getOperation().getAlternativeResources():
-                        machinedict[mach].append(successor)
-                    directinsert = False
-                    if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1  ) :
-                        directinsert = True
-                    else:
-                        if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
-                            directinsert = True
-                    
-                    if twopredcounted < self.second_successors+1000000*int(directinsert):
-                        twopredjobs.append(successor)
-                        self.SchedulableJobs.append(successor)
                         for mach in successor.getOperation().getAlternativeResources():
-                            machinejobs[mach].append(successor)
-                        twopredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
-
-
-                
-            progress.value+=" machine jobs after 2-pred job selection:" +"\n"
-            progress.value+=" twopredcounted: "+str(twopredcounted)+" <? "+str(self.second_successors)+", all 2-pred: "+str(len(twopredjobs))+", all jobs: "+str(len(self.SchedulableJobs))+"\n"
-            
-            #for mach,joblist in machinejobs.items():
-                #progress.value+=" machine "+str(mach.getName())+" - jobs "+str(len(joblist))+"/"+str(len(machinedict[mach]))+"\n" 
-
-
-            threepredjobs = []; threepredcounted = 0
-            for job in twopredjobs:
-                successor = job.getSuccessortoSchedule()
-                if successor!= None: 
-                    
-                    for mach in successor.getOperation().getAlternativeResources():
-                        machinedict[mach].append(successor)
-                    directinsert = False
-                    if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1  ):
-                        directinsert = True
-                    else:
-                        if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
+                            machinedict[mach].append(successor)
+                        directinsert = False
+                        if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1  ) :
                             directinsert = True
-                    
-                    if threepredcounted < self.third_successors+1000000*int(directinsert):
-                        threepredjobs.append(successor)
-                        self.SchedulableJobs.append(successor)
+                        else:
+                            if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
+                                directinsert = True
+                        
+                        if twopredcounted < self.second_successors+1000000*int(directinsert):
+                            twopredjobs.append(successor)
+                            self.SchedulableJobs.append(successor)
+                            for mach in successor.getOperation().getAlternativeResources():
+                                machinejobs[mach].append(successor)
+                            twopredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
+
+                if self.isJobselectionlog():
+                    self.printSelectedMachineJobs(machinejobs,machinedict,logtopic,self.second_successors,2,twopredcounted,len(twopredjobs))  #logtopic,joblimit,nopreds,predjobs
+                 
+    
+                threepredjobs = []; threepredcounted = 0
+                for job in twopredjobs:
+                    successor = job.getSuccessortoSchedule()
+                    if successor!= None: 
+                        
                         for mach in successor.getOperation().getAlternativeResources():
-                            machinejobs[mach].append(successor)
-                        threepredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
+                            machinedict[mach].append(successor)
+                        directinsert = False
+                        if (min([len(machinejobs[mach]) for mach in successor.getOperation().getAlternativeResources()]) < minjobpermachine - milprun + 1  ):
+                            directinsert = True
+                        else:
+                            if "__export__.mrp_workcenter_68_8bff6631" in [mach.getID() for mach in successor.getOperation().getAlternativeResources()]:
+                                directinsert = True
+                        
+                        if threepredcounted < self.third_successors+1000000*int(directinsert):
+                            threepredjobs.append(successor)
+                            self.SchedulableJobs.append(successor)
+                            for mach in successor.getOperation().getAlternativeResources():
+                                machinejobs[mach].append(successor)
+                            threepredcounted+=(1-int(directinsert)) # count this job if it is not directly to insert in the model
 
 
-                
-            progress.value+=" machine jobs after 3-pred job selection:" +"\n"
-            progress.value+=" 3predcounted: "+str(threepredcounted)+" <? "+str(self.third_successors)+", all 3-pred: "+str(len(threepredjobs))+", all jobs: "+str(len(self.SchedulableJobs))+"\n"
-            
-            #for mach,joblist in machinejobs.items():
-            #    progress.value+=" machine "+str(mach.getName())+" - jobs "+str(len(joblist))+"/"+str(len(machinedict[mach]))+"\n"  
+                if self.isJobselectionlog():
+                    self.printSelectedMachineJobs(machinejobs,machinedict,logtopic,self.third_successors,3,threepredcounted,len(threepredjobs))  #logtopic,joblimit,nopreds,predjobs
+        
+     
+            else:
+                jobstoremove = []
+                for job in self.SchedulableJobs:
+                    if not job in self.getSheduleDict():
+                        jobstoremove.append(job)
 
+                for jobtoremove in jobstoremove:
+                    self.SchedulableJobs.remove(jobtoremove)
+                        
 
-
+            if self.isJobselectionlog():
+                self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" Selecting jobs:  all selected ones: "+str(len(self.SchedulableJobs))
 
             tolerancecheck = False
             tolerances = []
@@ -1381,9 +1580,10 @@ class ProductionMILPManager(MILPManager):
             tolerances.sort(key=lambda x: x[1], reverse=True)
     
             
-            progress.value+=" >>> tolerances: "+str([(x[0].getName(),x[1]) for x in tolerances if x[1] > 50])+"\n"
+            #progress.value+=" >>> tolerances: "+str([(x[0].getName(),x[1]) for x in tolerances if x[1] > 50])+"\n"
             
         except Exception as e:
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="ERROR: in finding jobstomatch "+str(e)
             progress.value+="ERROR: in finding jobstomatch "+str(e)+"\n" 
             
 
@@ -1404,7 +1604,9 @@ class ProductionMILPManager(MILPManager):
     def findMatchingEdges(self):
 
         progress = self.getProgress()
-        self.resetRunEdges()
+        self.resetRunEdges()        
+
+        logtopic = "Finding Matchine Edges_Round_"+str(self.MILPRound)
         
         for mach in self.getMachines():
 
@@ -1415,19 +1617,42 @@ class ProductionMILPManager(MILPManager):
             mach.getMatches().clear()
    
         try: 
- 
+
+            nrjobs = 0
             for job in self.getSchedulableJobs():
                  # sum(x_jm) <= 1
-                job.setMILPConstraint(self.MILPModel.Constraint(0,1,job.getProduct().getPN()+"_"+job.getOperation().getName()+"_"+str(job.getID())+'_cons'))
-                job.setPrecedenceConstraint(None); job.setPrecedenceConstraint2(None); 
+
+
+                if self.isMatchingedgesLog():
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =">>>>> START >>>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", pred-deg: "+str(self.givePrecedenceDegree(job))+", alt machs: "+str(len(job.getOperation().getAlternativeResources()))
+
+                if self.isReschedulingmode():
+                    if not job in self.getSheduleDict():
+                        continue
+                
+                cons_str = job.getProduct().getPN()+"_"+job.getOperation().getName()+"_"+str(job.getID())+'_cons'
+
+              
+                
+                job.setMILPConstraint(self.MILPModel.Constraint(0,1,cons_str)) # sum_m(x_mj) <= 1, for all j 
+                
+                job.setPrecedenceConstraint(None); job.setPrecedenceConstraint2(None)
                 job.getMyMatches().clear()
                 job.getMatchEdgesDict().clear()
-                job.setScheduledVar(self.MILPModel.IntVar(0.0,1,'Sch_'+str(job.getID())+" "+str(job.getOperation().getDemand().getID())))  # A_{j})
+                
+                var_lb = 0 if not self.isReschedulingmode() else 1
+                
+                job.setScheduledVar(self.MILPModel.IntVar(var_lb,1,'Sch_'+str(job.getID())+" "+str(job.getOperation().getDemand().getID())))  # A_{j})
                 job.setScheduledConstraint(self.MILPModel.Constraint(0,0,'Job_'+str(job.getID())+'_schcons')) # A_j == sum_m(x_mj)
                 job.getScheduledConstraint().SetCoefficient(job.getScheduledVar(),1)
 
-                #self.MILPModel.Objective().SetCoefficient(job.getScheduledVar(),self.bigM)
+  
 
+                #self.MILPModel.Objective().SetCoefficient(job.getScheduledVar(),self.bigM)
+                if self.isReschedulingmode():
+                    job.setRescheduleConstraint(self.MILPModel.Constraint(0,self.getSheduleDict()[job].getCompletion(),'Job_'+str(job.getID())+'reschcons'))
+                
+   
             
                 ### precedence constraints
                 if job.getSuccessortoSchedule()!= None:
@@ -1435,177 +1660,152 @@ class ProductionMILPManager(MILPManager):
                     if job.getSuccessortoSchedule() in self.getSchedulableJobs():
                         cons_str = job.getProduct().getPN()+"_"+job.getOperation().getName()+"_"+str(job.getID())
 
-                         #sum(x_mj') <= sum(x_mj) for j -> j'
-                        job.setPrecedenceConstraint(self.MILPModel.Constraint(-1,self.epsilon,cons_str+'_preccons1'))
+                        # sum(x_mj') <= sum(x_mj) for j -> j' | if rescheduling: sum(x_mj') = sum(x_mj)
+                        cons_lb = -1 if not self.isReschedulingmode() else 0
+                        job.setPrecedenceConstraint(self.MILPModel.Constraint(cons_lb,0,cons_str+'_preccons1'))
 
-                         # sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})+M*(1-sum(x_j'm))  for j -> j'
-                        job.setPrecedenceConstraint2(self.MILPModel.Constraint(0,self.bigM,cons_str+'_preccons2'))
-                        
- 
+                        # sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})+M*(1-sum(x_j'm))  for j -> j' | if rescheduling: sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})
+                        cons_lb = 0 if not self.isReschedulingmode() else -self.bigM; 
+                        cons_ub = self.bigM if not self.isReschedulingmode() else 0; 
+                        job.setPrecedenceConstraint2(self.MILPModel.Constraint(cons_lb,cons_ub,cons_str+'_preccons2'))
+
+
+                nrjobs+=1
                 ####  CHECK MACHINES FOR THE JOB:  SCHEDULE: SLOT - [JOB] - SLOT - [JOB] 
                 ##  The following code searches slots for fitting the job process time
+
+                
+                # use the edge that was selected in scheduling run
+                if self.isReschedulingmode(): 
+            
+                    sch_e = self.getSheduleDict()[job]
+                   
+                    if sch_e.getMachine() not in job.getMatchEdgesDict():
+                            job.getMatchEdgesDict()[sch_e.getMachine()] = []
+
+                   
+                        
+                    job.getMatchEdgesDict()[sch_e.getMachine()].append(sch_e.getCompletion())
+                    var_str = 'x_'+str(sch_e.getMachine().getMachine().getMachineCode())+'_'+str(job.getID())+" "+str(job.getOperation().getDemand().getID())+" "+str(len(job.getMyMatches()))
+                    matchvar = self.MILPModel.IntVar(0.0,1,var_str)  # x_{m,j}
+
+                    job.getMILPConstraint().SetCoefficient(matchvar,1) # sum_{m}(x_mj) <= 1
+                    job.getScheduledConstraint().SetCoefficient(matchvar,-1) # delta_j <= sum_{m}(x_mj}
+                    job.getRescheduleConstraint().SetCoefficient(matchvar,sch_e.getCompletion()) # sum_{m}(x_mj} <= C_j
+
+                  
+
+                    if job.getPrecedenceConstraint() != None:
+                        job.getPrecedenceConstraint().SetCoefficient(matchvar,-1)   # sum(x_j'm) <= sum(x_jm)  for j -> j'  
+
+                        # sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})+M*(1-sum(x_j'm)) |(resch) sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})  for j -> j'
+                        job.getPrecedenceConstraint2().SetCoefficient(matchvar,sch_e.getCompletion())  
+                        
+
+                   
+                    
+                    if job.getPredecessortoSchedule() != None:
+                        if job.getPredecessortoSchedule() in self.getSchedulableJobs():                
+                            if job.getPredecessortoSchedule().getPrecedenceConstraint() != None:         
+                                job.getPredecessortoSchedule().getPrecedenceConstraint().SetCoefficient(matchvar,1)
+                                job.getPredecessortoSchedule().getPrecedenceConstraint2().SetCoefficient(matchvar,-sch_e.getStart())
+
+                    sch_e.getMachine().getMatches().append(sch_e)
+                    job.getMyMatches().append(sch_e)
+                    sch_e.setMILPVar(matchvar)
+                    self.MILPModel.Objective().SetCoefficient(matchvar,-sch_e.getCompletion())
+
+
+                    if self.isMatchingedgesLog():
+                        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =" Rescheduling default variable: "+str(sch_e.getMILPVar().name())+", job edges: "+str(len(sch_e.getJob().getMyMatches()))
+                        self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =">>>>>>>>> Edge "+" ("+str(sch_e.getJob().getProduct().getPN())+"):  "+str(sch_e.getStart())+"-"+str(sch_e.getCompletion())+", p: "+str(sch_e.getJob().getProcessTime())+", mach: "+str(sch_e.getMachine().getMachine().getName())
+                    
+                # use the edge that was selected in scheduling run
+                    
 
                 start_LB = job.getEarliestStart(self.getSchedulableJobs())  
 
                 startTimes = [start_LB] 
-                starttime_intervals = 4
+                startweights = [1]
+                starttime_intervals = 1
 
-                #progress.value+= ">>>>>>>>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", startLB "+str(start_LB)+"\n"
-                 
+                outsourcejob = sum([1 for m in job.getOperation().getAlternativeResources() if m.getID() == "__export__.mrp_workcenter_68_8bff6631"]) > 0
 
+                if self.isMatchingedgesLog():
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =">>>>>>>>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", pred-deg: "+str(self.givePrecedenceDegree(job))+", alt machs: "+str(len(job.getOperation().getAlternativeResources()))+", finding start times..."
+   
+                
+                
                 if job.getPredecessortoSchedule() != None:
                     job_predecessor = job.getPredecessortoSchedule()
-          
                     if job_predecessor in self.getSchedulableJobs(): 
-
+                        
+                        starttime_intervals = 4
                         comp_list = sorted([e.getCompletion() for e in job_predecessor.getMyMatches()])
 
-                        #progress.value+="**** number pred comp's "+str(len(comp_list))+"\n" 
+                        
+                        if not outsourcejob:
+                            if len(comp_list) > 0: # check the completion time of the predecessor and split into parts
+                                startTimes.clear() 
+                                startweights.clear()
 
-                
-                        if len(comp_list) > 0:
-
-                            startTimes.clear()
-                            start_increment = int((comp_list[-1] - comp_list[0])/starttime_intervals)+1
-                           
-                            startTimes.append(min(comp_list))
-                            all_comps = len(comp_list)
-                            
-                            for strt in range(1,starttime_intervals+2):
-
-                                curr_index = min(all_comps-1,int(max((strt/(starttime_intervals+1))*all_comps,1))+1)
-              
-                                if curr_index >= len(comp_list):
-                                    break
-                                startTimes.append(comp_list[curr_index])
-                              
-
-                            #for predmach,comptimes in job_predecessor.getMatchEdgesDict().items():
-                            #    progress.value+="****   pred comp's at machine "+str(predmach.getMachine().getName())+", comp times "+str(comptimes)+"\n"
-    
-   
-                            #progress.value+="****   startLB "+str(start_LB)+", minpredcomp "+str(min(comp_list))+", maxpredcomp "+str(max(comp_list))+", list: "+str(startTimes)+"\n"
-    
-                            
-                            for mach in job.getOperation().getAlternativeResources(): 
-                                if mach.getID() == "__export__.mrp_workcenter_68_8bff6631": # OUTSourced machines are excluded
-                                    comp_list = sorted([e.getCompletion() for e in job_predecessor.getMyMatches()])
-                                    #progress.value+="****   Outsource job pred completions: "+str(comp_list)+"\n"
-                          
-                            
-                            if len(job_predecessor.getMyMatches()) > 0:
-                                earliest_pred_comp = min([e.getCompletion() for e in job_predecessor.getMyMatches()])
-                                if earliest_pred_comp > start_LB:
-                                    #progress.value+="****    start_LB was "+str(start_LB)+" < earliest_pred_comp: "+str(earliest_pred_comp)+"\n"
-                                    start_LB = earliest_pred_comp
-
+                                for start_intvl in range(starttime_intervals+1):
+                                    quantile_index = min(int((start_intvl/starttime_intervals)*len(comp_list)),len(comp_list)-1)
+                                    start_time = comp_list[quantile_index]
+                                    if not start_time in startTimes:
+                                        startTimes.append(start_time)      
+                                        startweights.append(1)
+                                    else:
+                                        startweights[-1]+=1 
+                             
+                        else:
+                            if len(comp_list) > 0:
+                                startTimes.clear()
+                                prev_comp = None
+                                
+                                for pred_comp in comp_list:
+                                    if prev_comp!= None:
+                                        if pred_comp == prev_comp:
+                                            continue
+                                        
+                                    startTimes.append(pred_comp)
+                                    startweights.append(1)
+                                    prev_comp = pred_comp
+                                    
                         #progress.value+="**** len start times "+str(len(startTimes))+"\n" 
 
-                #progress.value+= ">>>>>>>>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", startLB "+str(start_LB)+", start times: "+str(startTimes)+"\n"
+                if self.isMatchingedgesLog():
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =">>>>>>>>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", startLB "+str(start_LB)+", start times: "+str(startTimes)
 
-             
-                edges_per_start = self.getJobVarLimit()/len(startTimes)
+          
+                edges_per_start = max(self.getJobVarLimit()/len(startTimes),1)
 
-                for start_Time in startTimes:
-                    machine_edges = 0
-                    if len(job.getOperation().getAlternativeResources()) > 0:
-                        machine_edges = edges_per_start/len(job.getOperation().getAlternativeResources())
-    
-                    if len(startTimes)>0:
-                        self.checkJobMachines(job,start_Time,machine_edges)
+                for start_id in range(len(startTimes)):
+                    edge_limit = startweights[start_id]*(edges_per_start/len(job.getOperation().getAlternativeResources())) if not outsourcejob else 1
+            
+                    for mach in job.getOperation().getAlternativeResources(): 
+                        self.findEdgesGivenStart(job,start_id,startTimes,mach,edge_limit,outsourcejob)
 
-            for job in self.getSchedulableJobs():
-                self.MILPModel.Objective().SetCoefficient(job.getScheduledVar(),self.bigM*(1+5*self.givePrecedenceDegree(job)))
+                        if self.isMatchingedgesLog():
+                            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] =">>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", startTime "+str(startTimes[start_id])+", edge limit "+str(edge_limit)+", job edges: "+str(len(job.getMyMatches()))+", strange "+(str(min([e.getStart() for e in job.getMyMatches()])) if len(job.getMyMatches())>0 else "")+"-"+(str(max([e.getStart() for e in job.getMyMatches()])) if len(job.getMyMatches())>0 else "")+", mach: "+str(mach.getName())
+
+                if self.isMatchingedgesLog():
+                    self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] = ">>> Job "+" ("+str(job.getProduct().getPN())+",Opr "+str(job.getOperation().getName())+", startTime "+str(startTimes[start_id])+", edge limit "+str(edge_limit)+", job edges: "+str(len(job.getMyMatches()))+", strange "+(str(min([e.getStart() for e in job.getMyMatches()])) if len(job.getMyMatches())>0 else "")+"-"+(str(max([e.getStart() for e in job.getMyMatches()])) if len(job.getMyMatches())>0 else "")+", mach: "+str(mach.getName())+", completed..."+str(nrjobs)+"/"+str(len(self.getSchedulableJobs()))
+
+
                 
-                    
-         
+                if not self.isReschedulingmode(): 
+                    self.MILPModel.Objective().SetCoefficient(job.getScheduledVar(),self.bigM*(1+25*self.givePrecedenceDegree(job)))
+
+                
+            
         except Exception as e:
+            self.getLogInfo()[logtopic+"_"+str(len(self.getLogInfo()))] ="ERROR: in find matches "+str(e)
             progress.value+="ERROR: in find matches "+str(e)+"\n"
         
 
         return 
-        
-#______________________________________________________________________
-    def getSlotShifts(self,mymach,currentshift,schtuple):
-
-        currentslotshifts = []
-    
-                                # collect shifts in the current slot
-        currentslotshifts.append(currentshift) 
-                                
-        shftind = mymach.getMyShifts().index(currentshift)+1
-        if shftind < len(mymach.getMyShifts()):
-            curr_shift = mymach.getMyShifts()[shftind]
-                                        
-            while (curr_shift.getStartTime() < schtuple[1][0].getStartTime()):
-                 currentslotshifts.append(curr_shift)
-                 shftind+=1
-                 curr_shift = mymach.getMyShifts()[shftind]
-                                                   
-            
-        if schtuple[0][0] != schtuple[1][0]:
-            if currentshift != schtuple[1][0]:
-                  currentslotshifts.append(schtuple[1][0]) 
-                               
-
-
-        return currentslotshifts
 #_______________________________________________________________________
-######################################################################################################################
-
-    def checkJobMachines(self,job,start_LB,machine_edges):
-
-
-        for mach in job.getOperation().getAlternativeResources(): 
-            mymach = self.getMachineDict()[mach]
-                    
-                           
-            currentshift = mymach.getMyShifts()[0]; slotstart = currentshift.getStartTime() # initial slot start
-            currentslotshifts = []
-    
-                            # go through the schedule of the machine, in the slots between scheduled jobs
-            for schid in range(len(mymach.getSchedule())):
-
-                if mach.getID() == "__export__.mrp_workcenter_68_8bff6631": # OUTSourced machines are excluded
-                    break
-        
-                schtuple = mymach.getSchedule()[schid] # ((startshift,starttime),(endshift,completion))
-        
-                if  start_LB > schtuple[1][1]:
-                    slotstart = schtuple[1][1]; currentshift = schtuple[1][0] 
-                    continue
-                                        
-                    timelength = mymach.getTimeLength(slotstart,schtuple[0][1]) # available time in the slot  
-            
-                    if timelength < job.getProcessTime(): 
-                        continue
-                                        
-                    currentslotshifts = self.getSlotShifts(mymach,currentshift,schtuple)
-                    self.findSlotEdges(mymach,mach,job,timelength,currentslotshifts,slotstart,schtuple[0][1],machine_edges)
-                       
-                    slotstart = schtuple[1][1]; currentshift = schtuple[1][0]  
-    
-                    # here outsource machine get its edges as well\
-
-
-            slotstart = max(slotstart,start_LB)
-                    
-            timelength = mymach.getTimeLength(slotstart,mymach.getMyShifts()[-1].getEndTime())
-
-    
-            if timelength >= job.getProcessTime():
-                currentslotshifts = []
-                shftind = mymach.getMyShifts().index(currentshift)
-                curr_shift = mymach.getMyShifts()[shftind] 
-                while shftind < len(mymach.getMyShifts()):
-                    currentslotshifts.append(curr_shift)
-                    shftind+=1
-                    if (shftind < len(mymach.getMyShifts())):
-                         curr_shift = mymach.getMyShifts()[shftind]
-                self.findSlotEdges(mymach,mach,job,timelength,currentslotshifts,slotstart,mymach.getMyShifts()[-1].getEndTime(),machine_edges)
-
-  
-        return 
 #######################################################################################################################
     def givePrecedenceDegree(self,job):
         degree = 0
@@ -1624,140 +1824,299 @@ class ProductionMILPManager(MILPManager):
                     current_job = job_predecesor
 
         return degree 
+
 ######################################################################################################################
+    def giveCompletionTime(self,job,starttime,startshift,mach):
+
+        completion = starttime
+        completionshift = startshift
+
+
+        shiftfteuse = dict() # key: shift. value: fte used
+        # tracking the start till the completion 
+        currenttime = starttime
+        procss_shft_strt = currenttime
+        proctime = job.getProcessTime()
+        currentshift = startshift
+        shiftid = mach.getMyShifts().index(startshift)
+       
+        while proctime > 0: 
+            if proctime <= currentshift.getEndTime() - procss_shft_strt: 
+                currenttime = proctime+procss_shft_strt
+                shiftfteuse[currentshift] = proctime
+                completionshift = currentshift
+                proctime = 0       
+            else: 
+                shiftfteuse[currentshift] = (currentshift.getEndTime()+1 - procss_shft_strt)
+                shiftid+=1
+                if shiftid > len(mach.getMyShifts())-1:
+                    return (False,completion,None,None) 
+                proctime -= (currentshift.getEndTime()+1 - procss_shft_strt)
+                currentshift = mach.getMyShifts()[shiftid]
+                procss_shft_strt = currentshift.getStartTime()
+                currenttime = procss_shft_strt
+                completionshift = currentshift
+     
+        completion = currenttime
+
+        return (True,completion,completionshift,shiftfteuse)
 ######################################################################################################################
-    
-    def findSlotEdges(self,mymach,mach,job,slotlength,currentslotshifts,slotstart,jobschstart,edge_limit):
+    def findEdgesGivenStart(self,job,start_index,startimes,mach,edgelimit,outsourced):
+
+        starttime = int(startimes[start_index])
+        increment = self.getMatchingTimeGranularity()
 
         progress = self.getProgress()
-        currentincrement = self.getMatchingTimeGranularity()
 
-        #progress.value+= "slotedges to be found.. "+(job.getProduct().getPN()+", opr: "+job.getOperation().getName()+",  id: "+str(job.getID()))+", mach : "+str(mach.getName())+" \n"
-
-        try: 
-
-            nr_edges = 0
-                        
-            for shiftid in range(len(currentslotshifts)):
-
-    
-                slotshift = currentslotshifts[shiftid]
-                currentstart = max(slotstart,slotshift.getStartTime())
-
- 
-                if slotshift.getShiftNo() == 3:
-                    continue
-             
-                if slotshift.getDay() < job.getOperation().getDemand().getReleaseDate():
-                    continue
-
-                if nr_edges > edge_limit:
-                    break
-                
-                #currentincrement = (1+int(shiftid>0))*currentincrement
+        next_start = None
+        if start_index < len(startimes)-1: 
+            next_start = startimes[start_index+1]
         
-                while currentstart <= min(slotshift.getEndTime(),jobschstart):
+        logtopic = "Findin Edges Given start:"+str(starttime)+(", nxt: "+str(next_start) if next_start != None else "") +"_Round_"+str(self.MILPRound)
+        
+        schmach = self.getMachineDict()[mach]
 
-                    edgecongestion = False
-                    SlotEdgesDict = mymach.getMatchingEdgesDict()[slotshift]
-                    for slottimes,varlist in SlotEdgesDict.items():
-                        if (currentstart <= slottimes[1]) and ( slottimes[0] <= currentstart):
-                            if len(varlist) > self.getperiodvarlimit()*(1.0+self.givePrecedenceDegree(job)/5):
-                                edgecongestion = True
-                                break
+        no_edges = 0
+
+        for timeslot in schmach.getTimeSlots():
+
+            # time slot is not feasible
+            if starttime > timeslot.getEndTime():
+                continue
+            if timeslot.getTimeLength() < job.getProcessTime():
+                continue
+
+            # overflow to next start time
+            if start_index < len(startimes)-1: 
+                if timeslot.getStartTime() >= startimes[start_index+1]:
+                    return no_edges
+
+            # given: starttime <= timeslot.getEndTime() and timeslot.getStartTime() < startimes[start_index+1]
+            slot_start = max(starttime,timeslot.getStartTime())
+            slot_current_shift = timeslot.getStartShift() # not a third shift
+       
+            slot_time_remaining = timeslot.getTimeLength()
+
+            slot_shft_index = schmach.getMyShifts().index(slot_current_shift)
+
+            #if outsourced:
+            #    progress.value+= "Job: "+str(job.getProduct().getPN())+", job edges: "+str(len(job.getMyMatches()))+", slot_start "+str(slot_start)+", slot_current_shift.getEndTime(): "+str(slot_current_shift.getEndTime())+"\n"
+            
+
+            # find the shift where slot_start is
+            while (slot_current_shift.getEndTime() < slot_start):   
+                # update remaining time
+                slot_time_remaining-= slot_current_shift.getEndTime() - max(timeslot.getStartTime(),slot_current_shift.getStartTime()) 
+                slot_shft_index+=1
+                if slot_shft_index >= len(schmach.getMyShifts())-1:
+                    return no_edges
+                slot_current_shift = schmach.getMyShifts()[slot_shft_index]
+
+                '''
+                XXXXXXXXXXXXXXXXYYYYYYYYYYYY111111YYYYYYYYYYYZZZZZZZZZZZZZZZZZZZZZZZZZZ
+                Job: [4022.622.61092], job edges: 0, slot_start 71250, slot_current_shift.getEndTime(): 67199
+                '''
+                
+                slot_start = max(slot_start, slot_current_shift.getStartTime())
+
+            #if outsourced:
+            #    progress.value+= "Job: "+str(job.getProduct().getPN())+", job edges: "+str(len(job.getMyMatches()))+", slot_start "+str(slot_start)+", slot_current_shift.getEndTime(): "+str(slot_current_shift.getEndTime())+"\n"
+            
+
+            # given: slot_start <= slot_current_shift.getEndTime()
+
+            # shift 3 cannot be job start shift
+            if slot_current_shift.getShiftNo() == 3:
+                # update remaining time
+                slot_time_remaining-= slot_current_shift.getEndTime() - max(timeslot.getStartTime(),slot_current_shift.getStartTime())
+                slot_shft_index+=1
+                if slot_shft_index >= len(schmach.getMyShifts())-1:
+                    return no_edges
                     
+                slot_current_shift = schmach.getMyShifts()[slot_shft_index]
+                slot_start = slot_current_shift.getStartTime()
 
-                    if not edgecongestion:
-                        funcreturn = self.checkFeasibility(mymach,slotlength,currentslotshifts,slotshift,currentstart,job)
+            if slot_start < slot_current_shift.getStartTime() :
+                progress.value+="XXXXXXXXXXXXXXXXYYYYYYYYYYYY22222YYYYYYYYYYYZZZZZZZZZZZZZZZZZZZZZZZZZZ"+"\n"
+                progress.value+= "job: "+str(job.getProduct().getPN())+", ("+str(slot_start)+" ["+str(slot_current_shift.getStartTime())+":"+str(slot_current_shift.getEndTime())+"]), p: "+str(job.getProcessTime())+", mach: "+str(mach.getName())+"\n"
 
-                        if mymach in job.getMatchEdgesDict():
-                            if funcreturn[1] in job.getMatchEdgesDict()[mymach]:
-                                funcreturn = (False,None,None)
-                    else:
-                        funcreturn = (False,None,None)
 
+
+            if slot_time_remaining < job.getProcessTime():
+                continue
+                
+            if start_index < len(startimes)-1: 
+                if slot_start >= startimes[start_index+1]:
+                    return no_edges
                     
-                        
-                    # (True/False,completion,shiftfteuse)  
-                    if funcreturn[0]:
+            # now let us start finding edges with poper increment of start time
+           
+            completiontuple = self.giveCompletionTime(job,slot_start,slot_current_shift,schmach) 
+            # tuple: Feasible (True/False),completion,comshift,shiftfteuse 
 
-                        self.increaseRunEdges()
+            #progress.value+= " completion feasible"+str(completiontuple[0])+"\n"
 
-                        if mymach not in job.getMatchEdgesDict():
-                            job.getMatchEdgesDict()[mymach] = []
-                        
-                        job.getMatchEdgesDict()[mymach].append(funcreturn[1])
-                        nr_edges+=1
-                        mymatch = MatchVar(mymach,job,currentstart,slotshift,funcreturn[1])
-                        var_str = 'x_'+str(mach.getMachineCode())+'_'+str(job.getID())+" "+str(job.getOperation().getDemand().getID())+" "+str(len(job.getMyMatches()))
-                        matchvar = self.MILPModel.IntVar(0.0,1,var_str)  # x_{m,j}
+            if not completiontuple[0]:
+                return no_edges
+            
+            edgecompletion = completiontuple[1]; edgecompshift = completiontuple[2]; shiftuse = completiontuple[3]
 
-                        # Now insert the matching edge into edgevarlists of time periods.  
-                        currenttime = currentstart
-                        for currshift in currentslotshifts:
+            # if completiontuple[0]: first start edge: (slot_start,completiontuple[1])
 
-                            if  funcreturn[1] < currshift.getStartTime():
-                                break
+            edgestart = slot_start
 
-                            if currenttime > currshift.getEndTime():
-                                continue
-                                
-                            currenttime = max(currenttime,currshift.getStartTime())
-                            SlotEdgesDict = mymach.getMatchingEdgesDict()[currshift]
-                            
-                            for slottimes,varlist in SlotEdgesDict.items():
-                                if (currenttime < slottimes[1]) and ( slottimes[0] < funcreturn[1]):
-                                    varlist.append(mymatch)
-  
-                                currenttime= max(slottimes[1],currenttime)
-                                if currenttime > funcreturn[1]:
-                                    break
-
-
-                        job.getMILPConstraint().SetCoefficient(matchvar,1) # sum_{m}(x_mj) <= 1
-                        job.getScheduledConstraint().SetCoefficient(matchvar,-1) # delta_j <= sum_{m}(x_mj}
-                    
-                        
-                        if job.getPrecedenceConstraint() != None:
-                            # sum(x_j'm) <= sum(x_jm)+eps for j -> j'
-                            job.getPrecedenceConstraint().SetCoefficient(matchvar,-1) 
-                             # sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})+M*(1-sum(x_j'm))   for j -> j'
-                            job.getPrecedenceConstraint2().SetCoefficient(matchvar,funcreturn[1])
-
-                            
-                        if job.getPredecessortoSchedule() != None:
-                            if job.getPredecessortoSchedule() in self.getSchedulableJobs():                
-                                if job.getPredecessortoSchedule().getPrecedenceConstraint() != None:         
-                                    job.getPredecessortoSchedule().getPrecedenceConstraint().SetCoefficient(matchvar,1)
-                                    job.getPredecessortoSchedule().getPrecedenceConstraint2().SetCoefficient(matchvar,(self.bigM-currentstart))
-                          
-
+            #if outsourced:
+            #    progress.value+= "Job: "+str(job.getProduct().getPN())+", job edges: "+str(len(job.getMyMatches()))+", edgestart "+str(edgestart)+", slot_time_remaining: "+str(slot_time_remaining)+"\n"
+            
                        
-                        for shifttuple in funcreturn[2].items():
-                            mymatch.getShiftUse()[shifttuple[0]] = shifttuple[1]
-                            if shifttuple[0].getShiftNo() != 3: 
-                                if mach.getProcessType() == "Metal forming":
-                                    shifttuple[0].getMFCapconstraint().SetCoefficient(matchvar,mach.getOperatingEffort()*(shifttuple[1]))
-                                if mach.getProcessType() == "Benchwork":
-                                    shifttuple[0].getBWCapconstraint().SetCoefficient(matchvar,mach.getOperatingEffort()*(shifttuple[1]))
-                                
-                        mymach.getMatches().append(mymatch)
-                        job.getMyMatches().append(mymatch)
-                        mymatch.setMILPVar(matchvar)
+
+            while slot_time_remaining >= job.getProcessTime():
+
+                #progress.value+= " edgestart"+str(edgestart)+", slot_time_remaining: "+str(slot_time_remaining)+"\n"
+
+                # check edge congestion
+                edgecongestion = False
+                
+                if slot_current_shift in schmach.getMatchingEdgesDict():
+                    if edgestart in schmach.getMatchingEdgesDict()[slot_current_shift]:
+                        #progress.value+=" >>> Edges so far in the same start: "+str(len(schmach.getMatchingEdgesDict()[slot_current_shift][edgestart]) )+", mach: "+str(mach.getName())+"\n"
+                        if len(schmach.getMatchingEdgesDict()[slot_current_shift][edgestart]) > self.getperiodvarlimit()*(1.0+self.givePrecedenceDegree(job)/4):
+                            edgecongestion = True
+                            #progress.value+="EEEEEEEEEEEEEDDDDDDDDDDDDDDDGGGGGGGGGGGGGGGGGGGGEEEEEEEEEEEEEEEEEEEEEE"+"\n"
+               
+                
+ 
+                if not edgecongestion:
+                    
+                    # create matchin edge here 
+                    no_edges+=1
+                    self.increaseRunEdges()
+                    mymatch = MatchVar(schmach,job,edgestart,slot_current_shift,edgecompletion,edgecompshift)
+                    var_str = 'x_'+str(mach.getMachineCode())+'_'+str(job.getID())+" "+str(job.getOperation().getDemand().getID())+" "+str(len(job.getMyMatches()))
+                    matchvar = self.MILPModel.IntVar(0.0,1,var_str)  # x_{m,j}
+
+
+                    ## MILP CONSTRAINTS UPDATE
+                    job.getMILPConstraint().SetCoefficient(matchvar,1) # sum_{m}(x_mj) <= 1
+                    job.getScheduledConstraint().SetCoefficient(matchvar,-1) # delta_j <= sum_{m}(x_mj}
+                    
+                    if self.isReschedulingmode():
+                        job.getRescheduleConstraint().SetCoefficient(matchvar,edgecompletion)
+                    
+                    if job.getPrecedenceConstraint() != None:
+                        job.getPrecedenceConstraint().SetCoefficient(matchvar,-1)  # sum(x_j'm) <= sum(x_jm)+eps for j -> j'
+                        # sum(c_{jm}x_{jm}) <= sum(st_{j'm}x_{j'm})+M*(1-sum(x_j'm))   for j -> j'
+                        job.getPrecedenceConstraint2().SetCoefficient(matchvar,edgecompletion)  
+      
+                    if job.getPredecessortoSchedule() != None:
+                        if job.getPredecessortoSchedule() in self.getSchedulableJobs():                
+                            if job.getPredecessortoSchedule().getPrecedenceConstraint() != None:         
+                                job.getPredecessortoSchedule().getPrecedenceConstraint().SetCoefficient(matchvar,1)
+                                var_coeff = (self.bigM-edgestart) if not self.isReschedulingmode() else (-edgestart)
+                                job.getPredecessortoSchedule().getPrecedenceConstraint2().SetCoefficient(matchvar,var_coeff)
+
+                    
+                    for shifttuple in shiftuse.items():
 
                         
-                        if mach.getID() == "__export__.mrp_workcenter_68_8bff6631":
-                            if self.MILPRound == -1: 
-                                progress.value+= ">>>>>>>>> Outsource Edge "+" ("+str(mymatch.getJob().getProduct().getPN())+"):  "+str(mymatch.getStart())+"-"+str(mymatch.getCompletion())+", mach: "+str(mymatch.getMachine().getMachine().getName())+"\n"
-                            if not job.getPredecessortoSchedule() in self.getSchedulableJobs():
-                                return
-                 
-                    currentstart+=currentincrement
+                        mymatch.getShiftUse()[shifttuple[0]] = shifttuple[1]
+                        if shifttuple[0].getShiftNo() != 3: 
+                            if mach.getProcessType() == "Metal forming":
+                                shifttuple[0].getMFCapconstraint().SetCoefficient(matchvar,mach.getOperatingEffort()*(shifttuple[1]))
+                             
+                            if mach.getProcessType() == "Benchwork":
+                                shifttuple[0].getBWCapconstraint().SetCoefficient(matchvar,mach.getOperatingEffort()*(shifttuple[1]))
+                             
+                    ## MILP CONSTRAINTS UPDATE
 
-        except Exception as e:
-            progress.value+="ERROR: in finding slot edges "+str(e)+"\n"
+                    if not outsourced: # OUTSourced machines are excluded
+                        if not slot_current_shift in schmach.getMatchingEdgesDict():
+                            schmach.getMatchingEdgesDict()[slot_current_shift] = dict() #key: edgestart, val: list of edges
+                        if not edgestart in schmach.getMatchingEdgesDict()[slot_current_shift]:
+                            schmach.getMatchingEdgesDict()[slot_current_shift][edgestart] = []
 
-        return
+                        schmach.getMatchingEdgesDict()[slot_current_shift][edgestart].append(mymatch)
+                        #progress.value+=" >>>>>>>>>>>>Final  Edges so far in the same start: "+str(len(schmach.getMatchingEdgesDict()[slot_current_shift][edgestart]) )+", mach: "+str(mach.getName())+"\n"
+
+                    schmach.getMatches().append(mymatch)
+                    job.getMyMatches().append(mymatch)
+                    mymatch.setMILPVar(matchvar)
+
+                   
+                    if self.isReschedulingmode(): 
+                        self.MILPModel.Objective().SetCoefficient(matchvar,-edgecompletion)
+
+                    
+                    #progress.value+= "Edge job: "+str(job.getProduct().getPN())+" current edge: "+str(mymatch == None)+", job edges: "+str(len(job.getMyMatches()))+", ("+str(mymatch.getStart())+" ["+str(slot_current_shift.getStartTime())+":"+str(slot_current_shift.getEndTime())+"]"+str(mymatch.getCompletion())+" ["+str(edgecompshift.getStartTime())+":"+str(edgecompshift.getEndTime())+"]"+"), p: "+str(job.getProcessTime())+", mach: "+str(mach.getName())+"\n"
+                        return no_edges
+
+
+                    #if no_edges >= edgelimit:
+                    #     return no_edges
+
+                # move one granularity time
+                #if mach.getName() == "UMC750SS_(M5-04)":
+                #    progress.value+= "Updates: edgestart "+str(edgestart)+", increment "+str(increment)+"\n"
+                edgestart+=increment
+                slot_time_remaining-=increment
+
+                if slot_time_remaining < job.getProcessTime():
+                    continue
+
+                # update edge start
+                startmove = increment
+                if edgestart > slot_current_shift.getEndTime():
+                    #if mach.getName() == "UMC750SS_(M5-04)":
+                    #    progress.value+= " edgestart "+str(edgestart)+", current shift end time "+str(slot_current_shift.getEndTime())+"\n"
+                    if slot_shft_index == -1:
+                        slot_shft_index = schmach.getMyShifts().index(slot_current_shift)
+                        
+                    slot_shft_index+=1; 
+                    
+                    slot_current_shift = schmach.getMyShifts()[slot_shft_index]
+                    startmove+=slot_current_shift.getStartTime()-edgestart
+                    edgestart = slot_current_shift.getStartTime()
+                    
+                    if slot_current_shift.getShiftNo() == 3:
+                        slot_shft_index+=1
+                        if slot_shft_index >= len(schmach.getMyShifts())-1:
+                            return no_edges
+                        slot_time_remaining-= slot_current_shift.getEndTime() - max(timeslot.getStartTime(),slot_current_shift.getStartTime())
+                        if slot_shft_index >= len(schmach.getMyShifts())-1:
+                            progress.value+="XXXXXXXXXXXXXXXXYYYYYYYYYY333333YYYYYYYYYYYYYZZZZZZZZZZZZZZZZZZZZZZZZZZ"+"\n"
+                            progress.value+= "Job: "+str(job.getProduct().getPN())+", job edges: "+str(len(job.getMyMatches()))+", slot_start "+str(slot_start)+", slot_current_shift.getEndTime(): "+str(slot_current_shift.getEndTime())+"\n"
+                        slot_current_shift = schmach.getMyShifts()[slot_shft_index] 
+                        startmove+=slot_current_shift.getStartTime()-edgestart
+                        edgestart = slot_current_shift.getStartTime()
+
+                #update completion 
+                while edgecompletion+startmove > edgecompshift.getEndTime():
+                    
+                    comp_shft_index = schmach.getMyShifts().index(edgecompshift)
+                    comp_shft_index+=1
+                    if comp_shft_index >= len(schmach.getMyShifts())-1:
+                        return no_edges
+                        
+                    edgecompshift = schmach.getMyShifts()[comp_shft_index]
+
+                # now: edgecompletion+startmove <= slot_comp_shft.getEndTime()
+                edgecompletion=max(edgecompletion+startmove,edgecompshift.getStartTime())
+
+                #if mach.getName() == "UMC750SS_(M5-04)":
+                    #progress.value+= "Updates: edgestart "+str(edgestart)+", edgecompletion "+str(edgecompletion)+", noedges: "+str(no_edges)+"\n"
+
+                if no_edges == 0:
+                    increment = self.getMatchingTimeGranularity()
+                else:
+                    increment = (int((no_edges/edgelimit))+int(no_edges%edgelimit>0))*self.getMatchingTimeGranularity()
+
+                if increment > 3*self.getMatchingTimeGranularity():
+                    return no_edges
+
+                   
+        return no_edges
+######################################################################################################################
+
 ################################################################################################################################       
     def checkConflicts(self):
 
@@ -1773,21 +2132,26 @@ class ProductionMILPManager(MILPManager):
 
                 if mach.getMachine().getID() != "__export__.mrp_workcenter_68_8bff6631":
                     for matchid in range(len(mach.getMatches())):
-                        mymatch = mach.getMatches()[matchid]
-                        confcons = None
+                        mymatch = startordered[matchid]
+                        cons_str = mach.getMachine().getName()+'_'+mymatch.getJob().getOperation().getName()+"_"+str(confid)+'_conf'
+                        confcons = self.MILPModel.Constraint(0,1,cons_str)
+                        confcons.SetCoefficient(mymatch.getMILPVar(),1)
+                        confid+=1
                         for matchid2 in range(matchid+1,len(mach.getMatches())):      
-                            mymatch2 = mach.getMatches()[matchid2]
+                            mymatch2 = startordered[matchid2]
             
                             # st2 >= cp1 or cp2 <= st1 
-                            if (mymatch.getCompletion() <= mymatch2.getStart()) or (mymatch2.getCompletion() <= mymatch.getStart()) :
+                            if (mymatch.getCompletion() <= mymatch2.getStart()) or (mymatch2.getCompletion() <= mymatch.getStart()):
                                 continue
-             
-                            if confcons == None:
-                                confcons = self.MILPModel.Constraint(0,1,mach.getMachine().getName()+'_'+mymatch.getJob().getOperation().getName()+"_"+str(confid)+'_conf')
-                                confcons.SetCoefficient(mymatch.getMILPVar(),1)
-                                confid+=1
-                            else:
-                                confcons.SetCoefficient(mymatch2.getMILPVar(),1)
+
+                            confcons.SetCoefficient(mymatch2.getMILPVar(),1)
+
+                            #if (mymatch.getStart() == 480) and (mymatch2.getStart() == 480) and ("ZGN_02" in mach.getMachine().getName() ): 
+                            #    progress.value+="------------->>> conf constraints"+"\n"
+                            #    progress.value+=" mach "+mach.getMachine().getName()+", Op:  "+str(mymatch.getJob().getProduct().getPN())+", st: "+str(mymatch.getStart())+", cp: "+str(mymatch.getCompletion())+"\n"
+                            #    progress.value+=" mach "+mach.getMachine().getName()+", Op:  "+str(mymatch2.getJob().getProduct().getPN())+", st: "+str(mymatch2.getStart())+", cp: "+str(mymatch2.getCompletion())+"\n"
+                            #    progress.value+="------------->>> conf constraint "+cons_str+"\n"
+                                
                                 
             
                 #progress.value+="Conflict constraints: mach "+str(mach.getMachine().getName())+": "+str(confid)+"\n"
@@ -1805,10 +2169,11 @@ class ProductionMILPManager(MILPManager):
         
         nrscheduled = 0
 
-        if self.writeMILP: 
+        if self.writeMILP or self.isReschedulingmode(): # or self.isReschedulingmode(): 
             try: 
+                progress.value+=" Saving MILP model in LP format "+"\n"
                 mystring = self.MILPModel.ExportModelAsLpFormat(False)
-                filename = 'MILP-model_'+str(self.MILPRound)+'.txt'
+                filename = 'MILP-model_'+str(self.MILPRound)+("" if not self.isReschedulingmode() else "_Reschedule_" )+'.txt'
                 textfile = open(filename, 'w')
                 textfile.write(mystring)
                 textfile.close()
@@ -1858,6 +2223,7 @@ class ProductionMILPManager(MILPManager):
     
             #progress.value+="Model: #variables ="+str(self.MILPModel.NumVariables())+', constraints ='+str(self.MILPModel.NumConstraints())+"\n"
 
+            progress.value+= "Model solved, status: "+StatusText+"\n"
             if nrsolutions > 1: 
                 progress.value+= "Status: "+StatusText+", no solutions: "+str(nrsolutions)+"\n"
     
@@ -1880,117 +2246,64 @@ class ProductionMILPManager(MILPManager):
 
         progress = self.getProgress()  
 
+        display_machine_schedules = True
+        display_unscheduled = False
+
         debugjobs = []
 
-        try: 
-            nrscheduled = 0
-            #for job in self.getSchedulableJobs():
+       
+     
 
-               
-                #for mymatch in job.getMyMatches():
-                    #progress.value+= "Match ("+str(mymatch.getJob().getProduct().getPN())+"):  "+str(mymatch.getStart())+"-"+str(mymatch.getCompletion())+", mach: "+str(mymatch.getMachine().getMachine().getName())+"\n"
-                    #if mymatch.getMILPVar().solution_value() > 0.5:
-                        #progress.value+= "Scheduled "+str(job.getMyMatches().index(mymatch))+" Job("+str(mymatch.getJob().getProduct().getPN())+"):  "+str(mymatch.getStart())+"-"+str(mymatch.getCompletion())+", mach: "+str(mymatch.getMachine().getMachine().getName())+"\n"
-                        #succ = job.getSuccessortoSchedule()
-                        #if succ!= None:
-                            #for succmatch in succ.getMyMatches():
-                                #progress.value+= ">> SuccMatch "+str(succmatch.getJob().getProduct().getPN())+"):  "+str(succmatch.getStart())+"-"+str(succmatch.getCompletion())+", mach: "+str(succmatch.getMachine().getMachine().getName())+"\n"
-                                #if succmatch.getMILPVar().solution_value() > 0.5:
-                                     #progress.value+= ">> Successor Job("+str(succmatch.getJob().getProduct().getPN())+"):  "+str(succmatch.getStart())+"-"+str(succmatch.getCompletion())+", mach: "+str(succmatch.getMachine().getMachine().getName())+"\n"
-                            #succ_succ = succ.getSuccessortoSchedule()
-                            #if succ_succ != None:
-                                #for succ_succ_match in succ_succ.getMyMatches():
-                                    #progress.value+= ">> Succ-Succ Match "+str(succ_succ_match.getJob().getProduct().getPN())+"):  "+str(succ_succ_match.getStart())+"-"+str(succ_succ_match.getCompletion())+", mach: "+str(succ_succ_match.getMachine().getMachine().getName())+"\n"
-                                    #if succ_succ_match.getMILPVar().solution_value() > 0.5:
-                                        #progress.value+= ">> Successor-Successor Job("+str(succ_succ_match.getJob().getProduct().getPN())+"):  "+str(succ_succ_match.getStart())+"-"+str(succ_succ_match.getCompletion())+", mach: "+str(succ_succ_match.getMachine().getMachine().getName())+"\n"
-                                
-                                         
-                                
-                            
-                        
-                         
-        
+        try: 
+            totalcompletion = 0
+            nrscheduled = 0
+
             
-            #progress.value+= "Reading solution..."+"\n"
             for mach in self.getMachines():
-                machschs = 0
                 for mymatch in mach.getMatches():
                     
                     if mymatch.getMILPVar().solution_value() > 0.5:
-                        nrscheduled+=1
-                        machschs+=1
-                        #progress.value+= "Selected variable: "+str(mymatch.getMILPVar().name())+", job edges: "+str(len(mymatch.getJob().getMyMatches()))+"\n"
-                        #progress.value+= ">>>>>>>>> Edge "+" ("+str(mymatch.getJob().getProduct().getPN())+"):  "+str(mymatch.getStart())+"-"+str(mymatch.getCompletion())+", mach: "+str(mymatch.getMachine().getMachine().getName())+"\n"
-                        #progress.value+= "start: "+str(self.convertSimTimeToDate(mymatch.getStart()))+", completion: "+str(self.convertSimTimeToDate(mymatch.getCompletion()))+"\n"
-                        #progress.value+= "start: "+str(mymatch.getStart())+", completion: "+str(mymatch.getCompletion())+"\n"
 
-
-
-                        if mymatch.getJob().getPredecessortoSchedule() != None:
-                            job_predecessor = mymatch.getJob().getPredecessortoSchedule()
+                        totalcompletion+=mymatch.getCompletion()
     
-                    
-                            if job_predecessor in self.getSchedulableJobs(): 
-
-                                own_comp_list = sorted([(e.getMachine().getMachine().getName(),e.getCompletion()) for e in mymatch.getJob().getMyMatches()], key = lambda x: x[1])
-                               
-                                sel_list = [(e.getMachine().getMachine().getName(),e.getStart(),e.getCompletion()) for e in job_predecessor.getMyMatches() if e.getMILPVar().solution_value() > 0.5]
-
-                                #for predmach,comptimes in job_predecessor.getMatchEdgesDict().items():
-                                #    progress.value+="****   pred comp's at machine "+str(predmach.getMachine().getName())+", comp times "+str(comptimes)+"\n"
+                        if self.isReschedulingmode():
+                            if mymatch.getJob().getPredecessortoSchedule() != None:
+                                job_predecessor = mymatch.getJob().getPredecessortoSchedule()
     
+                            prev_edge = self.getSheduleDict()[mymatch.getJob()]
+                            pred_comp = ""
 
+                            if mymatch.getJob().getPredecessortoSchedule() != None:
+                                job_predecessor = mymatch.getJob().getPredecessortoSchedule()
+                                if job_predecessor in self.getSchedulableJobs(): 
+                                    sel_list = [(e.getMachine().getMachine().getName(),e.getStart(),e.getCompletion()) for e in job_predecessor.getMyMatches() if e.getMILPVar().solution_value() > 0.5]
+                                    if len(sel_list) > 0:
+                                        pred_comp=", pred comp: "+str(sel_list)+"\n"
+                                    else:
+                                        pred_comp=", pred not scheduled "+"\n"
 
-                                earliest_pred_comp = min([e.getCompletion() for e in job_predecessor.getMyMatches()])
-
-                                #progress.value+="**** earliest pred completion: "+str(earliest_pred_comp)+"\n"
-                             
-                                #progress.value+="**** job pred completion: "+str(sel_list)+"\n"
-
-                                #for predmach,comptimes in mymatch.getJob().getMatchEdgesDict().items():
-                                #    progress.value+="****  OWN at machine "+str(predmach.getMachine().getName())+", comp times "+str(comptimes)+"\n"
-    
-                               
+                            #progress.value+= ">> "+mymatch.getJob().getProduct().getPN()+", starts "+str(mymatch.getStart())+(", " if prev_edge.getStart() == mymatch.getStart() else ", (earlier:  "+str(prev_edge.getStart()-mymatch.getStart())+")")+", pred-deg: "+str(self.givePrecedenceDegree(mymatch.getJob()))+pred_comp+", p: "+str(prev_edge.getJob().getProcessTime())+", mach: "+str(mymatch.getMachine().getMachine().getName())+", same: "+str(mymatch.getMachine().getMachine() == prev_edge.getMachine().getMachine())+"\n"
                       
-
-
-                        
-                        currshift = mymatch.getStartShift()
-                        while currshift.getEndTime() < mymatch.getCompletion():
-                            currshift = currshift.getNext()
-
-                        mymatch.getJob().getOperation().setStart(self.convertSimTimeToDate(mymatch.getStart()))
-                        mymatch.getJob().getOperation().setCompletion(self.convertSimTimeToDate(mymatch.getCompletion()))
-                       
-                        mymatch.getJob().getOperation().setProcessMachine(mach.getMachine())
-                        mymatch.getJob().setSelectedMatch(mymatch)
-                        mach.getSchedule().append(((mymatch.getStartShift(),mymatch.getStart()),(currshift,mymatch.getCompletion())))
-                        mach.getJobStarts().append((mymatch.getJob(),mymatch.getStart()))
-
-                        mymatch.getJob().setStart(mymatch.getStart())
-                        mymatch.getJob().setCompletion(mymatch.getCompletion())
-                        mymatch.getJob().setScheduled()
-
-                        processmachine = mach.getMachine()
-
-                        #if processmachine.getProcessType() in  ["Metal forming","Benchwork"]:
-                            #progress.value+= " Match selected at machine  "+str(processmachine.getName())+", job "+str(mymatch.getJob().getOperation().getName())+"\n"
-                            
-                            #for usetuple in mymatch.getShiftUse().items():
-                            #    usetuple[0].getFTEUse()[processmachine.getProcessType()]+=processmachine.getOperatingEffort()*usetuple[1]
-
-                        #self.scheduleJob(mymatch.getJob(),mymatch.getStart(),mymatch.getCompletion(),mach)
+                
     
-                mach.getSchedule().sort(key=lambda x:x[0][1], reverse=False)
-                mach.getJobStarts().sort(key=lambda x: x[1], reverse=False)
-
-                if self.MILPRound == -1:
-                    progress.value+= "Schedule of mach: "+mach.getMachine().getName()+"\n"
-                    for schid in range(len(mach.getJobStarts())):
-                        schtuple = mach.getSchedule()[schid]; starttuple = mach.getJobStarts()[schid]
-                        
-                        progress.value+= "Job: "+starttuple[0].getProduct().getPN()+" ("+str(self.convertSimTimeToDate(schtuple[0][1]))+"-"+str(self.convertSimTimeToDate(schtuple[1][1]))+"), d: "+str(starttuple[0].getDeadLine())+", p: "+str(starttuple[0].getOperation().getRandVar().sampleValue())+"\n"
-
+                            mymatch.getJob().getOperation().setStart(self.convertSimTimeToDate(mymatch.getStart()))
+                            mymatch.getJob().getOperation().setCompletion(self.convertSimTimeToDate(mymatch.getCompletion()))
+                           
+                            mymatch.getJob().getOperation().setProcessMachine(mach.getMachine())
+                            mymatch.getJob().setSelectedMatch(mymatch)
+                            mach.getSchedule().append(((mymatch.getStartShift(),mymatch.getStart()),(mymatch.getCompletionShift(),mymatch.getCompletion())))
+                            mach.getJobStarts().append((mymatch.getJob(),mymatch.getStart()))
+    
+                            mymatch.getJob().setStart(mymatch.getStart())
+                            mymatch.getJob().setCompletion(mymatch.getCompletion())
+                            mymatch.getJob().setScheduled()
+    
+                            processmachine = mach.getMachine()
+  
+                        else:
+                            self.getSheduleDict()[mymatch.getJob()] = mymatch
+                            nrscheduled+=1
+          
                
                 if self.MILPRound == -1:
                     progress.value+=" > Matching edges of machine "+mach.getMachine().getName()+"\n"
@@ -1999,14 +2312,69 @@ class ProductionMILPManager(MILPManager):
                         if sum([len(edgevarlist) for timeperiod,edgevarlist in edgedict.items()]) > 0:
                             progress.value+=" >>   Shift: "+mymatch.getStartShift() .printShift(self)+"\n"
                             progress.value+=" >>>    Edges"+str([str(timeperiod)+":"+str([e.getJob().getProduct().getPN()+"("+str(e.getJob().getProcessTime())+")" for e in edgevarlist]) for timeperiod,edgevarlist in edgedict.items() if len(edgevarlist) > 0])+"\n" 
-                unscheduleds = [job for job in self.getSchedulableJobs() if not job.isScheduled()]
+                
 
             #progress.value+= "Scheduled Jobs: "+str(nrscheduled)+"\n"
 
-            #for job in unscheduleds:
-                #progress.value+= "Unscheduled Job: "+job.getProduct().getPN()+", opr: "+job.getOperation().getName()+" - "+str(job.getOperation().getDemand().getID())+", p: "+str(job.getProcessTime())+"\n"
+            if self.isReschedulingmode():
+                self.getSheduleDict().clear()
+
+            
+            if not self.isReschedulingmode():
+                progress.value+= " !!!! Selected edges in scheduling run: "+str(len(self.getSheduleDict()))+"\n"
+                progress.value+= " Total  completion: "+str(totalcompletion)+"\n"
+
+
+                unscheduleds = [job for job in self.getSchedulableJobs() if not job in self.getSheduleDict()]
+                if display_unscheduled: 
+                    for job in unscheduleds:
+                        progress.value+= "Unscheduled Job: "+job.getProduct().getPN()+", opr: "+job.getOperation().getName()+" - "+str(job.getOperation().getDemand().getID())+", pred-deg: "+str(self.givePrecedenceDegree(job))+", job edges: "+str(len(job.getMyMatches()))+", p: "+str(job.getProcessTime())+"\n"
+        
+                        #for predmach,comptimes in job.getMatchEdgesDict().items():
+                        #    progress.value+=" comp's at machine "+str(predmach.getMachine().getName())+", comp times "+str(comptimes)+"\n"
+            
+
+            
+            
+            if self.isReschedulingmode():
+
+                total_jobs_scheduled = 0
+                
+                for mach in self.getMachines(): 
+                    mach.getSchedule().sort(key=lambda x:x[0][1], reverse=False)
+                    mach.getJobStarts().sort(key=lambda x: x[1], reverse=False)
+                    total_jobs_scheduled+= len(mach.getSchedule())-1
+
+                    if display_machine_schedules:
+                        progress.value+= "Schedule of mach: "+mach.getMachine().getName()+"\n"
+                        for schid in range(len(mach.getJobStarts())-1):
+                            schtuple = mach.getSchedule()[schid]; starttuple = mach.getJobStarts()[schid]  
+                            if (schtuple[0][1] > schtuple[0][0].getEndTime()) or (schtuple[0][1] < schtuple[0][0].getStartTime()):
+                                progress.value+= "XXXXXXXXXXXXXXXXXXXXXSTARTXXXXXXXXXXXXXXXXXXXXXX"+"\n"
+                            if (schtuple[1][1] > schtuple[1][0].getEndTime()) or (schtuple[1][1] < schtuple[1][0].getStartTime()):
+                                progress.value+= "XXXXXXXXXXXXXXXXXXXXXXENDXXXXXXXXXXXXXXXXXXXXX"+"\n"
+
+                            job = starttuple[0]; pred_comp = None
+                            if job.getPredecessortoSchedule() != None:
+                                job_predecessor = job.getPredecessortoSchedule()
+                                if job_predecessor in self.getSchedulableJobs(): 
+                                    sel_list = [(e.getMachine().getMachine().getName(),e.getStart(),e.getCompletion()) for e in job_predecessor.getMyMatches() if e.getMILPVar().solution_value() > 0.5]
+                                    if len(sel_list) > 0:
+                                        pred_comp = sel_list[0][2]
 
                 
+                            
+                             
+                            progress.value+= "Job: "+starttuple[0].getProduct().getPN()+"("+str(schtuple[0][1])+"["+str(schtuple[0][0].getStartTime())+"-"+str(schtuple[0][0].getEndTime())+"]"+"|"+str(schtuple[1][1])+"["+str(schtuple[1][0].getStartTime())+"-"+str(schtuple[1][0].getEndTime())+"]"+")"+", d: "+str(starttuple[0].getDeadLine())+", p: "+str(starttuple[0].getOperation().getRandVar().sampleValue())+(", pred comp: "+str(pred_comp) if pred_comp!=None else "") +", pred-deg: "+str(self.givePrecedenceDegree(starttuple[0]))+"\n"
+                   
+                        
+                    mach.findTimeSlots()
+
+                    progress.value+= " Time slots mach: "+mach.getMachine().getName()+"\n"
+                    for timeslot in mach.getTimeSlots():
+                        progress.value+= timeslot.printTimeSlot()+"\n"
+
+                progress.value+= ">>>>>>>>>>>>>>>>> total_jobs_scheduled "+str(total_jobs_scheduled)+"<<<<<<<<<<<<<<<<<"+"\n"
                 
                  
         except Exception as e:

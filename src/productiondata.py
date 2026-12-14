@@ -85,8 +85,9 @@ class ProductionDataManager(DataManager):
 
     
         if latestfiledate != None:
+            
             if not self.getOperationsManager().getSimulator().getController().isOnline(): 
-                Resources_df = pd.read_csv(abs_file_path+'/'+filename)
+                Resources_df = pd.read_csv(abs_file_path+'/'+filename)  
             else:
                 #print("filename: "+filename)
                 Resources_df = pd.read_csv(source_directory+'/'+filename)
@@ -166,8 +167,6 @@ class ProductionDataManager(DataManager):
                     for res in self.getOperationsManager().getResources():
                         self.getOperationsManager().getSimulator().saveLog("REPORT: res type "+res.getType())    
                         if res.getType() == eventtype.getGenerationPlace():
-                            
-
                             self.getOperationsManager().getEventGenerationDict()[res] = eventtype
                             self.getOperationsManager().getSimulator().saveLog("REPORT: resource : "+str(res.getName())+" is added for generation of event "+eventtypename)    
                         else: 
@@ -181,8 +180,8 @@ class ProductionDataManager(DataManager):
                                     self.getOperationsManager().getEventGenerationDict()[res.getOutputBuffer()]= eventtype
                                     self.getOperationsManager().getSimulator().saveLog("REPORT: resource : "+str(res.getOutputBuffer().getName())+" is added for generation of event "+eventtypename)   
                 
-           
-        return
+
+        return 
         
 #####################################################################################################################################
     def ReadDemandFile(self):
@@ -245,6 +244,7 @@ class ProductionDataManager(DataManager):
             
         if latestfiledate != None:
 
+            self.getOperationsManager().setInputDate(latestfiledate)
             demand_df = None
 
             if not self.getOperationsManager().getSimulator().getController().isOnline(): 
@@ -270,14 +270,13 @@ class ProductionDataManager(DataManager):
                         demand_df.iloc[i, demand_df.columns.get_loc('ID')] = lastdemandid
             except Exception as e:
                 self.getOperationsManager().getSimulator().saveLog("ERROR: In filling order id "+str(e))
-                
 
+                
             machines = [r for r in self.getOperationsManager().getResources() if isinstance(r,Machine)] 
             
             MyOrders_df = demand_df.groupby(['ID'], dropna=True)[['Work Orders/Work Center','Work Orders/Work Center/ID','Work Orders/Operation','Work Orders/Expected Duration','Work Orders/Start','Work Orders/End','Work Orders/Status','Product/ID','Product','Deadline','Components/Product','Components/Product/ID','Components/Quantity To Consume','Quantity To Produce','Reference','Component Status']].agg(lambda x:list(x)).reset_index()
 
-            
-
+        
              
             for i,r in MyOrders_df.iterrows():
 
@@ -390,7 +389,7 @@ class ProductionDataManager(DataManager):
                 
             self.getOperationsManager().getSimulator().saveLog("REPORT: Size of input file: "+str(len(demand_df)))
   
-        return latestfiledate
+        return 
 ########################################################################################################################################
     def defineProduct(self,dataprod,dataid):
 
@@ -402,7 +401,8 @@ class ProductionDataManager(DataManager):
             prodpn = prodpn[:prodpn.find("]")+1]
         myproduct = None
         productid = dataid[0]
-                        
+
+        
         if not productid in self.getOperationsManager().getProducts():
             myproduct= Product(prodpn,str(productid),prodname)
             self.getOperationsManager().getProducts()[myproduct.getID()]= myproduct

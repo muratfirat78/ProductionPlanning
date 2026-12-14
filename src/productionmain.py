@@ -14,34 +14,36 @@ class ShopFloorManager(OperationsManager):
     def __init__(self,sim):
         super().__init__(sim)
 
-        self.Layout = Layout('')
-
-        centralloc = Location("CentralBuffer_Location",len(self.Layout.getLocations()))
-        self.Layout.getLocations().append(centralloc)
-        
-        self.CentralInventory = Inventory(10000,centralloc,sim,self) 
+       
         self.all_pns = [str(x) for x in range(1000)]
         self.setAlgorithmManager(ProductionAlgManager(sim,self))
         self.setDataManager(ProductionDataManager(sim,self))
       
-
+        ## Basic data for instances
         self.Products = dict() # key: ID, val: object
         self.ProductionOrders = dict() # key: ID, val: object
-        self.NoOrders = 5
+        self.EDDOrders = []
+        self.Resources = []
+      
         self.SelectedOrders = []
         self.PerformanceRun = True
+        
         self.inputdate = None
         self.AlgorithmSetting = dict() # key: event name, val: (Decision name, Algorithm name)
-        self.ProcessTimes = dict()  #key: event type name, val: 
-        self.EventStatuses = dict() # key: status change, val: (prev_status,next_status)
         self.MySchedules = []
-        self.EventGenerationDict = dict() # key: eventtype, val: [Resources]
+        self.CurrentInstance = None
+
+
+        self.Layout = Layout('')
+        centralloc = Location("CentralBuffer_Location",len(self.Layout.getLocations()))
+        self.Layout.getLocations().append(centralloc)
+        self.CentralInventory = Inventory(10000,centralloc,sim,self) 
+      
        
         # SimEvent: sim,myname,mytype,restype,equiptype,preemptable
 
         casefromfile = True
   
-
         self.getDataManager().getObjectFeatures()["ProductionOrder"] = [("FinalProduct","Product")]
         self.getDataManager().getObjectFeatures()["ProductionOrder"].append(("FinalProductID","Product/ID"))
         self.getDataManager().getObjectFeatures()["ProductionOrder"].append(("ID","ID"))
@@ -65,11 +67,20 @@ class ShopFloorManager(OperationsManager):
     ###############################################################################
 
 
-    def getEventGenerationDict(self):
-        return self.EventGenerationDict
+    def setCurrentInstance(self,myins):
+        self.CurrentInstance = myins
+        return
+    
+    def getCurrentInstance(self):
+        return self.CurrentInstance
+        
 
     def getMySchedules(self):
         return  self.MySchedules
+
+    def setInputDate(self,inpdt):
+        self.inputdate = inpdt
+        return
 
     def getInputDate(self):
         return self.inputdate
@@ -83,6 +94,9 @@ class ShopFloorManager(OperationsManager):
  
         return curr_shiftstart+self.getSimulator().getShiftMinutes()
 
+    def getEDDOrders(self):
+        return self.EDDOrders
+
         
     def getProducts(self):
         return self.Products
@@ -92,10 +106,7 @@ class ShopFloorManager(OperationsManager):
         
     def getResources(self):
         return self.Resources 
-        
-    def setCentralInventory(self,mybuff):
-        self.CentralInventory = mybuff
-        return
+    
 
     def getCentralInventory(self):
         return self.CentralInventory
@@ -104,7 +115,7 @@ class ShopFloorManager(OperationsManager):
         return  self.getAlgorithmManager()
 
     def getSelectedOrders(self):
-        return self.SelectedOrders
+        return self.getCurrentInstance().getSelectedOrders()
 
     def getLayout(self):
         return self.Layout
@@ -112,12 +123,6 @@ class ShopFloorManager(OperationsManager):
 
     def getChecker(self):
         return self.Checker
-
-    def setNoOrders(self,orders):
-        self.NoOrders = orders
-        return
-    def getNoOrders(self):
-        return self.NoOrders 
 
     def getProducts(self):
         return self.Products
@@ -130,26 +135,23 @@ class ShopFloorManager(OperationsManager):
 
     def getDemands(self):
         return self.ProductionOrders
-    
- 
-    
 
-########################################################
-    def createInstance(self):
+##################################################################
+    def ReadData(self):
 
-        self.getSimulator().saveLog(">> Crating instance starts.. ")  
-
+        ##### R E S O U R C E S #####
         try: 
             self.getDataManager().ReadResources()
         except Exception as e:
             self.getSimulator().saveLog("ERROR: In read resources "+str(e)+".")
-   
+
         for trailer in range(5):
             trlr = Trailer(5000,self.getSimulator(),self); 
             trlr.setAvailable(True)
             trlr.setLocation(self.getCentralInventory().getLocation())
             self.getResources().append(trlr)
-   
+        ##### R E S O U R C E S #####
+
         for res in self.getResources():
             if isinstance(res,Inventory):
                 self.getSimulator().saveLog("Resource "+res.getType()+', id: '+str(res.getID())+", code"+res.getMachineCode()+"automated"+str(res.IsAutomated())+","+("" if res.getInputBuffer() == None else res.getInputBuffer().getName())+","+("" if res.getOutputBuffer() == None else res.getOutputBuffer().getName())+" created.")
@@ -159,39 +161,84 @@ class ShopFloorManager(OperationsManager):
             else:
                 self.getSimulator().saveLog("Resource "+res.getType()+', id: '+str(res.getID())+" created.")
 
+         ##### P R O D U C T I O N      O R D E R S  #####
         try: 
-            self.inputdate = self.getDataManager().ReadDemandFile() # production orders created...
+            self.getDataManager().ReadDemandFile() # production orders created...
         except Exception as e: 
             self.getSimulator().saveLog("ERROR: In reading demand file "+str(e)+".")
+       ##### P R O D U C T I O N      O R D E R S  #####
 
-        
-
-        #now choose soonest production orders to simulate..
         prodorders = []
-
         for prodordid,prodorder in self.getDemands().items():
             prodorders.append((prodorder.getDeadline(),prodorder))
             
-
         prodorders.sort(key=lambda x: x[0], reverse=False)
 
-        selectedOrders = []
+        for prorder in prodorders:
+            self.getEDDOrders().append(prorder[1])
+            
 
-        for prodorder in prodorders[:min(self.getNoOrders(),len(prodorders))]:     
-            try: 
-                self.getSimulator().saveLog("Item creation starts")
-                self.createDemandItems(prodorder[1],prodorder[1].getFinalProduct())
-            except Exception as e:
-                self.getSimulator().saveLog("ERROR in item creation: "+str(e))
+        return  
+########################################################
+    def fillCurrentInstance(self):  
+      
+        self.getSimulator().saveLog(">> Creating instance starts.. ")  
 
-            #self.getSimulator().saveLog("REPORT:  Selected "+prodorder[1].printOrder()+" items created.")
-            self.getSelectedOrders().append(prodorder[1])
+        self.getCurrentInstance().setInputDate(self.getInputDate())
 
-        self.getSimulator().saveLog("REPORT:  Selected orders:  "+str(len(self.getSelectedOrders()))+".")
+     
+        order_index = -1
+        while (len(self.getCurrentInstance().getSelectedOrders()) <  self.getCurrentInstance().getNoOrders() ):
+            order_index+=1
+            if order_index >= len(self.getEDDOrders()):
+                break
+
+            self.getCurrentInstance().getSelectedOrders().append(self.getEDDOrders()[order_index])
+            
+        self.getSimulator().saveLog("REPORT:  Selected orders:  "+str(len(self.getCurrentInstance().getSelectedOrders()))+".")
         self.getSimulator().saveLog("REPORT:>> Creating instance finished.. ")      
-   
-        return self.getSelectedOrders()
 
+   
+        return 
+#-----------------------------------------------------------------------------------------
+    def activateCurrentInstance(self):
+
+        # make sure all resources and their buffers are empty
+        self.getSimulator().saveLog("REPORT: centrl inv None? "+str(self.getCentralInventory() == None))
+        self.getCentralInventory().getOutputBuffer().getItems().clear()
+        self.getCentralInventory().getInputBuffer().getItems().clear()
+
+        self.getSimulator().saveLog("REPORT: Instance activation starts...")
+
+        self.getSimulator().reset()
+
+
+        for res in self.getResources():
+            res.getItems().clear()
+            if isinstance(res,Machine):
+                res.getInputBuffer().getItems().clear()
+                res.getOutputBuffer().getItems().clear()
+                res.getSuspendedEvents().clear()
+                res.getProgressList().clear()
+                res.getProcessMatch().clear()
+            if isinstance(res,Trailer) or isinstance(res,Operator):
+                res.setLocation(self.getCentralInventory().getLocation())
+             
+    
+        try: 
+            for prodorder in self.getSelectedOrders(): 
+                #self.getSimulator().saveLog("REPORT: Instance activation demand ("+prodorder.getID()+"), items get created")
+                prodorder.resetSimOperations()
+                self.createDemandItems(prodorder,prodorder.getFinalProduct())
+                #self.getSimulator().saveLog("REPORT: items in output buffer of inventory: "+str(len(self.getCentralInventory().getOutputBuffer().getItems())))
+                
+
+        except Exception as e:
+            self.getSimulator().saveLog("ERROR in instance activation: "+str(e))
+
+
+        return
+#-----------------------------------------------------------------------------------------
 #_____________________________________________________________________
     def createDemandItems(self,demand,product): # Physical products
         self.getSimulator().saveLog("Item creation starts")
@@ -627,7 +674,9 @@ class ShopFloorManager(OperationsManager):
                         if self.getSimulator().getTime() in debugtimes or event.getID() in debugeventids:
                             self.getSimulator().saveLog(" REPORT: return "+str(len(alg_return))) 
                         for item in alg_return:
-                            event.getItems().append(item) 
+                            event.getItems().append(item)
+                            # Claim only the selected items, for both loading and setup.
+                            item.setReservedEvent(event)
                     if decision_type == "Assign Processor":  
                         event.getEquipment().getProcessMatch()[event] = alg_return 
                         event.setProcessor(alg_return)
@@ -663,6 +712,9 @@ class ShopFloorManager(OperationsManager):
                 event.getResource().setIdle(True)
                 event.setResource(None)
             if decision_type == "Select Items":
+                # The request stays pending, so keep its open reservation for a retry.
+                for item in event.getItems():
+                    item.setReservedEvent(None)
                 event.getItems().clear()
    
 
@@ -857,7 +909,7 @@ class ShopFloorManager(OperationsManager):
             if len(event.getItems()) > 0:
                   
                 if event.getItems()[0].getActiveOperation() != None: 
-                    event.getItems()[0].getActiveOperation().setFinished()
+                    event.getItems()[0].getActiveOperation().setSimFinished()
               
                 if event in event.getEquipment().getProcessMatch():
                     del event.getEquipment().getProcessMatch()[event]
@@ -885,6 +937,8 @@ class ShopFloorManager(OperationsManager):
                 event.getFromLocation().getItems().remove(myitem)
                 event.getToLocation().getItems().append(myitem)
                 myitem.setReservedEvent(None)
+                # Arrival starts a new stage; its buffer may now request the next event.
+                myitem.setReserved(False)
             if self.getSimulator().getTime() in debugtimes or event.getID() in debugeventids:
                 self.getSimulator().saveLog("REPORT: from location items  "+str(len(event.getFromLocation().getItems())))
 
@@ -951,9 +1005,9 @@ class ShopFloorManager(OperationsManager):
         source_directory = '/content/'
             
         if not self.getSimulator().getController().isOnline(): 
-            event_df.to_csv(os.path.join("..", "data", "simulation", str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv"), index=False)
+            event_df.to_csv(os.path.join("..", "data", "simulation",self.getCurrentInstance().printInstance()+"_"+str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv"), index=False)
         else:  
-            event_df.to_csv(source_directory+'/'+str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv") 
+            event_df.to_csv(source_directory+'/'+self.getCurrentInstance().printInstance()+"_"+str(inputdate)+"_EventExecutionData_"+str(consdate)+".csv") 
 
 
         location_df = pd.DataFrame(columns=["EntityName","EntityID","Time","LocationName","LocationID"])
@@ -1112,7 +1166,7 @@ class ShopFloorManager(OperationsManager):
             source_directory = '/content/'
             
             if not self.getSimulator().getController().isOnline(): 
-                TBRM_df.to_csv(os.path.join("..", "data", "schedules","TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
+                TBRM_df.to_csv(os.path.join("..", "data", "schedules","TBRM_Plan_"+self.getCurrentInstance().printInstance()+"_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
                 report_df.to_csv(os.path.join("..", "data", "schedules","Report_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv"),index = False)
             else:
                 TBRM_df.to_csv(source_directory+'/'+"TBRM_Plan_"+inputdate+"_"+algorithm+"_"+str((datetime.now()).date())+".csv")

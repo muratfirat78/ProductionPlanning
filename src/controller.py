@@ -4,6 +4,8 @@ from simulator import *
 from productionmain import *
 from logisticsmain import *
 from ProductionMILPScheduling import * 
+from datetime import timedelta,date,datetime
+from productionobjects import *
 
 class Controller:
     def __init__(self,gitfolder,online):  
@@ -16,6 +18,10 @@ class Controller:
         self.MILPManager = ProductionMILPManager(self.Simulator)
         self.UseCase = None
         self.GitDir = gitfolder
+        self.Instances = []
+
+    def getInstances(self):
+        return self.Instances
         
 
     def setGitDir(self,gitdir):
@@ -93,7 +99,51 @@ class Controller:
 
     
         return
+###############################################################################################################
+    def createInstances(self):
 
+        self.getSimulator().saveLog("REPORT: instance creation..")  
+
+        currentdate =  datetime.now()
+        startday = datetime(currentdate.year, currentdate.month, currentdate.day)
+        startday = startday+timedelta(hours= 24) # next day
+        while startday.weekday() > 4:   # skip weekend
+            startday = startday+timedelta(days=1)
+
+        self.getWorkManager().ReadData()
+
+        self.getSimulator().setStartDay(startday)
+        
+            
+        for noorders in range(100,130,15):
+            for timehorizon in range(8,11): # in weeks
+                myinstance = Instance(self.getUseCase())
+                myinstance.setNoOrders(noorders)
+                myinstance.setStartDate(startday)
+                myinstance.setSchedulingHorizon(timehorizon)
+                self.getWorkManager().setCurrentInstance(myinstance)
+                
+                self.getWorkManager().fillCurrentInstance()
+                self.getInstances().append(myinstance)
+                self.getSimulator().saveLog("REPORT: "+myinstance.printInstance())
+
+        self.getSimulator().saveLog("REPORT: Number of instances: "+str(len(self.getInstances())))
+        return
+##############################################################################################################
+
+##############################################################################################################
+    def runInstance(self,myinstance):
+        
+        self.getSimulator().saveLog("REPORT: instance to be activated ... "+myinstance.printInstance())
+        self.getWorkManager().setCurrentInstance(myinstance)
+        self.getSimulator().setCurrentInstance(myinstance)
+        self.getWorkManager().activateCurrentInstance()
+        self.getSimulator().RunSimulation(self.getWorkManager())
+
+        return 
+
+
+###############################################################################################################
     def applyUseCase(self):
 
         try: 
