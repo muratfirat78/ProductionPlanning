@@ -215,12 +215,15 @@ class Simulator(object):
 
         try: 
             self.getController().getVisualManager().updateSimProgress("------------ SIMULATION START --------------")
+           
             start = timer()
             remaining_events = []
 
             self.timetostop = self.getTime()+self.getTimeLimit()*int(not self.isSuspendMode())+self.getTimeIncrement()*int(self.isSuspendMode())
 
             self.saveLog("REPORT: Suspend mode: "+str(self.isSuspendMode())+", Time-to-stop: "+str(self.timetostop))
+
+            
             
     
             # Main simulator time progress 
@@ -321,11 +324,12 @@ class Simulator(object):
                 if self.timetostop <= self.getTime():
                     break
 
+            
          
             totaldemand = 0
             incompletequantity = 0
 
-            if self.getTime() == self.getTimeLimit():
+            if self.getTime() >= self.getTimeLimit():
 
                 self.getController().getVisualManager().updateSimProgress("------------ SIMULATION END --------------")
 

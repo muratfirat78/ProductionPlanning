@@ -221,8 +221,15 @@ class ShopFloorManager(OperationsManager):
                 res.getSuspendedEvents().clear()
                 res.getProgressList().clear()
                 res.getProcessMatch().clear()
-            if isinstance(res,Trailer) or isinstance(res,Operator):
+            if isinstance(res,Trailer):
+                res.getItems().clear()
                 res.setLocation(self.getCentralInventory().getLocation())
+                
+
+            if isinstance(res,Operator):
+                res.setLocation(self.getCentralInventory().getLocation())
+                res.getMyEvents().clear()
+                
              
     
         try: 
