@@ -508,8 +508,7 @@ class SchMachine(object):
 
     def calculateUtilization(self):
 
-        # calculate utils..
-
+        
         activetime = 0
 
         weekly_utils = dict() # key: week, val: util value
