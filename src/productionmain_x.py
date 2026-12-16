@@ -766,9 +766,16 @@ class ShopFloorManager(OperationsManager):
                     reference = event.getItems()[0].getActiveOperation().getDemand().getReference()
                     workcnt = event.getItems()[0].getActiveOperation().getName()
                     workcntid = event.getItems()[0].getActiveOperation().getAlternativeResources()[0].getID()
+<<<<<<< Updated upstream:src/productionmain_x.py
                     expduration = event.getItems()[0].getActiveOperation().getProcessTime()
                     processmach = event.getEquipment().getName()
                     event.setOperation(event.getItems()[0].getActiveOperation())
+=======
+                    expduration = event.getItems()[0].getActiveOperation().getRandVar().sampleValue()
+      
+                    eventstrt =  self.getSimulator().checkRealTime(event.getProgressList()[0][1][0]).strftime("%Y-%m-%d %H:%M:%S")
+
+>>>>>>> Stashed changes:productionmain.py
 
                     
 

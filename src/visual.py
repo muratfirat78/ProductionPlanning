@@ -840,7 +840,7 @@ class VisualManager():
             selectedOrders = self.getController().getInstances()[-1].getSelectedOrders()
             self.getController().getSimulator().saveLog("REPORT: instance creation done..")  
             #selectedOrders = self.getController().getWorkManager().createInstance()
-            self.getTitle().value = "All instances"+str(len(self.getController().getInstances()))+", (Last Instance) TimeLimit: "+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(len(self.getController().getWorkManager().getDemands()))
+            self.getTitle().value = "All instances: "+str(len(self.getController().getInstances()))+", (Last Instance) TimeLimit: "+str(self.getController().getSimulator().getTimelimit())+", Orders: "+str(len(self.getController().getWorkManager().getDemands()))
         except Exception as e:
             self.getController().getSimulator().saveLog("ERROR: in reading input "+str(e))  
            
@@ -2045,6 +2045,11 @@ class VisualManager():
     
     def RunMILP(self,event):
 
+       
+
+        self.getController().getWorkManager().setCurrentInstance(self.getController().getInstances()[-1])
+
+        self.getController().getMILPManager().getProgress().value+="MILP Instance..."+self.getController().getWorkManager().getCurrentInstance().printInstance()+"\n"
         self.getController().getMILPManager().constructSchedule()
         
         return 

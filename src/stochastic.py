@@ -8,6 +8,7 @@ class RandomVar(object):
     def __init__(self):
         self.Sampling = []
         self.Parameters = dict()
+        self.active = False
 
     def getParameters(self):
         return self.Parameters
@@ -20,7 +21,8 @@ class RandomVar(object):
 
     def sampleValue(self):
         if len(self.Sampling) == 1:
-            self.generateDataPoints()
+            if self.active:
+                self.generateDataPoints()
         return random.choice(self.getSampling())
 
 

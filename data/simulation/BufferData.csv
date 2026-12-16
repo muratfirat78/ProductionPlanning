@@ -529,1286 +529,1300 @@ MP3_(UITG_M)_Output,,MP3_(UITG_M),950,0
 UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),952,188
 PACK_(VERP_P)_Output,,PACK_(VERP_P),954,0
 Central_Input,,Central Inventory,956,602
+M4-02_(FR4_02)_Input,,M4-02_(FR4_02),1120,0
 M3-01_(FR3_01)_Input,,M3-01_(FR3_01),1198,571
-M4-02_(FR4_02)_Input,,M4-02_(FR4_02),1359,0
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1922,70
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1922,100
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1922,160
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1928,0
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1928,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),1930,641
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1930,288
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1933,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1933,4852
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),1934,60
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1935,448
-MP3_(UITG_M)_Input,,MP3_(UITG_M),1936,522
-MP2_(ZGN_02)_Input,,MP2_(ZGN_02),1938,349
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),1940,0
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1941,2
-BW_(BKW_01)_Input,,BW_(BKW_01),1942,680
-MP3_(UITG_M)_Input,,MP3_(UITG_M),1945,521
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1945,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1947,450
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1950,1
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1956,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),1958,660
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1961,6
-MP3_(UITG_M)_Input,,MP3_(UITG_M),1966,500
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1970,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),1972,145
-UMC750_(M5-03)_Output,,UMC750_(M5-03),1975,5
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1975,4846
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1978,21
-UMC750_(M5-03)_Output,,UMC750_(M5-03),1983,0
-BW_(BKW_01)_Input,,BW_(BKW_01),1985,685
-MP3_(UITG_M)_Output,,MP3_(UITG_M),1988,0
-M4-02_(FR4_02)_Input,,M4-02_(FR4_02),1990,21
-MP3_(UITG_M)_Input,,MP3_(UITG_M),1993,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1997,6
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2003,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),2005,151
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2008,63
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2009,4840
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2012,50
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2014,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2016,704
-MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2019,257
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2022,0
-BW_(BKW_01)_Input,,BW_(BKW_01),2024,735
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2031,6
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2037,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2039,456
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2042,4834
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2048,450
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),2053,749
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2060,6
-UMC750_(M5-03)_Input,,UMC750_(M5-03),2061,150
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2063,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2064,4828
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2065,456
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),1238,0
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1241,70
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1246,100
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1251,160
+UMC750_(M5-03)_Output,,UMC750_(M5-03),1254,5
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),1268,60
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1289,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),1291,641
+MP2_(ZGN_02)_Input,,MP2_(ZGN_02),1294,349
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1298,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1300,288
+MP3_(UITG_M)_Input,,MP3_(UITG_M),1303,522
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1307,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1309,448
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1312,4852
+UMC750_(M5-03)_Output,,UMC750_(M5-03),1316,0
+BW_(BKW_01)_Input,,BW_(BKW_01),1318,625
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),1321,0
+BW_(BKW_01)_Input,,BW_(BKW_01),1323,685
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1332,2
+UMC750_(M5-03)_Input,,UMC750_(M5-03),1375,138
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1378,6
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1384,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1386,450
+MP3_(UITG_M)_Input,,MP3_(UITG_M),1389,521
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1392,63
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),1393,749
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1397,4846
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1397,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),1399,144
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1400,1
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1402,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),1404,704
+MP2_(ZGN_02)_Input,,MP2_(ZGN_02),1405,257
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1407,0
+MP3_(UITG_M)_Input,,MP3_(UITG_M),1408,500
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),1409,660
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1411,21
+MP3_(UITG_M)_Output,,MP3_(UITG_M),1414,0
+MP3_(UITG_M)_Input,,MP3_(UITG_M),1415,0
+M4-02_(FR4_02)_Input,,M4-02_(FR4_02),1416,21
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1419,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1422,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1423,4840
+UMC750_(M5-03)_Input,,UMC750_(M5-03),1424,150
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1926,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1929,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1930,4834
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1931,456
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1948,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),1952,4828
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),1952,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),1954,462
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1979,92
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),1982,0
+MP2_(ZGN_02)_Input,,MP2_(ZGN_02),1983,170
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),1984,796
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2010,50
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2014,0
+BW_(BKW_01)_Input,,BW_(BKW_01),2016,735
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),2043,519
 OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),2068,20
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),2072,0
-Central_Input,,Central Inventory,2074,622
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2112,92
-MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2116,170
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2116,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2118,796
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),2125,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2136,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),2140,0
-Central_Input,,Central Inventory,2142,628
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2204,87
-MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2208,100
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2208,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2210,883
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2278,70
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2281,0
-MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2282,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2283,953
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2071,87
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),2071,0
+Central_Input,,Central Inventory,2073,622
+MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2075,100
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2075,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2077,883
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2143,1
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2146,70
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2147,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2149,1
+MP2_(ZGN_02)_Input,,MP2_(ZGN_02),2150,0
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2150,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2152,953
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2153,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2197,144
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2251,100
+MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2255,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2257,1053
 UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),2326,10
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2327,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2328,6
 UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),2329,0
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2331,0
 UMC400_(M5-06)_Input,,UMC400_(M5-06),2331,158
-UMC750_(M5-03)_Output,,UMC750_(M5-03),2348,1
-UMC750_(M5-03)_Output,,UMC750_(M5-03),2351,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2353,1
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2357,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),2360,519
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2383,100
-MP2_(ZGN_02)_Output,,MP2_(ZGN_02),2387,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2389,1053
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2564,282
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3362,6
-MP3_(UITG_M)_Output,,MP3_(UITG_M),3362,500
-UMC750_(M5-03)_Input,,UMC750_(M5-03),3364,144
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3368,0
-MP3_(UITG_M)_Output,,MP3_(UITG_M),3368,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),3370,288
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),3370,1019
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),3373,4822
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3394,6
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3397,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),3398,3814
-UMC750_(M5-03)_Input,,UMC750_(M5-03),3399,150
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),3418,212
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),3422,0
-BW_(BKW_01)_Input,,BW_(BKW_01),3424,947
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),3455,86
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),3458,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),3460,1139
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),3489,714
-UMC750_(M5-03)_Output,,UMC750_(M5-03),3493,6
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),3494,180
-UMC750_(M5-03)_Output,,UMC750_(M5-03),3496,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),3498,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),3498,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),3500,186
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),3502,180
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),3504,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),3547,144
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),3565,477
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),3599,4743
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3616,1008
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),3620,3796
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3620,0
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),3622,1722
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3653,18
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),3657,3662
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3657,0
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),3659,495
-UMC750_(M5-03)_Output,,UMC750_(M5-03),3677,6
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),3677,35
-UMC750_(M5-03)_Output,,UMC750_(M5-03),3680,0
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),3681,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),3682,150
-BW_(BKW_01)_Input,,BW_(BKW_01),3683,982
-BW_(BKW_01)_Output,,BW_(BKW_01),3702,700
-BW_(BKW_01)_Output,,BW_(BKW_01),3705,0
-BW_(BKW_01)_Input,,BW_(BKW_01),3706,782
-PACK_(VERP_P)_Input,,PACK_(VERP_P),3707,700
-PACK_(VERP_P)_Input,,PACK_(VERP_P),3711,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),3745,144
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),3748,120
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),3751,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),3753,1259
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3807,134
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),3811,3647
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),3811,0
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),3813,1856
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4802,15
-BW_(BKW_01)_Output,,BW_(BKW_01),4802,200
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4808,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),4810,4758
-BW_(BKW_01)_Output,,BW_(BKW_01),4813,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),4815,200
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),4818,3646
-BW_(BKW_01)_Input,,BW_(BKW_01),4821,362
-BW_(BKW_01)_Output,,BW_(BKW_01),4824,420
-BW_(BKW_01)_Output,,BW_(BKW_01),4830,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),4832,420
-BW_(BKW_01)_Input,,BW_(BKW_01),4835,302
-UMC750_(M5-03)_Output,,UMC750_(M5-03),4837,6
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4838,1
-UMC750_(M5-03)_Output,,UMC750_(M5-03),4846,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),4848,150
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4851,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),4853,1260
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),4856,3606
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),4859,0
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),4868,36
-PACK_(VERP_P)_Output,,PACK_(VERP_P),4894,700
-UMC750_(M5-03)_Input,,UMC750_(M5-03),4896,144
-PACK_(VERP_P)_Input,,PACK_(VERP_P),4899,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),4900,0
-Central_Input,,Central Inventory,4902,1328
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4912,40
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),4916,3588
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4916,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),4918,40
-UMC400_(M5-06)_Output,,UMC400_(M5-06),4934,124
-UMC400_(M5-06)_Output,,UMC400_(M5-06),4938,0
-UMC400_(M5-06)_Input,,UMC400_(M5-06),4940,282
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4950,18
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),4954,3491
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),4954,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),4956,58
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),4991,1142
-UMC750_(M5-03)_Output,,UMC750_(M5-03),5051,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),5055,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),5057,150
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5067,97
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),5071,3453
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5071,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),5073,4855
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5100,200
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5104,0
-Central_Input,,Central Inventory,5106,1528
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5125,38
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5131,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),5133,4893
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),5136,3389
-UMC750_(M5-03)_Input,,UMC750_(M5-03),5137,144
-BW_(BKW_01)_Output,,BW_(BKW_01),5139,60
-BW_(BKW_01)_Input,,BW_(BKW_01),5143,297
-BW_(BKW_01)_Output,,BW_(BKW_01),5143,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5145,60
-BW_(BKW_01)_Output,,BW_(BKW_01),5146,5
-BW_(BKW_01)_Output,,BW_(BKW_01),5150,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5151,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5152,5
-BW_(BKW_01)_Input,,BW_(BKW_01),5154,247
-UMC400_(M5-06)_Input,,UMC400_(M5-06),5161,202
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),5171,26
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),5174,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),5176,4919
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5213,60
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5216,64
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5217,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5217,0
-Central_Input,,Central Inventory,5219,1588
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),5220,2789
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),5221,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5222,5
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),5223,100
-PACK_(VERP_P)_Output,,PACK_(VERP_P),5226,0
-Central_Input,,Central Inventory,5228,1593
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),5246,4910
-BW_(BKW_01)_Output,,BW_(BKW_01),5255,50
-BW_(BKW_01)_Input,,BW_(BKW_01),5259,35
-BW_(BKW_01)_Output,,BW_(BKW_01),5259,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5261,50
-PACK_(VERP_P)_Input,,PACK_(VERP_P),5265,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9122,50
-BW_(BKW_01)_Output,,BW_(BKW_01),9125,212
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9134,9
-UMC750_(M5-03)_Output,,UMC750_(M5-03),9175,6
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),9180,342
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9199,0
-Central_Input,,Central Inventory,9201,1643
-BW_(BKW_01)_Output,,BW_(BKW_01),9204,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),9206,212
-BW_(BKW_01)_Input,,BW_(BKW_01),9209,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9209,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9211,9
-UMC750_(M5-03)_Output,,UMC750_(M5-03),9213,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),9214,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9215,15
-BW_(BKW_01)_Input,,BW_(BKW_01),9216,342
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9218,600
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),9231,4901
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9243,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9244,2779
-M4-02_(FR4_02)_Input,,M4-02_(FR4_02),9245,621
-PACK_(VERP_P)_Input,,PACK_(VERP_P),9247,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9248,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9250,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9270,10
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9276,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),9278,4911
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9281,2649
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9297,130
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9303,0
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),9305,230
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9308,2593
-UMC750_(M5-03)_Input,,UMC750_(M5-03),9375,128
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9379,56
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9383,2592
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9383,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9385,1316
-BW_(BKW_01)_Output,,BW_(BKW_01),9386,35
-BW_(BKW_01)_Output,,BW_(BKW_01),9389,0
-BW_(BKW_01)_Input,,BW_(BKW_01),9390,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),9391,35
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9400,1
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9403,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9404,2587
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),9405,4912
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9424,5
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9427,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9428,2567
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),9429,4917
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9460,212
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9463,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9465,20
-Central_Input,,Central Inventory,9465,1855
-PACK_(VERP_P)_Input,,PACK_(VERP_P),9468,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9471,5
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9471,0
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),9473,250
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9476,843
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9490,9
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9494,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9496,9
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9500,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9504,35
-PACK_(VERP_P)_Output,,PACK_(VERP_P),9508,0
-Central_Input,,Central Inventory,9510,1890
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9526,2562
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9532,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9534,3405
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9537,1
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9552,4
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9558,0
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),9560,50
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9560,3409
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),9563,0
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),9563,0
-Central_Input,,Central Inventory,9565,1940
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9578,1
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),9582,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),9583,459
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9584,3410
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),9587,0
-Central_Input,,Central Inventory,9589,2399
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),9746,141
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),10562,0
-BW_(BKW_01)_Output,,BW_(BKW_01),10562,342
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10564,141
-BW_(BKW_01)_Output,,BW_(BKW_01),10567,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10569,342
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),10624,232
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10627,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10630,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10633,42
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10635,47
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10637,52
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10639,56
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10641,182
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10643,183
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10645,184
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10649,142
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10651,42
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10654,137
-Central_Input,,Central Inventory,10656,2404
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10659,139
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10663,134
-Central_Input,,Central Inventory,10665,2409
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10668,130
-Central_Input,,Central Inventory,10670,2413
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10673,4
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10675,168
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10678,3
-Central_Input,,Central Inventory,10680,2414
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10683,2
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),10685,4248
-Central_Input,,Central Inventory,10685,2415
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10688,215
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10688,213
-Central_Input,,Central Inventory,10690,2417
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10692,0
-BW_(BKW_01)_Input,,BW_(BKW_01),10694,213
-BW_(BKW_01)_Input,,BW_(BKW_01),10698,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),10730,16
-UMC750_(M5-03)_Output,,UMC750_(M5-03),10734,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),10736,144
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),10772,18
-UMC750_(M5-03)_Input,,UMC750_(M5-03),10831,128
-BW_(BKW_01)_Output,,BW_(BKW_01),10912,213
-BW_(BKW_01)_Output,,BW_(BKW_01),10914,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10916,381
-PACK_(VERP_P)_Output,,PACK_(VERP_P),10972,342
-PACK_(VERP_P)_Output,,PACK_(VERP_P),10975,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),10976,339
-Central_Input,,Central Inventory,10977,2759
-PACK_(VERP_P)_Output,,PACK_(VERP_P),11019,42
-PACK_(VERP_P)_Input,,PACK_(VERP_P),11023,213
-PACK_(VERP_P)_Output,,PACK_(VERP_P),11023,0
-Central_Input,,Central Inventory,11025,2801
-PACK_(VERP_P)_Output,,PACK_(VERP_P),12002,126
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12069,18
-UMC750_(M5-03)_Output,,UMC750_(M5-03),12070,16
-PACK_(VERP_P)_Output,,PACK_(VERP_P),12105,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12107,3536
-PACK_(VERP_P)_Input,,PACK_(VERP_P),12110,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12114,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12116,18
-UMC750_(M5-03)_Output,,UMC750_(M5-03),12119,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),12121,144
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),12162,214
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12165,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),12191,128
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12205,473
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12209,0
-BW_(BKW_01)_Input,,BW_(BKW_01),12211,473
-BW_(BKW_01)_Input,,BW_(BKW_01),12215,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12280,3534
-PACK_(VERP_P)_Output,,PACK_(VERP_P),12324,213
-PACK_(VERP_P)_Output,,PACK_(VERP_P),12328,0
-Central_Input,,Central Inventory,12330,3014
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12359,2
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12363,0
-Central_Input,,Central Inventory,12365,3016
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),12380,300
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),12383,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),12385,318
-M4-02_(FR4_02)_Input,,M4-02_(FR4_02),12447,600
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),12455,40
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),12457,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12459,40
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12463,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),12476,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),12478,0
-Central_Input,,Central Inventory,12480,3022
-UMC750SS_(M5-05)_Input,,UMC750SS_(M5-05),12888,0
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),13446,21
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),13454,3438
-BW_(BKW_01)_Output,,BW_(BKW_01),13457,473
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),13468,18
-UMC750_(M5-03)_Output,,UMC750_(M5-03),13510,16
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),13511,300
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),13515,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),13517,321
-BW_(BKW_01)_Output,,BW_(BKW_01),13520,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),13522,473
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),13525,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),13527,3456
-UMC750_(M5-03)_Output,,UMC750_(M5-03),13545,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),13547,144
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),13568,150
-UMC750_(M5-03)_Input,,UMC750_(M5-03),13669,114
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),13672,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),13705,519
-UMC400_(M5-06)_Output,,UMC400_(M5-06),13724,80
-UMC400_(M5-06)_Output,,UMC400_(M5-06),13728,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),13730,80
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),13734,0
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),13799,714
-UMC400_(M5-06)_Input,,UMC400_(M5-06),13827,134
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),13831,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),13833,1035
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),13835,174
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),13836,420
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),13840,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),13842,3630
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),13845,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),13847,420
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),13859,96
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),13864,0
-BW_(BKW_01)_Input,,BW_(BKW_01),13866,96
-PACK_(VERP_P)_Input,,PACK_(VERP_P),13869,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),13884,64
-PACK_(VERP_P)_Output,,PACK_(VERP_P),13890,420
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),13892,282
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),13894,0
-BW_(BKW_01)_Input,,BW_(BKW_01),13895,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),13896,3694
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),13898,134
-PACK_(VERP_P)_Output,,PACK_(VERP_P),13899,0
-Central_Input,,Central Inventory,13901,3442
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),13919,18
-M4-02_(FR4_02)_Input,,M4-02_(FR4_02),14173,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),14213,669
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),14278,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),14280,18
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),14358,3624
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),14366,20
-BW_(BKW_01)_Output,,BW_(BKW_01),14369,96
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),14882,0
-BW_(BKW_01)_Output,,BW_(BKW_01),14882,0
-BW_(BKW_01)_Input,,BW_(BKW_01),14884,669
-PACK_(VERP_P)_Input,,PACK_(VERP_P),14884,96
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),14892,130
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),14902,6
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),14920,1008
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),14936,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),14946,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),14948,3754
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),14951,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),14953,288
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),14957,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),14959,4762
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),14960,287
-BW_(BKW_01)_Input,,BW_(BKW_01),14962,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),14963,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),14980,30
-UMC750_(M5-03)_Output,,UMC750_(M5-03),14984,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),14986,30
-UMC750_(M5-03)_Input,,UMC750_(M5-03),15022,84
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),15033,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),15049,735
-PACK_(VERP_P)_Output,,PACK_(VERP_P),15059,96
-PACK_(VERP_P)_Output,,PACK_(VERP_P),15062,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),15063,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),15064,96
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),15068,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),15076,1
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),15080,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),15082,288
-UMC750_(M5-03)_Output,,UMC750_(M5-03),15086,30
-UMC750_(M5-03)_Output,,UMC750_(M5-03),15089,0
-Central_Input,,Central Inventory,15091,3472
-M4-01_(FR4_01)_Input,,M4-01_(FR4_01),15093,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),15094,30
-PACK_(VERP_P)_Output,,PACK_(VERP_P),15096,0
-Central_Input,,Central Inventory,15098,3502
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),15114,287
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),15135,3248
-UMC750_(M5-03)_Input,,UMC750_(M5-03),15181,78
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),15230,1
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),15233,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),15235,288
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),15275,70
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),15278,0
-BW_(BKW_01)_Input,,BW_(BKW_01),15280,70
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),15343,9
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),15345,15
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),15347,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),15349,0
-BW_(BKW_01)_Input,,BW_(BKW_01),15349,79
-Central_Input,,Central Inventory,15351,3508
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),15567,188
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),15617,4699
-UMC750_(M5-03)_Output,,UMC750_(M5-03),15682,6
-UMC400_(M5-06)_Output,,UMC400_(M5-06),15786,68
-BW_(BKW_01)_Output,,BW_(BKW_01),15820,669
-UMC750_(M5-03)_Output,,UMC750_(M5-03),15826,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),15828,6
-UMC400_(M5-06)_Output,,UMC400_(M5-06),19202,0
-BW_(BKW_01)_Output,,BW_(BKW_01),19202,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19202,9
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19204,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),19204,146
-PACK_(VERP_P)_Input,,PACK_(VERP_P),19204,669
-PACK_(VERP_P)_Input,,PACK_(VERP_P),19208,0
-UMC400_(M5-06)_Input,,UMC400_(M5-06),19234,124
-UMC750_(M5-03)_Input,,UMC750_(M5-03),19255,140
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),19273,20
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),19277,0
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),19279,20
-BW_(BKW_01)_Output,,BW_(BKW_01),19343,70
-BW_(BKW_01)_Input,,BW_(BKW_01),19347,0
-BW_(BKW_01)_Output,,BW_(BKW_01),19347,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),19349,70
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19378,63
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19382,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19384,63
-BW_(BKW_01)_Output,,BW_(BKW_01),19392,9
-M5-01_(FR5_01)_Input,,M5-01_(FR5_01),19395,0
-BW_(BKW_01)_Output,,BW_(BKW_01),19395,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19396,0
-Central_Input,,Central Inventory,19397,3517
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19436,9
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19440,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19442,9
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),19510,300
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),19513,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19515,309
-BW_(BKW_01)_Output,,BW_(BKW_01),19522,63
-BW_(BKW_01)_Output,,BW_(BKW_01),19525,0
-BW_(BKW_01)_Input,,BW_(BKW_01),19526,300
-PACK_(VERP_P)_Input,,PACK_(VERP_P),19527,133
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),19536,4607
-BW_(BKW_01)_Output,,BW_(BKW_01),19571,9
-BW_(BKW_01)_Input,,BW_(BKW_01),19575,0
-BW_(BKW_01)_Output,,BW_(BKW_01),19575,0
-Central_Input,,Central Inventory,19577,3526
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),19585,714
-UMC750_(M5-03)_Output,,UMC750_(M5-03),19613,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),19616,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19618,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19622,0
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),19666,21
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),19670,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),19672,154
-UMC750_(M5-03)_Input,,UMC750_(M5-03),19772,134
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20642,669
-UMC400_(M5-06)_Output,,UMC400_(M5-06),20674,10
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),20697,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),20700,20
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20701,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),20703,84
-BW_(BKW_01)_Input,,BW_(BKW_01),20703,669
-UMC750_(M5-03)_Output,,UMC750_(M5-03),20704,6
-UMC400_(M5-06)_Output,,UMC400_(M5-06),20707,0
-M5-01_(FR5_01)_Output,,M5-01_(FR5_01),20707,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),20709,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20709,10
-BW_(BKW_01)_Input,,BW_(BKW_01),20709,689
-UMC750_(M5-03)_Input,,UMC750_(M5-03),20711,140
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20714,0
-UMC400_(M5-06)_Input,,UMC400_(M5-06),20726,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),20737,92
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),20741,0
-BW_(BKW_01)_Input,,BW_(BKW_01),20743,781
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),20752,134
-UMC750_(M5-03)_Input,,UMC750_(M5-03),20754,134
-M4-01_(FR4_01)_Output,,M4-01_(FR4_01),20756,0
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),20758,134
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20774,70
-PACK_(VERP_P)_Input,,PACK_(VERP_P),20778,21
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20778,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20780,70
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20784,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20841,63
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20844,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),20845,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20846,63
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20848,21
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20850,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),20852,0
-Central_Input,,Central Inventory,20854,3547
-UMC750_(M5-03)_Output,,UMC750_(M5-03),20857,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),20860,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20862,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20866,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),20890,4520
-UMC750_(M5-03)_Input,,UMC750_(M5-03),20905,128
-BW_(BKW_01)_Output,,BW_(BKW_01),20958,300
-BW_(BKW_01)_Output,,BW_(BKW_01),20961,0
-BW_(BKW_01)_Input,,BW_(BKW_01),20962,112
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20963,300
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20967,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),20998,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),21002,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21004,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21008,0
-UMC400_(M5-06)_Output,,UMC400_(M5-06),21021,124
-UMC400_(M5-06)_Output,,UMC400_(M5-06),21025,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21027,124
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21031,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),21043,122
-BW_(BKW_01)_Output,,BW_(BKW_01),21075,669
-BW_(BKW_01)_Output,,BW_(BKW_01),21078,0
-BW_(BKW_01)_Input,,BW_(BKW_01),21079,92
-Central_Input,,Central Inventory,21080,4216
-UMC750_(M5-03)_Output,,UMC750_(M5-03),21123,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),21158,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21160,6
-UMC750_(M5-03)_Input,,UMC750_(M5-03),21315,106
-BW_(BKW_01)_Output,,BW_(BKW_01),21318,20
-BW_(BKW_01)_Output,,BW_(BKW_01),21324,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21326,26
-BW_(BKW_01)_Input,,BW_(BKW_01),21329,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),21422,87
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),21487,0
-BW_(BKW_01)_Input,,BW_(BKW_01),21489,87
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),21567,4450
-BW_(BKW_01)_Output,,BW_(BKW_01),21570,92
-BW_(BKW_01)_Output,,BW_(BKW_01),21574,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),21576,92
-BW_(BKW_01)_Input,,BW_(BKW_01),21579,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),21584,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22084,20
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2333,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2334,4822
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2334,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2336,468
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),2337,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2355,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2359,3814
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2359,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2361,150
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2381,144
+MP3_(UITG_M)_Output,,MP3_(UITG_M),2397,500
+MP3_(UITG_M)_Output,,MP3_(UITG_M),2402,0
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),2404,1019
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),2407,308
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),2491,212
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),2538,86
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2576,6
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),2603,0
+BW_(BKW_01)_Input,,BW_(BKW_01),2605,947
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),2608,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),2610,1139
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2613,1008
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),2618,714
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2619,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2621,150
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2658,144
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2661,0
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),2663,1722
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2666,3796
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2699,18
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),2702,4743
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),2705,3662
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2705,0
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),2707,615
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),2806,35
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),2809,0
+BW_(BKW_01)_Input,,BW_(BKW_01),2811,982
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2864,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2867,134
+UMC750_(M5-03)_Output,,UMC750_(M5-03),2871,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),2873,150
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),2876,0
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),2878,1856
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6242,3647
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),6267,848
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6272,15
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6276,3646
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6276,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),6278,4758
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6292,1
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6295,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6296,3606
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),6297,1140
+UMC750_(M5-03)_Input,,UMC750_(M5-03),6299,144
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6351,40
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6355,3588
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6355,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),6357,40
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),6371,180
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),6374,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),6376,180
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),6380,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6388,18
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6391,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6392,3491
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),6393,58
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),6442,495
+UMC750_(M5-03)_Output,,UMC750_(M5-03),6454,6
+UMC750_(M5-03)_Output,,UMC750_(M5-03),6458,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),6460,150
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6505,97
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6509,3453
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6509,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),6511,4855
+UMC750_(M5-03)_Input,,UMC750_(M5-03),6540,144
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6562,38
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6566,3389
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6566,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),6568,4893
+BW_(BKW_01)_Output,,BW_(BKW_01),6583,700
+BW_(BKW_01)_Input,,BW_(BKW_01),6587,562
+BW_(BKW_01)_Output,,BW_(BKW_01),6587,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),6589,700
+BW_(BKW_01)_Output,,BW_(BKW_01),6590,420
+PACK_(VERP_P)_Input,,PACK_(VERP_P),6593,0
+BW_(BKW_01)_Input,,BW_(BKW_01),6594,362
+BW_(BKW_01)_Output,,BW_(BKW_01),6594,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),6596,420
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),6600,0
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),6624,120
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),6628,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),6630,1260
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6646,64
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),6650,2789
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),6650,0
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),6652,559
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),6784,100
+UMC750_(M5-03)_Output,,UMC750_(M5-03),6849,6
+UMC750_(M5-03)_Output,,UMC750_(M5-03),6852,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),6854,6
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),6932,1008
+UMC750_(M5-03)_Input,,UMC750_(M5-03),6944,138
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),6948,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),6950,2268
+BW_(BKW_01)_Output,,BW_(BKW_01),6996,200
+BW_(BKW_01)_Output,,BW_(BKW_01),7002,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),7004,200
+BW_(BKW_01)_Input,,BW_(BKW_01),7007,357
+BW_(BKW_01)_Output,,BW_(BKW_01),7010,5
+BW_(BKW_01)_Output,,BW_(BKW_01),7016,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),7018,205
+BW_(BKW_01)_Input,,BW_(BKW_01),7021,307
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),7105,714
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),7155,26
+BW_(BKW_01)_Output,,BW_(BKW_01),7158,50
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),7164,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),7166,4919
+BW_(BKW_01)_Output,,BW_(BKW_01),7169,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),7171,255
+BW_(BKW_01)_Input,,BW_(BKW_01),7174,247
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),7684,0
+UMC400_(M5-06)_Output,,UMC400_(M5-06),7722,124
+UMC400_(M5-06)_Output,,UMC400_(M5-06),7725,0
+UMC400_(M5-06)_Input,,UMC400_(M5-06),7727,282
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7756,600
+UMC750_(M5-03)_Output,,UMC750_(M5-03),7784,6
+UMC400_(M5-06)_Input,,UMC400_(M5-06),7793,272
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7796,0
+M4-02_(FR4_02)_Input,,M4-02_(FR4_02),7798,621
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7801,2779
+PACK_(VERP_P)_Output,,PACK_(VERP_P),7804,700
+UMC750_(M5-03)_Output,,UMC750_(M5-03),7810,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),7812,6
+PACK_(VERP_P)_Output,,PACK_(VERP_P),7815,0
+Central_Input,,Central Inventory,7817,1322
+PACK_(VERP_P)_Input,,PACK_(VERP_P),7818,55
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),7822,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),7825,4893
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7827,10
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7831,2649
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7831,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),7833,4903
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7847,130
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7850,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7851,2593
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),7852,230
+UMC750_(M5-03)_Input,,UMC750_(M5-03),7883,132
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7922,56
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7926,2592
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7926,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),7928,2324
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7942,1
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7945,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7946,2587
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),7947,4904
+BW_(BKW_01)_Output,,BW_(BKW_01),7956,60
+BW_(BKW_01)_Input,,BW_(BKW_01),7960,35
+BW_(BKW_01)_Output,,BW_(BKW_01),7960,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),7962,115
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7967,5
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),7970,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),7971,2567
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),7972,4909
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8006,20
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8009,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),8010,5
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),8011,250
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8019,200
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8022,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),8023,110
+Central_Input,,Central Inventory,8024,1522
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8026,5
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8029,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),8030,60
+Central_Input,,Central Inventory,8031,1527
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8065,2562
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8068,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),8069,1
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),8070,4886
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8081,50
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8084,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),8085,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8085,4
+Central_Input,,Central Inventory,8086,1577
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),8089,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8089,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),8091,4890
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8104,1
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),8108,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),8110,4891
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8147,60
+PACK_(VERP_P)_Output,,PACK_(VERP_P),8151,0
+Central_Input,,Central Inventory,8153,1637
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),8194,50
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),8220,342
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),8285,0
+Central_Input,,Central Inventory,8287,1687
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),8290,0
+BW_(BKW_01)_Input,,BW_(BKW_01),8292,377
+UMC750_(M5-03)_Output,,UMC750_(M5-03),8320,6
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),8564,18
+UMC750_(M5-03)_Output,,UMC750_(M5-03),9122,0
+BW_(BKW_01)_Output,,BW_(BKW_01),9122,212
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9124,6
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9131,4805
+UMC400_(M5-06)_Output,,UMC400_(M5-06),9154,10
+UMC750_(M5-03)_Input,,UMC750_(M5-03),9184,126
+BW_(BKW_01)_Input,,BW_(BKW_01),9188,35
+BW_(BKW_01)_Output,,BW_(BKW_01),9188,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),9190,212
+UMC400_(M5-06)_Output,,UMC400_(M5-06),9193,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9195,16
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9201,10
+PACK_(VERP_P)_Input,,PACK_(VERP_P),9206,0
+UMC400_(M5-06)_Input,,UMC400_(M5-06),9208,148
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9209,0
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),9217,459
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),9220,0
+Central_Input,,Central Inventory,9222,2146
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),9244,134
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),9247,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),9249,152
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),9280,141
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),9283,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9285,141
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9289,0
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),9342,232
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9398,26
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9402,0
+Central_Input,,Central Inventory,9404,2172
+PACK_(VERP_P)_Output,,PACK_(VERP_P),9419,212
+PACK_(VERP_P)_Output,,PACK_(VERP_P),9423,0
+Central_Input,,Central Inventory,9425,2384
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),9473,4900
+UMC400_(M5-06)_Output,,UMC400_(M5-06),9503,124
+UMC400_(M5-06)_Output,,UMC400_(M5-06),9538,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9540,124
+UMC750_(M5-03)_Output,,UMC750_(M5-03),9543,6
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),9575,86
+UMC750_(M5-03)_Output,,UMC750_(M5-03),9579,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),9581,132
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),9584,0
+BW_(BKW_01)_Input,,BW_(BKW_01),9586,121
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9589,0
+M4-01_(FR4_01)_Input,,M4-01_(FR4_01),9596,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),9597,126
+UMC400_(M5-06)_Input,,UMC400_(M5-06),9801,68
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),9821,4685
+UMC750_(M5-03)_Output,,UMC750_(M5-03),9841,6
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9887,9
+UMC750_(M5-03)_Output,,UMC750_(M5-03),9952,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9954,6
+BW_(BKW_01)_Output,,BW_(BKW_01),9957,342
+UMC750_(M5-03)_Input,,UMC750_(M5-03),9977,120
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),9981,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),9983,15
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),10003,120
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),10070,4891
+BW_(BKW_01)_Output,,BW_(BKW_01),10074,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10076,342
+BW_(BKW_01)_Input,,BW_(BKW_01),10079,35
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),10562,0
+BW_(BKW_01)_Input,,BW_(BKW_01),10564,155
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),10571,9
+UMC750_(M5-03)_Output,,UMC750_(M5-03),10577,6
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10635,6
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10637,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10640,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),10644,0
+BW_(BKW_01)_Input,,BW_(BKW_01),10646,164
+UMC750_(M5-03)_Output,,UMC750_(M5-03),10649,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10651,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10653,42
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10655,47
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10657,52
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10659,56
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10661,182
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10663,183
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),10673,18
+UMC750_(M5-03)_Input,,UMC750_(M5-03),10678,114
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10681,184
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),10696,4882
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10699,186
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10703,399
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10705,357
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10707,42
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10710,352
+Central_Input,,Central Inventory,10712,2389
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10715,347
+Central_Input,,Central Inventory,10717,2394
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10720,343
+Central_Input,,Central Inventory,10722,2398
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10725,217
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10727,168
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10730,216
+Central_Input,,Central Inventory,10732,2399
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),10735,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10737,24
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10738,215
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10739,213
+Central_Input,,Central Inventory,10740,2400
+Central_Input,,Central Inventory,10741,2402
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10743,18
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10744,0
+BW_(BKW_01)_Output,,BW_(BKW_01),10746,86
+BW_(BKW_01)_Input,,BW_(BKW_01),10746,377
+UMC750_(M5-03)_Output,,UMC750_(M5-03),10766,6
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),10772,40
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),10775,214
+BW_(BKW_01)_Output,,BW_(BKW_01),10778,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10780,254
+BW_(BKW_01)_Input,,BW_(BKW_01),10783,257
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10786,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),10787,4212
+UMC750_(M5-03)_Output,,UMC750_(M5-03),10790,0
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),10791,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10792,6
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10793,46
+BW_(BKW_01)_Output,,BW_(BKW_01),10796,120
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10798,40
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10800,0
+BW_(BKW_01)_Output,,BW_(BKW_01),10802,0
+BW_(BKW_01)_Input,,BW_(BKW_01),10803,248
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10804,374
+BW_(BKW_01)_Output,,BW_(BKW_01),10806,9
+BW_(BKW_01)_Output,,BW_(BKW_01),10809,0
+BW_(BKW_01)_Input,,BW_(BKW_01),10810,213
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10811,9
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10815,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10818,9
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),10820,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10822,383
+UMC750_(M5-03)_Input,,UMC750_(M5-03),10863,108
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),10887,18
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),10955,9
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),10959,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10961,9
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),10965,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),10982,342
+PACK_(VERP_P)_Output,,PACK_(VERP_P),10985,0
+BW_(BKW_01)_Output,,BW_(BKW_01),10987,35
+Central_Input,,Central Inventory,10987,2744
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10990,297
+BW_(BKW_01)_Input,,BW_(BKW_01),10993,0
+BW_(BKW_01)_Output,,BW_(BKW_01),10993,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),10995,332
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),11030,4873
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),11229,300
+PACK_(VERP_P)_Output,,PACK_(VERP_P),11293,86
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),11350,134
+UMC750_(M5-03)_Output,,UMC750_(M5-03),11476,6
+UMC750SS_(M5-05)_Input,,UMC750SS_(M5-05),11508,0
+BW_(BKW_01)_Output,,BW_(BKW_01),11510,213
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),11512,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),11514,318
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12002,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12002,212
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),12002,0
+UMC750_(M5-03)_Output,,UMC750_(M5-03),12002,0
+Central_Input,,Central Inventory,12004,2830
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12004,134
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12004,140
+M4-02_(FR4_02)_Input,,M4-02_(FR4_02),12006,600
+BW_(BKW_01)_Output,,BW_(BKW_01),12007,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12009,425
+UMC750_(M5-03)_Input,,UMC750_(M5-03),12014,78
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12017,120
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),12018,9
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12026,18
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12027,0
+Central_Input,,Central Inventory,12029,2950
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),12032,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12034,149
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12037,383
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),12039,519
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12040,143
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12042,9
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12043,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12045,4230
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12046,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),12071,300
+UMC750_(M5-03)_Output,,UMC750_(M5-03),12078,30
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12080,42
+UMC750_(M5-03)_Output,,UMC750_(M5-03),12082,0
+Central_Input,,Central Inventory,12084,2980
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12086,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12087,374
+Central_Input,,Central Inventory,12088,3022
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),12104,150
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),12117,21
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),12121,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),12123,321
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12178,9
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12182,248
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12182,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),12184,4882
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),12251,4213
+UMC750_(M5-03)_Input,,UMC750_(M5-03),12263,62
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),12273,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),12275,0
+Central_Input,,Central Inventory,12277,3028
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12308,126
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12312,213
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12312,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12314,4356
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12347,35
+PACK_(VERP_P)_Input,,PACK_(VERP_P),12351,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12351,0
+Central_Input,,Central Inventory,12353,3063
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),12374,160
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),12377,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12379,4516
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),12410,302
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12417,64
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12421,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12423,4580
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),12471,18
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),12475,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12477,18
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),12487,20
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),12544,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),12550,6
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12563,473
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),12628,0
+Central_Input,,Central Inventory,12630,3069
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12633,213
+M4-02_(FR4_02)_Input,,M4-02_(FR4_02),12635,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12637,0
+BW_(BKW_01)_Input,,BW_(BKW_01),12639,473
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12647,130
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),12658,296
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12673,4578
+PACK_(VERP_P)_Output,,PACK_(VERP_P),12677,0
+Central_Input,,Central Inventory,12679,3282
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),12686,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12688,4708
+BW_(BKW_01)_Input,,BW_(BKW_01),12691,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12752,2
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),12776,21
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),12778,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12779,0
+Central_Input,,Central Inventory,12781,3284
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),12815,4582
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12818,126
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),12821,0
+Central_Input,,Central Inventory,12823,3410
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),16342,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),16345,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),16347,302
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),16375,4422
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),16395,296
+UMC750_(M5-03)_Output,,UMC750_(M5-03),16494,16
+UMC750_(M5-03)_Output,,UMC750_(M5-03),16498,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),16500,78
+BW_(BKW_01)_Output,,BW_(BKW_01),16526,473
+BW_(BKW_01)_Output,,BW_(BKW_01),16530,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),16532,473
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),16536,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16536,420
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16538,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),16540,420
+PACK_(VERP_P)_Input,,PACK_(VERP_P),16544,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),16547,420
+PACK_(VERP_P)_Output,,PACK_(VERP_P),16549,0
+Central_Input,,Central Inventory,16551,3830
+UMC750_(M5-03)_Input,,UMC750_(M5-03),16595,62
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16658,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16662,0
+Central_Input,,Central Inventory,16664,3836
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),16795,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16797,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),16802,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),16802,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),16804,6
+Central_Input,,Central Inventory,16804,3842
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),16844,290
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),16984,20
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),16988,0
+UMC750_(M5-03)_Output,,UMC750_(M5-03),16989,16
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),16990,20
+UMC750_(M5-03)_Output,,UMC750_(M5-03),16992,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),16994,78
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),17135,160
+UMC750_(M5-03)_Input,,UMC750_(M5-03),17174,62
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),17210,6
+M5-01_(FR5_01)_Input,,M5-01_(FR5_01),17230,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),17233,0
+BW_(BKW_01)_Input,,BW_(BKW_01),17235,160
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),17245,0
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),17246,300
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),17247,296
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),17253,0
+BW_(BKW_01)_Input,,BW_(BKW_01),17255,460
+BW_(BKW_01)_Input,,BW_(BKW_01),17257,300
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),17261,290
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),17762,3414
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),17764,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),17774,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),17778,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),17780,296
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),17827,290
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),17835,0
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),17916,21
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),17920,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),17922,21
+PACK_(VERP_P)_Input,,PACK_(VERP_P),17926,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),17929,21
+PACK_(VERP_P)_Output,,PACK_(VERP_P),17931,0
+Central_Input,,Central Inventory,17933,3863
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18012,1008
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18015,0
+BW_(BKW_01)_Input,,BW_(BKW_01),18017,1308
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),18051,714
+M4-01_(FR4_01)_Output,,M4-01_(FR4_01),18055,0
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),18057,714
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),18103,3396
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),18176,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),18180,0
+Central_Input,,Central Inventory,18182,3869
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),18184,10
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),18188,0
+Central_Input,,Central Inventory,18190,3879
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),18227,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),18231,0
+Central_Input,,Central Inventory,18233,3885
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),18304,20
+UMC400_(M5-06)_Output,,UMC400_(M5-06),18317,80
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18379,18
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),18454,284
+M5-01_(FR5_01)_Output,,M5-01_(FR5_01),18458,0
+BW_(BKW_01)_Input,,BW_(BKW_01),18460,1328
+UMC400_(M5-06)_Output,,UMC400_(M5-06),18463,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),18465,80
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),18470,669
+UMC400_(M5-06)_Input,,UMC400_(M5-06),18538,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18542,0
+BW_(BKW_01)_Input,,BW_(BKW_01),18544,1346
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),18559,3395
+M3-02_(FR3_02)_Input,,M3-02_(FR3_02),18562,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),18563,0
+BW_(BKW_01)_Input,,BW_(BKW_01),18565,2015
+BW_(BKW_01)_Output,,BW_(BKW_01),18567,160
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),18568,4204
+BW_(BKW_01)_Input,,BW_(BKW_01),18571,1346
+BW_(BKW_01)_Output,,BW_(BKW_01),18571,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),18573,160
+PACK_(VERP_P)_Input,,PACK_(VERP_P),18577,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18639,1
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),18643,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),18645,4205
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),18655,9
+UMC750_(M5-03)_Output,,UMC750_(M5-03),18686,16
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),18703,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),18705,3404
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),18719,6
+UMC750_(M5-03)_Output,,UMC750_(M5-03),19202,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19202,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),19204,16
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19204,86
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19206,6
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),19208,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19210,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),19219,160
+PACK_(VERP_P)_Output,,PACK_(VERP_P),19223,0
+Central_Input,,Central Inventory,19225,4045
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19236,278
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),19239,4190
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),19240,16
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),19244,0
+Central_Input,,Central Inventory,19246,4061
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),19252,3340
+UMC750_(M5-03)_Input,,UMC750_(M5-03),19270,46
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19324,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19328,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19330,6
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19334,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19362,277
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19477,1
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19480,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19482,278
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19515,277
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19539,64
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19542,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19544,64
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),19548,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19609,9
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19611,15
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19611,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),19613,0
+BW_(BKW_01)_Input,,BW_(BKW_01),19613,1355
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),19614,3331
+Central_Input,,Central Inventory,19615,4067
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19631,1
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19635,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19637,278
+UMC750_(M5-03)_Output,,UMC750_(M5-03),19662,16
+UMC750_(M5-03)_Output,,UMC750_(M5-03),19666,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),19668,62
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19669,277
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19694,9
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19697,0
+Central_Input,,Central Inventory,19699,4076
+BW_(BKW_01)_Output,,BW_(BKW_01),19723,669
+BW_(BKW_01)_Output,,BW_(BKW_01),19729,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),19731,669
+BW_(BKW_01)_Input,,BW_(BKW_01),19734,1346
+PACK_(VERP_P)_Input,,PACK_(VERP_P),19739,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),19757,46
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),19770,3201
+BW_(BKW_01)_Output,,BW_(BKW_01),19780,9
+BW_(BKW_01)_Output,,BW_(BKW_01),19783,0
+BW_(BKW_01)_Input,,BW_(BKW_01),19784,338
+Central_Input,,Central Inventory,19785,4085
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19786,1
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19790,0
+Central_Input,,Central Inventory,19792,4086
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),19824,276
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19853,130
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),19857,0
+BW_(BKW_01)_Input,,BW_(BKW_01),19859,468
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19940,1
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),19969,15
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),19975,0
+Central_Input,,Central Inventory,19977,4087
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),19986,3105
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),19990,0
+Central_Input,,Central Inventory,19992,4102
+UMC750_(M5-03)_Output,,UMC750_(M5-03),20024,16
+BW_(BKW_01)_Output,,BW_(BKW_01),20033,1008
+UMC750_(M5-03)_Output,,UMC750_(M5-03),20039,0
+Central_Input,,Central Inventory,20041,4118
+BW_(BKW_01)_Output,,BW_(BKW_01),20059,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20061,1008
+BW_(BKW_01)_Input,,BW_(BKW_01),20064,450
+UMC750_(M5-03)_Input,,UMC750_(M5-03),20111,30
+BW_(BKW_01)_Output,,BW_(BKW_01),20119,18
+BW_(BKW_01)_Output,,BW_(BKW_01),20125,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),20127,18
+BW_(BKW_01)_Input,,BW_(BKW_01),20130,150
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),20644,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20678,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20682,0
+Central_Input,,Central Inventory,20684,4124
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20722,18
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20726,0
+Central_Input,,Central Inventory,20728,4142
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20734,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20736,46
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20738,40
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20740,0
+Central_Input,,Central Inventory,20740,4148
+Central_Input,,Central Inventory,20742,4188
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),20779,176
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),20779,3190
+UMC750_(M5-03)_Output,,UMC750_(M5-03),20849,16
+UMC400_(M5-06)_Output,,UMC400_(M5-06),20852,68
+UMC750_(M5-03)_Output,,UMC750_(M5-03),20852,0
+Central_Input,,Central Inventory,20854,4204
+UMC400_(M5-06)_Output,,UMC400_(M5-06),20856,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),20858,98
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),20872,96
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),20876,0
+BW_(BKW_01)_Input,,BW_(BKW_01),20878,246
+PACK_(VERP_P)_Output,,PACK_(VERP_P),20890,669
+PACK_(VERP_P)_Input,,PACK_(VERP_P),20894,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),20894,0
+BW_(BKW_01)_Input,,BW_(BKW_01),20896,915
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20901,9
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),20905,0
+BW_(BKW_01)_Input,,BW_(BKW_01),20907,924
+PACK_(VERP_P)_Output,,PACK_(VERP_P),20913,18
+PACK_(VERP_P)_Output,,PACK_(VERP_P),20917,0
+Central_Input,,Central Inventory,20919,4222
+UMC750_(M5-03)_Input,,UMC750_(M5-03),20980,68
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),21010,3035
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21015,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21017,140
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21019,134
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21021,143
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21021,9
+Central_Input,,Central Inventory,21021,4228
+PACK_(VERP_P)_Input,,PACK_(VERP_P),21023,134
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21025,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),21027,0
+BW_(BKW_01)_Input,,BW_(BKW_01),21027,933
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21039,18
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21043,0
+Central_Input,,Central Inventory,21045,4246
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21063,1
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),21067,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21069,1
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21073,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),21163,134
+PACK_(VERP_P)_Output,,PACK_(VERP_P),21167,0
+Central_Input,,Central Inventory,21169,4380
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),21447,70
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),21450,0
+BW_(BKW_01)_Input,,BW_(BKW_01),21452,1003
+BW_(BKW_01)_Output,,BW_(BKW_01),21512,300
+BW_(BKW_01)_Output,,BW_(BKW_01),21516,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),21518,300
+BW_(BKW_01)_Input,,BW_(BKW_01),21521,994
+UMC750_(M5-03)_Output,,UMC750_(M5-03),21544,30
+UMC750_(M5-03)_Output,,UMC750_(M5-03),21548,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),21550,30
+PACK_(VERP_P)_Input,,PACK_(VERP_P),21554,0
+BW_(BKW_01)_Output,,BW_(BKW_01),21567,9
+BW_(BKW_01)_Output,,BW_(BKW_01),21573,0
+Central_Input,,Central Inventory,21575,4389
+BW_(BKW_01)_Input,,BW_(BKW_01),21578,985
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),21579,2972
+PACK_(VERP_P)_Output,,PACK_(VERP_P),21585,30
+PACK_(VERP_P)_Output,,PACK_(VERP_P),21589,0
+Central_Input,,Central Inventory,21591,4419
 OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22084,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22100,18
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22104,0
-Central_Input,,Central Inventory,22106,4234
-PACK_(VERP_P)_Output,,PACK_(VERP_P),22158,92
-PACK_(VERP_P)_Output,,PACK_(VERP_P),22162,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22164,92
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22168,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22227,1
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22229,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22231,1
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22235,0
-BW_(BKW_01)_Output,,BW_(BKW_01),22235,87
-BW_(BKW_01)_Output,,BW_(BKW_01),22239,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),22241,87
-PACK_(VERP_P)_Input,,PACK_(VERP_P),22245,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),22332,87
-PACK_(VERP_P)_Output,,PACK_(VERP_P),22334,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22336,87
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22340,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22398,40
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22400,0
-Central_Input,,Central Inventory,22402,4274
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22413,180
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22417,0
-BW_(BKW_01)_Input,,BW_(BKW_01),22419,180
-BW_(BKW_01)_Input,,BW_(BKW_01),22423,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),22484,70
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),22487,0
-BW_(BKW_01)_Input,,BW_(BKW_01),22489,70
-UMC750_(M5-03)_Output,,UMC750_(M5-03),22667,16
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),22790,4350
-BW_(BKW_01)_Output,,BW_(BKW_01),22793,180
-UMC750_(M5-03)_Output,,UMC750_(M5-03),23522,0
-BW_(BKW_01)_Output,,BW_(BKW_01),23522,0
-BW_(BKW_01)_Input,,BW_(BKW_01),23522,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),23524,16
-Central_Input,,Central Inventory,23524,4454
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),23528,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),23533,1000
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),23536,0
-BW_(BKW_01)_Input,,BW_(BKW_01),23538,1000
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),23560,16
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),23564,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),23566,90
-Central_Input,,Central Inventory,23566,4470
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),23608,473
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),23612,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),23614,473
-PACK_(VERP_P)_Input,,PACK_(VERP_P),23618,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),23619,1729
-BW_(BKW_01)_Output,,BW_(BKW_01),23662,70
-BW_(BKW_01)_Output,,BW_(BKW_01),23665,0
-BW_(BKW_01)_Input,,BW_(BKW_01),23666,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),23667,70
-UMC750_(M5-03)_Output,,UMC750_(M5-03),23823,16
-UMC750_(M5-03)_Output,,UMC750_(M5-03),23827,0
-Central_Input,,Central Inventory,23829,4486
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),23860,100
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),23863,0
-BW_(BKW_01)_Input,,BW_(BKW_01),23865,100
-UMC750_(M5-03)_Input,,UMC750_(M5-03),23900,74
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),23911,18
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),23915,0
-Central_Input,,Central Inventory,23917,4504
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),24170,714
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),24451,100
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),24454,4264
-PACK_(VERP_P)_Output,,PACK_(VERP_P),24962,473
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),24962,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),24962,0
-BW_(BKW_01)_Input,,BW_(BKW_01),24964,814
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),24964,288
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),24967,1519
-PACK_(VERP_P)_Output,,PACK_(VERP_P),24967,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),24967,0
-Central_Input,,Central Inventory,24969,4977
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),24971,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),24973,1519
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),24977,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),25006,16
-UMC750_(M5-03)_Output,,UMC750_(M5-03),25009,0
-Central_Input,,Central Inventory,25011,4993
-M3-02_(FR3_02)_Input,,M3-02_(FR3_02),25014,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),25038,70
-PACK_(VERP_P)_Output,,PACK_(VERP_P),25042,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),25044,70
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),25048,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),25053,210
-BW_(BKW_01)_Output,,BW_(BKW_01),25149,1000
-BW_(BKW_01)_Output,,BW_(BKW_01),25152,0
-BW_(BKW_01)_Input,,BW_(BKW_01),25153,714
-PACK_(VERP_P)_Input,,PACK_(VERP_P),25154,1000
-PACK_(VERP_P)_Input,,PACK_(VERP_P),25158,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),25298,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),25300,0
-Central_Input,,Central Inventory,25302,4999
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),25320,134
-M3-02_(FR3_02)_Output,,M3-02_(FR3_02),25324,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),25326,134
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),25330,0
-BW_(BKW_01)_Output,,BW_(BKW_01),25354,100
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),25355,128
-BW_(BKW_01)_Input,,BW_(BKW_01),25358,0
-BW_(BKW_01)_Output,,BW_(BKW_01),25358,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),25360,100
-UMC750_(M5-03)_Input,,UMC750_(M5-03),25373,6
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),25379,86
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),25383,0
-BW_(BKW_01)_Input,,BW_(BKW_01),25385,86
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),25772,600
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),25798,1519
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),25879,4144
-M4-02_(FR4_02)_Output,,M4-02_(FR4_02),25883,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),25885,4744
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),25888,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),25890,1519
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),25905,201
+BW_(BKW_01)_Output,,BW_(BKW_01),22105,9
+BW_(BKW_01)_Output,,BW_(BKW_01),22108,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22109,316
+Central_Input,,Central Inventory,22110,4428
+BW_(BKW_01)_Output,,BW_(BKW_01),22221,669
+BW_(BKW_01)_Output,,BW_(BKW_01),22224,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22225,186
+Central_Input,,Central Inventory,22226,5097
+BW_(BKW_01)_Output,,BW_(BKW_01),22230,130
+BW_(BKW_01)_Output,,BW_(BKW_01),22233,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22234,90
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22235,130
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22239,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22242,130
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22244,0
+Central_Input,,Central Inventory,22246,5227
+UMC750_(M5-03)_Input,,UMC750_(M5-03),22394,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22410,180
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),22414,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22416,270
+BW_(BKW_01)_Output,,BW_(BKW_01),22426,96
+BW_(BKW_01)_Output,,BW_(BKW_01),22429,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22430,90
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22431,96
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22435,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),22460,63
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),22464,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22466,153
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),22515,714
+M3-02_(FR3_02)_Output,,M3-02_(FR3_02),22519,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22521,867
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22531,96
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22535,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22537,96
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22541,0
+BW_(BKW_01)_Output,,BW_(BKW_01),22612,180
+BW_(BKW_01)_Output,,BW_(BKW_01),22615,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22616,797
+Central_Input,,Central Inventory,22617,5407
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),22620,2880
+BW_(BKW_01)_Output,,BW_(BKW_01),22756,70
+BW_(BKW_01)_Input,,BW_(BKW_01),22760,734
+BW_(BKW_01)_Output,,BW_(BKW_01),22760,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22762,70
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22766,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22836,70
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22838,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22840,70
+BW_(BKW_01)_Output,,BW_(BKW_01),22886,63
+BW_(BKW_01)_Output,,BW_(BKW_01),22889,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22890,714
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22891,63
+PACK_(VERP_P)_Input,,PACK_(VERP_P),22895,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22958,63
+PACK_(VERP_P)_Output,,PACK_(VERP_P),22960,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22962,133
+BW_(BKW_01)_Output,,BW_(BKW_01),22990,20
+BW_(BKW_01)_Output,,BW_(BKW_01),22993,0
+BW_(BKW_01)_Input,,BW_(BKW_01),22994,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),22995,153
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),26404,83
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),26404,20
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),26404,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),26471,473
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),26475,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),26477,473
+PACK_(VERP_P)_Input,,PACK_(VERP_P),26481,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),26529,92
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),26532,0
+BW_(BKW_01)_Input,,BW_(BKW_01),26534,92
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),26682,2793
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),26738,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),26742,0
+Central_Input,,Central Inventory,26744,5413
+PACK_(VERP_P)_Output,,PACK_(VERP_P),26956,473
+PACK_(VERP_P)_Output,,PACK_(VERP_P),26960,0
+Central_Input,,Central Inventory,26962,5886
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),27052,600
+M4-02_(FR4_02)_Output,,M4-02_(FR4_02),27056,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),27058,3393
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),27205,87
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),27208,0
+BW_(BKW_01)_Input,,BW_(BKW_01),27210,179
+UMC750_(M5-03)_Output,,UMC750_(M5-03),28142,68
+UMC750_(M5-03)_Output,,UMC750_(M5-03),28146,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28148,68
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28152,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28184,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28186,0
+Central_Input,,Central Inventory,28188,5892
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28199,141
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28203,0
+Central_Input,,Central Inventory,28205,6033
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),28212,2793
+BW_(BKW_01)_Output,,BW_(BKW_01),28266,714
+BW_(BKW_01)_Output,,BW_(BKW_01),28269,0
+BW_(BKW_01)_Input,,BW_(BKW_01),28270,87
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28271,714
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28275,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28308,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),28310,0
+Central_Input,,Central Inventory,28312,6039
+BW_(BKW_01)_Output,,BW_(BKW_01),28456,92
+BW_(BKW_01)_Output,,BW_(BKW_01),28459,0
+BW_(BKW_01)_Input,,BW_(BKW_01),28460,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),28461,92
+PACK_(VERP_P)_Input,,PACK_(VERP_P),28465,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),28508,1000
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),28512,0
+BW_(BKW_01)_Input,,BW_(BKW_01),28514,1000
+PACK_(VERP_P)_Output,,PACK_(VERP_P),28557,92
+PACK_(VERP_P)_Output,,PACK_(VERP_P),28561,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28563,92
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),28575,3189
+BW_(BKW_01)_Output,,BW_(BKW_01),28634,87
+BW_(BKW_01)_Input,,BW_(BKW_01),28638,0
+BW_(BKW_01)_Output,,BW_(BKW_01),28638,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),28640,87
+PACK_(VERP_P)_Input,,PACK_(VERP_P),28644,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),28682,1
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),28686,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),28688,2794
+PACK_(VERP_P)_Output,,PACK_(VERP_P),28732,87
+PACK_(VERP_P)_Output,,PACK_(VERP_P),28736,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),28738,179
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29284,87
 OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29284,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),29294,9
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),29298,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29300,9
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29304,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),29346,120
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),29350,0
-BW_(BKW_01)_Input,,BW_(BKW_01),29352,206
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),29360,192
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),29421,4743
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),29447,9
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),29451,0
-BW_(BKW_01)_Input,,BW_(BKW_01),29453,215
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29459,124
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29463,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),29465,124
+PACK_(VERP_P)_Input,,PACK_(VERP_P),29469,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29483,64
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29487,0
+BW_(BKW_01)_Input,,BW_(BKW_01),29489,64
 OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29499,19
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),29501,1
 OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29503,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),29504,0
-Central_Input,,Central Inventory,29505,5018
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),29506,193
-PACK_(VERP_P)_Output,,PACK_(VERP_P),29521,1000
-PACK_(VERP_P)_Input,,PACK_(VERP_P),29525,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),29525,0
-BW_(BKW_01)_Input,,BW_(BKW_01),29527,1215
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29537,141
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29541,0
-Central_Input,,Central Inventory,29543,5159
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),29547,178
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29558,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29562,0
-Central_Input,,Central Inventory,29564,5165
-PACK_(VERP_P)_Output,,PACK_(VERP_P),29626,100
-PACK_(VERP_P)_Output,,PACK_(VERP_P),29630,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29632,100
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),29636,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29688,10
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29690,0
-Central_Input,,Central Inventory,29692,5175
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),29702,4687
-BW_(BKW_01)_Output,,BW_(BKW_01),30150,714
-BW_(BKW_01)_Output,,BW_(BKW_01),30156,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),30158,714
-BW_(BKW_01)_Input,,BW_(BKW_01),30161,1129
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),30724,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),30759,15
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),30763,0
-Central_Input,,Central Inventory,30765,5190
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30802,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30806,0
-Central_Input,,Central Inventory,30808,5196
-BW_(BKW_01)_Output,,BW_(BKW_01),30815,86
-BW_(BKW_01)_Output,,BW_(BKW_01),30818,0
-BW_(BKW_01)_Input,,BW_(BKW_01),30819,1009
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30820,86
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30824,0
-BW_(BKW_01)_Output,,BW_(BKW_01),30831,120
-BW_(BKW_01)_Output,,BW_(BKW_01),30834,0
-BW_(BKW_01)_Input,,BW_(BKW_01),30835,1000
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30836,120
-BW_(BKW_01)_Output,,BW_(BKW_01),30839,9
-BW_(BKW_01)_Input,,BW_(BKW_01),30843,0
-BW_(BKW_01)_Output,,BW_(BKW_01),30843,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),30845,9
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),30849,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30852,9
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30854,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30856,129
-PACK_(VERP_P)_Output,,PACK_(VERP_P),30910,86
-PACK_(VERP_P)_Output,,PACK_(VERP_P),30913,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30914,9
-Central_Input,,Central Inventory,30915,5282
-PACK_(VERP_P)_Output,,PACK_(VERP_P),30918,120
-PACK_(VERP_P)_Output,,PACK_(VERP_P),30921,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),30922,0
-Central_Input,,Central Inventory,30923,5402
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30944,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),30948,0
-Central_Input,,Central Inventory,30950,5408
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),30977,56
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),30980,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),30982,4743
-BW_(BKW_01)_Output,,BW_(BKW_01),31011,1000
-PACK_(VERP_P)_Output,,PACK_(VERP_P),31012,9
-BW_(BKW_01)_Output,,BW_(BKW_01),31015,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),31016,0
-Central_Input,,Central Inventory,31017,6408
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),31018,187
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),31059,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),31059,26
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),31063,20
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),31063,0
-Central_Input,,Central Inventory,31065,6414
-PACK_(VERP_P)_Input,,PACK_(VERP_P),31065,20
-PACK_(VERP_P)_Input,,PACK_(VERP_P),31069,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),31089,20
-PACK_(VERP_P)_Output,,PACK_(VERP_P),31091,0
-Central_Input,,Central Inventory,31093,6434
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),31116,90
-UMC750_(M5-03)_Output,,UMC750_(M5-03),31120,68
-UMC750_(M5-03)_Output,,UMC750_(M5-03),31124,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),31126,68
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),31130,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),31140,2181
-UMC750_(M5-03)_Input,,UMC750_(M5-03),31217,0
-UMC750_(M5-03)_Output,,UMC750_(M5-03),32224,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),32228,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32230,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32234,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32262,2562
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32265,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),32267,2562
-MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),32271,0
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),32325,2562
-MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),32327,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),32329,2652
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),32337,2177
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32415,4
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32418,0
-Central_Input,,Central Inventory,32420,6438
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),32490,2176
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32568,1
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32571,0
-Central_Input,,Central Inventory,32573,6439
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),32631,2050
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32634,126
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32705,0
-Central_Input,,Central Inventory,32707,6565
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33605,80
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33609,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33611,80
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33615,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),33630,2032
-PACK_(VERP_P)_Output,,PACK_(VERP_P),33695,80
-PACK_(VERP_P)_Output,,PACK_(VERP_P),33697,0
-Central_Input,,Central Inventory,33699,6645
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),33800,18
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),33803,0
-BW_(BKW_01)_Input,,BW_(BKW_01),33805,18
-BW_(BKW_01)_Input,,BW_(BKW_01),33809,0
-BW_(BKW_01)_Output,,BW_(BKW_01),33863,18
-BW_(BKW_01)_Output,,BW_(BKW_01),33865,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33867,18
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33871,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),33889,18
-PACK_(VERP_P)_Output,,PACK_(VERP_P),33891,0
-Central_Input,,Central Inventory,33893,6663
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33952,1519
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33956,0
-Central_Input,,Central Inventory,33958,8182
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33978,96
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),33982,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33984,96
-PACK_(VERP_P)_Input,,PACK_(VERP_P),33988,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),34006,1858
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),34271,500
-PACK_(VERP_P)_Output,,PACK_(VERP_P),34305,96
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),34309,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),34311,500
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),34376,513
-PACK_(VERP_P)_Output,,PACK_(VERP_P),34380,0
-Central_Input,,Central Inventory,34382,8278
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),35044,0
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),35216,6
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),35219,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),35221,519
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35266,134
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35270,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),35272,134
-PACK_(VERP_P)_Input,,PACK_(VERP_P),35276,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),35306,174
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),35309,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),35311,513
-BW_(BKW_01)_Input,,BW_(BKW_01),35311,174
-BW_(BKW_01)_Input,,BW_(BKW_01),35315,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35379,1519
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35383,0
-Central_Input,,Central Inventory,35385,9797
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35399,9
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),35403,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),35404,160
-BW_(BKW_01)_Input,,BW_(BKW_01),35405,9
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),35408,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),35410,2018
-PACK_(VERP_P)_Output,,PACK_(VERP_P),35411,134
-PACK_(VERP_P)_Output,,PACK_(VERP_P),35415,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),35417,1954
-Central_Input,,Central Inventory,35417,9931
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),35443,126
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),35579,2
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),35614,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),35616,128
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),35681,6
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),35735,122
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),35786,64
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),35851,0
-UMC750_(M5-03)_Input,,UMC750_(M5-03),35853,6
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),35873,507
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),35877,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),35879,64
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),35895,1824
-UMC750_(M5-03)_Input,,UMC750_(M5-03),35991,0
+Central_Input,,Central Inventory,29505,6058
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),29521,3092
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),29584,100
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),29587,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),29589,276
+PACK_(VERP_P)_Output,,PACK_(VERP_P),29594,124
+PACK_(VERP_P)_Output,,PACK_(VERP_P),29598,0
+Central_Input,,Central Inventory,29600,6182
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29619,1008
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),29623,274
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),29623,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),29625,1008
+PACK_(VERP_P)_Input,,PACK_(VERP_P),29629,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),29757,2
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),29762,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),29764,276
+PACK_(VERP_P)_Output,,PACK_(VERP_P),29833,1008
+PACK_(VERP_P)_Output,,PACK_(VERP_P),29837,0
+Central_Input,,Central Inventory,29839,7190
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),30095,176
+BW_(BKW_01)_Output,,BW_(BKW_01),30121,1000
+BW_(BKW_01)_Output,,BW_(BKW_01),30124,0
+BW_(BKW_01)_Input,,BW_(BKW_01),30125,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),30126,1000
+PACK_(VERP_P)_Input,,PACK_(VERP_P),30130,0
+BW_(BKW_01)_Output,,BW_(BKW_01),30189,64
+BW_(BKW_01)_Output,,BW_(BKW_01),30193,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),30195,64
+PACK_(VERP_P)_Output,,PACK_(VERP_P),31613,1000
+PACK_(VERP_P)_Output,,PACK_(VERP_P),31619,0
+BW_(BKW_01)_Input,,BW_(BKW_01),31621,1000
+PACK_(VERP_P)_Input,,PACK_(VERP_P),31624,0
+BW_(BKW_01)_Input,,BW_(BKW_01),31629,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32170,64
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32174,0
+Central_Input,,Central Inventory,32176,7254
+BW_(BKW_01)_Output,,BW_(BKW_01),32278,1000
+BW_(BKW_01)_Output,,BW_(BKW_01),32282,0
+Central_Input,,Central Inventory,32284,8254
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32288,600
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32291,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32293,600
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32297,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),32364,2793
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32446,1
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),32449,0
+BW_(BKW_01)_Input,,BW_(BKW_01),32451,1
+BW_(BKW_01)_Input,,BW_(BKW_01),32455,0
+BW_(BKW_01)_Output,,BW_(BKW_01),32458,1
+BW_(BKW_01)_Output,,BW_(BKW_01),32460,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),32462,1
+PACK_(VERP_P)_Input,,PACK_(VERP_P),32466,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32469,1
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32471,0
+Central_Input,,Central Inventory,32473,8255
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),32499,20
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),32503,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),32505,20
+PACK_(VERP_P)_Input,,PACK_(VERP_P),32509,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32529,20
+PACK_(VERP_P)_Output,,PACK_(VERP_P),32531,0
+Central_Input,,Central Inventory,32533,8275
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),32535,500
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),32538,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32540,500
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),32544,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),32584,2723
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),32630,513
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),32990,6
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),32993,0
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),32995,519
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),33021,70
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),33024,0
+BW_(BKW_01)_Input,,BW_(BKW_01),33026,70
+BW_(BKW_01)_Input,,BW_(BKW_01),33030,0
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),33085,513
+BW_(BKW_01)_Output,,BW_(BKW_01),36532,70
+BW_(BKW_01)_Output,,BW_(BKW_01),36536,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),36538,70
+PACK_(VERP_P)_Input,,PACK_(VERP_P),36542,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),36548,2623
+PACK_(VERP_P)_Output,,PACK_(VERP_P),36612,70
+PACK_(VERP_P)_Output,,PACK_(VERP_P),36614,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),36616,70
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),36620,0
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),36805,6
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),36808,0
+UMC750_(M5-03)_Input,,UMC750_(M5-03),36810,6
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),36855,507
+UMC750_(M5-03)_Input,,UMC750_(M5-03),36905,0
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),36958,6
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),36962,0
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),36964,182
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),37055,501
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),37138,100
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),37142,0
+BW_(BKW_01)_Input,,BW_(BKW_01),37144,100
+BW_(BKW_01)_Input,,BW_(BKW_01),37148,0
+UMC750_(M5-03)_Output,,UMC750_(M5-03),37265,6
+UMC750_(M5-03)_Output,,UMC750_(M5-03),37269,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37271,6
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),37339,2567
+BW_(BKW_01)_Output,,BW_(BKW_01),37349,100
+BW_(BKW_01)_Output,,BW_(BKW_01),37353,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),37355,100
+PACK_(VERP_P)_Input,,PACK_(VERP_P),37359,0
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),37414,6
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),37418,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37420,12
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37924,6
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37924,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),37941,100
+PACK_(VERP_P)_Output,,PACK_(VERP_P),37945,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37947,100
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),37951,0
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),37985,500
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38087,68
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38089,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),38091,68
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),38095,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38115,80
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38117,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),38119,80
+PACK_(VERP_P)_Input,,PACK_(VERP_P),38123,0
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),38175,1
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),38178,0
+Central_Input,,Central Inventory,38180,8276
+PACK_(VERP_P)_Output,,PACK_(VERP_P),38204,80
+PACK_(VERP_P)_Output,,PACK_(VERP_P),38208,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38210,714
+Central_Input,,Central Inventory,38210,8356
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),38214,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),38216,97
+PACK_(VERP_P)_Input,,PACK_(VERP_P),38216,714
+PACK_(VERP_P)_Input,,PACK_(VERP_P),38220,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),38220,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),38222,3189
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),38302,1670
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),38614,56
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),38679,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),38681,2623
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),38746,100
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),38783,61
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),38786,0
+Central_Input,,Central Inventory,38788,8456
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),38796,176
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),38803,1519
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),38807,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),38809,1519
 OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),39364,0
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),39373,6
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39375,130
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),39377,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39378,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39379,128
-BW_(BKW_01)_Input,,BW_(BKW_01),39380,139
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39382,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39384,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),39386,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),39390,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39426,122
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),39438,506
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),39480,816
-BW_(BKW_01)_Output,,BW_(BKW_01),39547,174
-BW_(BKW_01)_Output,,BW_(BKW_01),39550,0
-BW_(BKW_01)_Input,,BW_(BKW_01),39551,130
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39552,174
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39556,0
-BW_(BKW_01)_Output,,BW_(BKW_01),39596,9
-BW_(BKW_01)_Input,,BW_(BKW_01),39600,0
-BW_(BKW_01)_Output,,BW_(BKW_01),39600,0
-Central_Input,,Central Inventory,39602,9940
-BW_(BKW_01)_Output,,BW_(BKW_01),39605,130
-BW_(BKW_01)_Output,,BW_(BKW_01),39609,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39611,130
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),39628,1
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),39632,0
-Central_Input,,Central Inventory,39634,9941
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),39656,97
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39656,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39659,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),39660,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39661,128
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),39662,2749
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39694,70
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39698,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39700,200
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39701,122
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39703,714
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39707,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39709,914
-UMC750_(M5-03)_Output,,UMC750_(M5-03),39711,6
-UMC750_(M5-03)_Output,,UMC750_(M5-03),39715,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),39717,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),39721,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39730,174
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39731,1008
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39734,784
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39734,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39735,0
-Central_Input,,Central Inventory,39736,10115
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39737,130
-BW_(BKW_01)_Input,,BW_(BKW_01),39737,1008
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39740,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39741,714
-BW_(BKW_01)_Input,,BW_(BKW_01),39741,0
-Central_Input,,Central Inventory,39742,10245
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39760,63
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),39764,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39766,777
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),39808,2711
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39811,70
-PACK_(VERP_P)_Output,,PACK_(VERP_P),39813,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),39815,63
-Central_Input,,Central Inventory,39815,10315
-BW_(BKW_01)_Output,,BW_(BKW_01),40802,1008
-BW_(BKW_01)_Output,,BW_(BKW_01),40806,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),40808,1008
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),40812,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),40814,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),40817,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),40819,128
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),40867,122
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),40902,124
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),40906,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),40908,187
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41011,714
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41014,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),41015,124
-Central_Input,,Central Inventory,41016,11029
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41066,68
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41070,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),41072,68
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),41076,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41078,92
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41079,63
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41080,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41082,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),41082,216
-PACK_(VERP_P)_Input,,PACK_(VERP_P),41083,92
-Central_Input,,Central Inventory,41084,11092
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41145,1
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41149,0
-Central_Input,,Central Inventory,41151,11093
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41207,124
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41209,6
-PACK_(VERP_P)_Output,,PACK_(VERP_P),41210,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),41211,0
-Central_Input,,Central Inventory,41212,11217
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41213,0
-Central_Input,,Central Inventory,41215,11223
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),41218,216
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41250,87
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),41254,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),41256,87
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),41268,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),41272,0
-Central_Input,,Central Inventory,41274,11229
-PACK_(VERP_P)_Output,,PACK_(VERP_P),42242,92
-PACK_(VERP_P)_Output,,PACK_(VERP_P),42245,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),42246,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),42247,121
-Central_Input,,Central Inventory,42247,11321
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),42331,38
-PACK_(VERP_P)_Output,,PACK_(VERP_P),42334,87
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),42335,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),42337,254
-PACK_(VERP_P)_Output,,PACK_(VERP_P),42338,0
-Central_Input,,Central Inventory,42340,11408
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),42363,1
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),42367,0
-Central_Input,,Central Inventory,42369,11409
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),42401,120
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),42409,6
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),42475,2685
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),42516,1
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),42519,0
-Central_Input,,Central Inventory,42521,11410
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),42853,20
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),43958,70
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),43962,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),43964,70
-PACK_(VERP_P)_Input,,PACK_(VERP_P),43969,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),44039,70
-PACK_(VERP_P)_Output,,PACK_(VERP_P),44041,0
-Central_Input,,Central Inventory,44043,11480
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),44048,26
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),44051,0
-Central_Input,,Central Inventory,44053,11506
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),44134,2675
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),45145,10
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),45148,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),45150,2685
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),45213,2684
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),45294,600
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),45297,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),45299,600
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),45303,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),45343,1
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),45346,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),45348,255
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),45411,199
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),45424,2679
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),45459,64
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),45463,0
-BW_(BKW_01)_Input,,BW_(BKW_01),45465,64
-BW_(BKW_01)_Input,,BW_(BKW_01),45469,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),45485,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),45489,0
-Central_Input,,Central Inventory,45491,11512
-BW_(BKW_01)_Output,,BW_(BKW_01),45534,64
-BW_(BKW_01)_Output,,BW_(BKW_01),45538,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),45540,64
-PACK_(VERP_P)_Input,,PACK_(VERP_P),45544,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),45610,64
-PACK_(VERP_P)_Output,,PACK_(VERP_P),45614,0
-Central_Input,,Central Inventory,45616,11576
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),45729,56
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),45794,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),45796,56
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),45817,5
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),46013,39
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),46019,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),46021,44
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),46028,2678
-PACK_(VERP_P)_Input,,PACK_(VERP_P),46031,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),49446,1
-PACK_(VERP_P)_Output,,PACK_(VERP_P),49449,56
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),49449,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),49451,45
-PACK_(VERP_P)_Output,,PACK_(VERP_P),49453,0
-Central_Input,,Central Inventory,49455,11632
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49507,100
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49511,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),49512,2669
-PACK_(VERP_P)_Input,,PACK_(VERP_P),49513,100
-PACK_(VERP_P)_Input,,PACK_(VERP_P),49517,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),49599,9
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),49602,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),49604,54
-PACK_(VERP_P)_Output,,PACK_(VERP_P),49618,100
-PACK_(VERP_P)_Output,,PACK_(VERP_P),49622,0
-Central_Input,,Central Inventory,49624,11732
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49657,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49661,0
-Central_Input,,Central Inventory,49663,11738
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),49698,107
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49787,1008
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),49791,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),49793,1008
-PACK_(VERP_P)_Input,,PACK_(VERP_P),49797,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),50001,1008
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50136,160
-PACK_(VERP_P)_Output,,PACK_(VERP_P),50201,0
-Central_Input,,Central Inventory,50203,12746
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50206,0
-BW_(BKW_01)_Input,,BW_(BKW_01),50208,160
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),50252,16
-BW_(BKW_01)_Input,,BW_(BKW_01),50257,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50899,2562
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50902,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),50904,2562
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),50908,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50973,38
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50977,0
-BW_(BKW_01)_Input,,BW_(BKW_01),50979,38
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),51012,68
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),51016,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),51018,68
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),51022,0
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),51051,15
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51146,1
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51149,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),51151,1
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),51155,0
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),51256,10
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),51266,10
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),51505,100
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),51540,0
-Central_Input,,Central Inventory,51542,12846
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),51549,18
-BW_(BKW_01)_Output,,BW_(BKW_01),51552,160
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51614,5
-BW_(BKW_01)_Output,,BW_(BKW_01),51679,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),51681,160
-BW_(BKW_01)_Input,,BW_(BKW_01),51684,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51688,0
-Central_Input,,Central Inventory,51690,12851
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),51697,2
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),51744,9
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),51751,0
-Central_Input,,Central Inventory,51753,12853
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),51761,12
-PACK_(VERP_P)_Input,,PACK_(VERP_P),51764,0
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51827,1
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),51831,0
-BW_(BKW_01)_Input,,BW_(BKW_01),51833,1
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52327,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52330,0
-Central_Input,,Central Inventory,52332,12859
-BW_(BKW_01)_Output,,BW_(BKW_01),52356,38
-BW_(BKW_01)_Output,,BW_(BKW_01),52359,0
-BW_(BKW_01)_Input,,BW_(BKW_01),52360,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),52361,38
-BW_(BKW_01)_Output,,BW_(BKW_01),52363,1
-BW_(BKW_01)_Output,,BW_(BKW_01),52367,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),52369,39
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),52371,6
-M3-01_(FR3_01)_Input,,M3-01_(FR3_01),52395,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52405,160
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52407,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),52409,1
-Central_Input,,Central Inventory,52409,13019
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52447,38
-PACK_(VERP_P)_Input,,PACK_(VERP_P),52451,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52451,0
-Central_Input,,Central Inventory,52453,13057
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52454,1
-PACK_(VERP_P)_Output,,PACK_(VERP_P),52458,0
-Central_Input,,Central Inventory,52460,13058
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52474,9
-M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52478,0
-Central_Input,,Central Inventory,52480,13067
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52600,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52603,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52605,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52609,0
-UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),52636,0
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52723,6
-UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),52727,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52729,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52733,0
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),53954,500
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),53958,0
-Central_Input,,Central Inventory,53960,13567
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59747,300
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59751,0
-PACK_(VERP_P)_Input,,PACK_(VERP_P),59753,300
-PACK_(VERP_P)_Input,,PACK_(VERP_P),59757,0
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),59816,97
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),59819,0
-Central_Input,,Central Inventory,59821,13664
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59883,2562
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59887,0
-Central_Input,,Central Inventory,59889,16226
-M5-02_(FR5_02)_Input,,M5-02_(FR5_02),59902,0
-PACK_(VERP_P)_Output,,PACK_(VERP_P),60962,300
-PACK_(VERP_P)_Output,,PACK_(VERP_P),60966,0
-Central_Input,,Central Inventory,60968,16526
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),60985,10
-M5-02_(FR5_02)_Output,,M5-02_(FR5_02),60989,0
-Central_Input,,Central Inventory,60991,16536
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),61091,1
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),61095,0
-Central_Input,,Central Inventory,61097,16537
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62545,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62549,0
-Central_Input,,Central Inventory,62551,16543
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62669,6
-OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62673,0
-Central_Input,,Central Inventory,62675,16549
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),64156,500
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),64159,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),64161,500
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),64165,0
-VF2SS_(M3-03)_Input,,VF2SS_(M3-03),64251,0
-UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),65322,60
-UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),65326,0
-UMC400_(M5-06)_Input,,UMC400_(M5-06),65328,60
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),65344,6
-VF2SS_(M3-03)_Output,,VF2SS_(M3-03),65348,0
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),65350,6
-OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),65354,0
-UMC400_(M5-06)_Input,,UMC400_(M5-06),65543,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39367,6
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39371,0
+Central_Input,,Central Inventory,39373,8462
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39404,174
+PACK_(VERP_P)_Output,,PACK_(VERP_P),39417,714
+PACK_(VERP_P)_Output,,PACK_(VERP_P),39421,0
+Central_Input,,Central Inventory,39423,9176
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39510,2
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),39513,0
+Central_Input,,Central Inventory,39515,9178
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),39642,1573
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39842,2562
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),39907,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),39909,2562
+UMC750SS_(M5-04)_Input,,UMC750SS_(M5-04),39938,0
+MP1 - Material preparation - automatic sawing (ZGN_01)_Input,,MP1 - Material preparation - automatic sawing (ZGN_01),39943,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),39966,5
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),39997,2562
+MP1 - Material preparation - automatic sawing (ZGN_01)_Output,,MP1 - Material preparation - automatic sawing (ZGN_01),39999,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),40001,4135
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),40282,56
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),40286,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),40288,56
+PACK_(VERP_P)_Input,,PACK_(VERP_P),40292,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),40830,56
+PACK_(VERP_P)_Output,,PACK_(VERP_P),40834,0
+Central_Input,,Central Inventory,40836,9234
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),40875,1
+VF2SS_(M3-03)_Input,,VF2SS_(M3-03),40924,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),40944,1
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),40948,0
+Central_Input,,Central Inventory,40950,9235
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),40953,4
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),40956,0
+Central_Input,,Central Inventory,40958,9239
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),41028,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),41106,1
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),41110,0
+Central_Input,,Central Inventory,41112,9240
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42412,96
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42416,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42418,96
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42422,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42434,70
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42434,133
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42438,63
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),42438,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42440,70
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42440,133
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42518,96
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42520,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42522,63
+Central_Input,,Central Inventory,42522,9336
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42592,70
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42595,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),42596,0
+Central_Input,,Central Inventory,42597,9406
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42659,63
+PACK_(VERP_P)_Output,,PACK_(VERP_P),42663,0
+Central_Input,,Central Inventory,42665,9469
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),46899,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),46899,12
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),46903,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),46903,0
+Central_Input,,Central Inventory,46905,9475
+Central_Input,,Central Inventory,46905,9481
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48031,68
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48035,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),48037,68
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),48041,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48193,92
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48194,179
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48195,87
+PACK_(VERP_P)_Input,,PACK_(VERP_P),48197,92
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48198,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),48200,179
+PACK_(VERP_P)_Input,,PACK_(VERP_P),48201,87
+PACK_(VERP_P)_Output,,PACK_(VERP_P),48293,92
+PACK_(VERP_P)_Output,,PACK_(VERP_P),48295,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),48296,97
+PACK_(VERP_P)_Input,,PACK_(VERP_P),48297,0
+Central_Input,,Central Inventory,48297,9573
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),48300,0
+Central_Input,,Central Inventory,48302,9670
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48339,1519
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),48343,0
+Central_Input,,Central Inventory,48345,11189
+PACK_(VERP_P)_Output,,PACK_(VERP_P),48385,87
+PACK_(VERP_P)_Output,,PACK_(VERP_P),48389,0
+Central_Input,,Central Inventory,48391,11276
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),48448,4097
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50164,38
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50167,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),50169,38
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),50250,4087
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),50273,0
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),50331,174
+UMC750SS_(M5-04)_Output,,UMC750SS_(M5-04),50335,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),50337,174
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50905,10
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),50908,0
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),50910,4097
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),50973,4096
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50994,38
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),50997,0
+BW_(BKW_01)_Input,,BW_(BKW_01),50999,38
+BW_(BKW_01)_Input,,BW_(BKW_01),51003,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),51104,1
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),51108,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),51110,175
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),51190,4086
+BW_(BKW_01)_Output,,BW_(BKW_01),51194,38
+BW_(BKW_01)_Output,,BW_(BKW_01),51198,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),51200,1
+PACK_(VERP_P)_Input,,PACK_(VERP_P),51200,38
+PACK_(VERP_P)_Input,,PACK_(VERP_P),51204,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),51242,38
+PACK_(VERP_P)_Output,,PACK_(VERP_P),51244,0
+Central_Input,,Central Inventory,51246,11314
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),51659,10
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),51662,0
+Central_Input,,Central Inventory,51664,11324
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),51740,4081
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),52340,5
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),52343,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),52345,6
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),52415,500
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),52419,0
+Central_Input,,Central Inventory,52421,11824
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),52426,2562
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52499,174
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52503,0
+BW_(BKW_01)_Input,,BW_(BKW_01),52505,174
+BW_(BKW_01)_Input,,BW_(BKW_01),52509,0
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),52577,5
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),52650,70
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),52654,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),52656,70
+PACK_(VERP_P)_Input,,PACK_(VERP_P),52660,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52672,1
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),52675,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52677,1
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52681,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),52731,70
+PACK_(VERP_P)_Output,,PACK_(VERP_P),52735,0
+Central_Input,,Central Inventory,52737,11894
+M3-01_(FR3_01)_Input,,M3-01_(FR3_01),52792,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),52886,1519
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),52889,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),52891,1519
+M5-02_(FR5_02)_Input,,M5-02_(FR5_02),52985,0
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),53127,5
+M3-01_(FR3_01)_Output,,M3-01_(FR3_01),53131,0
+Central_Input,,Central Inventory,53133,11899
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),56644,0
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),56678,2562
+M5-02_(FR5_02)_Output,,M5-02_(FR5_02),56682,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),56684,2562
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),56688,0
+BW_(BKW_01)_Output,,BW_(BKW_01),56742,174
+BW_(BKW_01)_Output,,BW_(BKW_01),56746,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),56748,174
+PACK_(VERP_P)_Input,,PACK_(VERP_P),56752,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),56861,100
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),56865,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),56867,100
+PACK_(VERP_P)_Output,,PACK_(VERP_P),56926,174
+PACK_(VERP_P)_Output,,PACK_(VERP_P),56929,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),56930,0
+Central_Input,,Central Inventory,56931,12073
+PACK_(VERP_P)_Output,,PACK_(VERP_P),57030,100
+PACK_(VERP_P)_Output,,PACK_(VERP_P),57034,0
+Central_Input,,Central Inventory,57036,12173
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59903,300
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),59907,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),59909,300
+PACK_(VERP_P)_Input,,PACK_(VERP_P),59913,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),60215,300
+PACK_(VERP_P)_Output,,PACK_(VERP_P),60219,0
+Central_Input,,Central Inventory,60221,12473
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),61420,500
+VF2SS_(M3-03)_Output,,VF2SS_(M3-03),61424,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),61426,500
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),61430,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62617,1
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62621,0
+Central_Input,,Central Inventory,62623,12474
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62739,1519
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62743,0
+Central_Input,,Central Inventory,62745,13993
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62783,2562
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),62787,0
+Central_Input,,Central Inventory,62789,16555
+UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),62982,60
+UMC750SS_(M5-05)_Output,,UMC750SS_(M5-05),62986,0
+UMC400_(M5-06)_Input,,UMC400_(M5-06),62988,60
+UMC400_(M5-06)_Input,,UMC400_(M5-06),63203,0
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),71077,600
+OUT - Outsourced activity_(OUT - Outsourced)_Output,,OUT - Outsourced activity_(OUT - Outsourced),71081,0
+PACK_(VERP_P)_Input,,PACK_(VERP_P),71083,600
+PACK_(VERP_P)_Input,,PACK_(VERP_P),71087,0
+UMC400_(M5-06)_Output,,UMC400_(M5-06),71489,60
+UMC400_(M5-06)_Output,,UMC400_(M5-06),71493,0
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),71495,60
+OUT - Outsourced activity_(OUT - Outsourced)_Input,,OUT - Outsourced activity_(OUT - Outsourced),71499,0
+PACK_(VERP_P)_Output,,PACK_(VERP_P),71689,600
+PACK_(VERP_P)_Output,,PACK_(VERP_P),71693,0
+Central_Input,,Central Inventory,71695,17155
