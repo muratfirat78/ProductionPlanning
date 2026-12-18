@@ -100,6 +100,9 @@ class Instance(object):
 
         self.inputdate = None
         self.NoOrders = 5
+        self.SelectDestinationAlg = ""
+        self.SelectItemsTL = ""
+        self.SelectItemsMS = ""
        
     
         self.SchedulingHorizon = 10  # no.weeks
@@ -114,6 +117,36 @@ class Instance(object):
         self.CentralInventory = None
         self.Schedules = []
 
+    def getDescriptionDict(self):
+        mydict = {}
+
+        mydict["NoOrders"] = [self.getNoOrders()]
+        mydict["SelectDestinationAlg"] = [self.getSelectDestinationAlg()]
+        mydict["SchedulingHorizon"] = [self.getSchedulingHorizon()]
+        mydict["SelectItemsTL"] = [self.getSelectItemsTL()]
+
+        return 
+
+    def getSelectDestinationAlg(self):
+        return self.SelectDestinationAlg
+
+    def setSelectDestinationAlg(self,alg):
+        self.SelectDestinationAlg = alg
+        return 
+
+    def getSelectItemsTL(self):
+        return self.SelectItemsTL
+
+    def setSelectItemsTL(self,alg):
+        self.SelectItemsTL = alg
+        return
+
+    def getSelectItemsMS(self):
+        return self.SelectItemsMS
+
+    def setSelectItemsMS(self,alg):
+        self.SelectItemsMS = alg
+        return
 
     def getSchedules(self):
         return self.Schedules

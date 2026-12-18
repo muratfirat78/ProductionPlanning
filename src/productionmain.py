@@ -989,6 +989,12 @@ class ShopFloorManager(OperationsManager):
 
         event_df = pd.DataFrame(columns=["ID","Product","Product/ID","Quantity To Produce","Deadline","Reference","Work Orders/Work Center","Work Orders/Work Center/ID","Processing Machine","Work Orders/Operation","Operation Order","Work Orders/Expected Duration","Work Orders/Start","Work Orders/End","Work Orders/Status","Tardy","Lateness (days)","EventName","EventID","ProgressSteps","Items","Resource","Equipment","Location","SimTime","Date"])
 
+        insdict = self.getCurrentInstance().getDescriptionDict()
+
+        instance_df = pd.DataFrame(newdict.items(), columns=["Property","Value"])
+        instance_df.to_csv(os.path.join("..", "data", "simulation",self.getCurrentInstance().printInstance()+".csv"),index = False)
+
+
         event_rows = []
         for eventdata in self.getSimulator().getExecutionData():
             step_resources = eventdata["_ProgressStepResources"]

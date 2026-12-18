@@ -113,19 +113,27 @@ class Controller:
         self.getWorkManager().ReadData()
 
         self.getSimulator().setStartDay(startday)
+
+        selectitem_algs = ["EDDOrder","CriticalRatio"]
+        selectdestination_algs = ["MostDemanded","Checkalternatives"]
         
             
         for noorders in range(100,130,15):
             for timehorizon in range(8,11): # in weeks
-                myinstance = Instance(self.getUseCase())
-                myinstance.setNoOrders(noorders)
-                myinstance.setStartDate(startday)
-                myinstance.setSchedulingHorizon(timehorizon)
-                self.getWorkManager().setCurrentInstance(myinstance)
-                
-                self.getWorkManager().fillCurrentInstance()
-                self.getInstances().append(myinstance)
-                self.getSimulator().saveLog("REPORT: "+myinstance.printInstance())
+                for selitemalg in selectitem_algs:
+                    for seldestalg in selectdestination_algs:
+                        
+                        myinstance = Instance(self.getUseCase())
+                        myinstance.setNoOrders(noorders)
+                        myinstance.setSelectDestinationAlg(seldestalg)
+                        myinstance.setSelectItemsTL(selitemalg)
+                        myinstance.setStartDate(startday)
+                        myinstance.setSchedulingHorizon(timehorizon)
+                        self.getWorkManager().setCurrentInstance(myinstance)
+                        
+                        self.getWorkManager().fillCurrentInstance()
+                        self.getInstances().append(myinstance)
+                        self.getSimulator().saveLog("REPORT: "+myinstance.printInstance())
 
         self.getSimulator().saveLog("REPORT: Number of instances: "+str(len(self.getInstances())))
         return
@@ -137,6 +145,8 @@ class Controller:
         self.getSimulator().saveLog("REPORT: instance to be activated ... "+myinstance.printInstance())
         self.getWorkManager().setCurrentInstance(myinstance)
         self.getSimulator().setCurrentInstance(myinstance)
+        self.getWorkManager().getAlgorithmSetting()["Trailer Loading"] = myinstance.getSelectItemsTL()
+        self.getWorkManager().getAlgorithmSetting()["Trailer Transport"] = myinstance.getSelectDestinationAlg()
         self.getWorkManager().activateCurrentInstance()
         self.getSimulator().RunSimulation(self.getWorkManager())
 

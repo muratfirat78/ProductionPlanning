@@ -223,17 +223,19 @@ class Simulator(object):
 
             self.saveLog("REPORT: Suspend mode: "+str(self.isSuspendMode())+", Time-to-stop: "+str(self.timetostop))
 
-            
-            
+        
     
             # Main simulator time progress 
             while self.getTime() < self.getTimeLimit():
 
                 self.setCurrentDay(datetime(self.getRealTime().year, self.getRealTime().month, self.getRealTime().day))
+
+                self.saveLog("REPORT: 1111")
  
                 while self.getCurrentDay().weekday() >= self.weekdays:
 
-                  
+
+                    self.saveLog("REPORT: 22222")
 
                     time_events = []
                     if self.getTime() in self.getEventQueue():
@@ -244,6 +246,8 @@ class Simulator(object):
                             if ev_id in consdered_ev_ids:
                                 continue
                             e = time_events[ev_id]
+
+                            self.saveLog("REPORT: 33333")
                             
                             case = OperationsMgr.determineProgressCase(e)
 
